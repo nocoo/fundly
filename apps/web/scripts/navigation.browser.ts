@@ -347,7 +347,7 @@ test('real navigation retains authenticated chrome without document requests', a
     await command('Page.navigate', { url: `${server.url}settings?fixture=1` });
     await Bun.sleep(1200);
     const login = await evaluate(
-      `({ path: location.pathname, search: location.search, shell: Boolean(document.querySelector('#main-content')), login: Boolean(document.querySelector('.research-login')) })`,
+      `({ path: location.pathname, search: location.search, shell: Boolean(document.querySelector('#main-content')), login: Boolean(document.querySelector('[data-slot="login-badge"]')) })`,
     );
     expect(login.value).toEqual({
       path: '/login',

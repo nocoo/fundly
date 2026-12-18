@@ -54,8 +54,8 @@ test.describe('Fundly standalone UI smoke', () => {
     });
 
     await page.goto('/login');
-    await expect(page.locator('.research-login')).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: '登录研究工作台' })).toBeVisible();
+    await expect(page.locator('[data-slot="login-badge"]')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: '登录研究工作台' })).toBeVisible();
     await expect(page.locator('a[href^="/api/auth/google"]')).toBeVisible();
 
     expect(pageErrors).toEqual([]);

@@ -409,25 +409,6 @@
   gap: 12px;
 }
 
-.research-login {
-  display: flex;
-  min-height: 100dvh;
-  flex-direction: column;
-  background: hsl(var(--basalt-background));
-  padding: 24px;
-}
-
-.research-login-body {
-  display: grid;
-  width: 100%;
-  max-width: 1040px;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 64px;
-  margin: auto;
-  padding: 64px 0;
-}
-
 
 @media (min-width: 1800px) {
   .research-overview-grid {
@@ -593,17 +574,6 @@
   .research-benchmark-detail {
     grid-column: 1 / -1;
     border-top: 1px solid hsl(var(--basalt-border) / 0.55);
-  }
-
-  .research-login {
-    padding: 20px;
-  }
-
-  .research-login-body {
-    max-width: 440px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding: 32px 0;
   }
 
 }
