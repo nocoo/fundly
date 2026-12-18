@@ -1,3 +1,7 @@
+## 0.6.15 — 2026-12-18
+
+- fix(deps): bump vite to 8.3.7 for security gate
+
 ## 0.6.14 — 2026-12-18
 
 - refactor: adopt basalt login-badge component
