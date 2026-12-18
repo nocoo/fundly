@@ -1,3 +1,7 @@
+## 0.6.17 — 2026-12-19
+
+- ci: bump base-ci to v2026.27 and Node.js to 26.15.1 (CVE-2026-143945)
+
 ## 0.6.16 — 2026-12-18
 
 - style(login): simplify login badge card
