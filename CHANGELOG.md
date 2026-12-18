@@ -1,3 +1,27 @@
+## 0.6.14 — 2026-12-18
+
+- refactor: adopt basalt login-badge component
+- docs: normalize agents.md to v3
+- Merge pull request #113 from nocoo/chore/deps-20261207
+- chore(deps): upgrade react-router to 8.5.1 in apps/web
+- chore(deps): upgrade @types/bun to 1.4.5
+- chore(deps): upgrade @biomejs/biome to 2.6.10
+- chore(deps): upgrade @nocoo/basalt to 3.6.3
+- ci(deploy): migrate to zero-secret Tailscale SSH and production environment
+- test(l1): wire coverage exclusions and plug core gaps
+- ci: enable PR concurrency cancellation and upgrade base-ci to v2026.25
+- chore: tighten .dockerignore to prevent non-build cache busting
+- ci: migrate to unified pipeline.yml pinned to base-ci v2026.24
+- ci: upgrade base-ci to v2026.20 (ldd-aware setup-playwright)
+- ci: bump base-ci pins to v2026.19
+- ci: pin base-ci v2026.18 and enable L4 E2E and P1 Docker slots
+- ci: move L2 runtime API tests to L3 integration slot
+- chore(ci): align workflows with base-ci v2026.17
+- fix: enforce zero warnings in biome lint
+- chore(deps): upgrade @nocoo/basalt to 3.6.0
+- chore(ci): bump base-ci to v2026.16
+- docs: normalize AGENTS.md to system1 v2 standard
+
 ## 0.6.13 — 2026-11-18
 
 - Merge pull request #110 from nocoo/chore/basalt-3.5.1
