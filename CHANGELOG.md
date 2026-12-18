@@ -1,3 +1,7 @@
+## 0.6.16 — 2026-12-18
+
+- style(login): simplify login badge card
+
 ## 0.6.15 — 2026-12-18
 
 - fix(deps): bump vite to 8.3.7 for security gate

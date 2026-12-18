@@ -6,7 +6,7 @@ import LoadingScreen from '@/components/loading-screen';
 import { useMe } from '@/hooks/use-me';
 import { googleStartUrl, loginErrorMessage } from '@/lib/login-vm';
 
-const APP_VERSION = '0.6.15';
+const APP_VERSION = '0.6.16';
 
 export default function LoginPage() {
   const [params] = useSearchParams();

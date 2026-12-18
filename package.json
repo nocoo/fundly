@@ -1,6 +1,6 @@
 {
   "name": "fundly",
-  "version": "0.6.15",
+  "version": "0.6.16",
   "module": "src/index.ts",
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
