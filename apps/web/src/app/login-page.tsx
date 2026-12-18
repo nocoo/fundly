@@ -31,11 +31,6 @@ export default function LoginPage() {
           />
         </>
       }
-      footer={
-        <>
-          © {new Date().getFullYear()} Fundly · 基金与宏观研究 · v{APP_VERSION}
-        </>
-      }
     >
       <LoginBadge
         brandName="Fundly"
@@ -49,6 +44,7 @@ export default function LoginPage() {
           />
         }
         roleLabel="RESEARCH"
+        badgeId={`ID v${APP_VERSION}`}
         mark={
           <img
             src="/logo-128.png"
@@ -61,7 +57,7 @@ export default function LoginPage() {
         title="登录研究工作台"
         subtitle="使用已授权的 Google 账号继续"
         error={error}
-        status="Google OAuth · 仅限授权账号"
+        status="Google OAuth"
         statusTone="success"
       >
         <LoginProviderButton provider="google" href={startUrl}>
