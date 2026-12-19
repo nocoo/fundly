@@ -3,7 +3,7 @@
 !bun.lock
 !tsconfig.json
 !tsconfig.scripts.json
-!biome.json
+!bunfig.toml
 !src/
 !src/**
 !scripts/
