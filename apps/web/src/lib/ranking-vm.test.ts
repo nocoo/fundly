@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import {
   contextReturnKeys,
   DEFAULT_TYPE_L1,
@@ -8,12 +9,12 @@ import {
   parseRankingSearch,
   parseStoredRanking,
   RANKING_PAGE_SIZE,
-  RISK_MIN_SAMPLES,
   rankingApiPath,
   rankingSearchDirty,
   rankingSearchEmpty,
   rankingStatesEqual,
   rankingUrlState,
+  RISK_MIN_SAMPLES,
   TYPE_L1_ALL,
   visibleDims,
 } from './ranking-vm';

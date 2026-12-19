@@ -11,6 +11,7 @@ import {
 } from '@nocoo/basalt/icons';
 import { Link } from 'react-router';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 import { DataInfo } from '@/components/charts/market-chart-controls';
 import { SeriesChart } from '@/components/charts/series-chart';

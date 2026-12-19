@@ -11,6 +11,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 import { FilterCheck } from '@/components/filters/filter-check';
 import { FilterChips } from '@/components/filters/filter-chips';
@@ -28,12 +29,12 @@ import {
   listRank,
   normalizeRankingState,
   parseRankingSearch,
-  RISK_MIN_SAMPLES,
   rankingApiPath,
   rankingSearchDirty,
   rankingSearchEmpty,
   rankingUrlState,
   readStoredRanking,
+  RISK_MIN_SAMPLES,
   riskKeysFromCaps,
   TYPE_L1_ALL,
   visibleDims,

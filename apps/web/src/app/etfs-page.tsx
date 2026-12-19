@@ -12,6 +12,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, RefreshCw, Search } from '@nocoo/basal
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 import { DataInfo } from '@/components/charts/market-chart-controls';
 import { MiniTrend } from '@/components/charts/mini-trend';

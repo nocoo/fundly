@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { ConcurrencyPool, RateLimiter, sleep } from '../src/utils/pool.ts';
 
 describe('sleep', () => {

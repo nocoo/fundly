@@ -3,6 +3,7 @@
  */
 
 import { useCallback, useId, useMemo, useRef, useState } from 'react';
+
 import { useQuoteColor } from '@/hooks/use-quote-color';
 import { CHART_TYPE, chartTickStyle, GRID_PROPS } from '@/lib/chart-config';
 import { formatCompact } from '@/lib/format-number';

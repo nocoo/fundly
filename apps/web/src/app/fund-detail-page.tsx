@@ -6,6 +6,7 @@ import { ArrowLeft, CircleOff } from '@nocoo/basalt/icons';
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 import { ChartEmptyMask } from '@/components/charts/chart-empty-mask';
 import { FundMarketChart } from '@/components/charts/fund-market-chart';
@@ -48,9 +49,9 @@ import {
 } from '@/lib/fund-extra-vm';
 import {
   LIST_LABEL,
-  type ListOrigin,
   listBackLabel,
   listHref,
+  type ListOrigin,
   resolveListOrigin,
 } from '@/lib/list-origin';
 import { parseRangeYears, rangeBounds, utcTs } from '@/lib/time-window';

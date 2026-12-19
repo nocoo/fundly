@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { computeHoldMetrics } from '../../src/analytics/hold-metrics.ts';
 
 function series(start: string, values: number[]): Array<{ navDate: string; trNav: number }> {

@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+
 import { initSchema } from '../src/db/repo.ts';
 
 const script = resolve(import.meta.dir, '../scripts/fetch-macro.ts');

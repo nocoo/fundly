@@ -1,7 +1,4 @@
-export {
-  addCalendarMonths,
-  windowStartDate,
-} from './dates';
+export { addCalendarMonths, windowStartDate } from './dates';
 export {
   CRAWLED_RETURN_FIELDS,
   isCrawledReturnField,

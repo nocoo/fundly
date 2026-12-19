@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { annualTrendPoints } from './stock-financial-chart';
 
 test('annual chart preserves negative cashflow and zero profit without inventing missing revenue', () => {

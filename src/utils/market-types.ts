@@ -3,15 +3,7 @@
  */
 
 export type AssetClass =
-  | 'index'
-  | 'industry'
-  | 'etf'
-  | 'commodity'
-  | 'fx'
-  | 'rate'
-  | 'stock'
-  | 'risk'
-  | 'global_index';
+  'index' | 'industry' | 'etf' | 'commodity' | 'fx' | 'rate' | 'stock' | 'risk' | 'global_index';
 
 export interface MarketInstrument {
   instrumentId: string;

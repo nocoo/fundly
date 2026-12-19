@@ -136,10 +136,10 @@ export function hasFundExtras(extras: FundExtras | null | undefined): boolean {
   if (!extras) return false;
   return Boolean(
     extras.allocation ||
-      extras.scale ||
-      extras.holders ||
-      extras.scores ||
-      extras.grandTotal ||
-      extras.ranking.length,
+    extras.scale ||
+    extras.holders ||
+    extras.scores ||
+    extras.grandTotal ||
+    extras.ranking.length,
   );
 }

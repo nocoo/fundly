@@ -7,12 +7,14 @@ Docs: [README](README.md) · [Index](docs/README.md) · [Arch](docs/01-ARCHITECT
 
 - Install root, `apps/web`, `apps/worker` (3 `bun.lock`); use `bun run db:init` for an empty DB (never run collectors to test).
 - `bun run dev:all` (`:7044`/`:7045`); login needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`, `ALLOWED_EMAILS`.
+- `bun run check` runs `bun fmt --check`, `bun lint --max-warnings=0`, and all 4 `bun check` configs; `format` checks, `format:write` writes.
 - `bun run test:e2e` (`L4`) needs `bun run build:web` first (`apps/worker/static/`); `L3`: `bun test apps/worker/scripts/*-api.test.ts`.
+- Local hooks: `git config core.hooksPath .githooks` (staged `fmt`/`lint`, index-snapshot `bun check`, `gitleaks`).
 - `bun run release` (authorized) syncs root/app/runtime versions, changelog, and tag.
 
 ## Invariants
 
-- **Stack**: Bun/ESM, `bun:sqlite`, `fetch`, `bun test`, Biome only (no Node SQLite/Vitest/Jest). Split collector (`src/`) & `apps/` commits.
+- **Stack**: Bun 1.5/ESM, `bun:sqlite`, `fetch`, `bun test`/`check`/`lint`/`fmt` via `bunfig.toml` (no Biome/tsc/Node SQLite/Vitest/Jest). Split collector (`src/`) & `apps/` commits.
 - **Runtime**: jp4 Docker (`/data/fundly/data` -> `/data`); browsing read-only, backup/restore writes explicitly. Pure ViewModels.
 - **Deprecated**: Keep `railway.toml`/[09-RAILWAY.md](docs/09-RAILWAY.md) rollback-only; never `railway up`, Worker, or D1 (`deploy:web`/`import:d1`).
 - **Auth**: Google OAuth/PKCE, fail-closed auth (`ALLOWED_EMAILS` empty allows all Google accounts), separate `AUTH_DB_PATH`.
@@ -24,7 +26,9 @@ Docs: [README](README.md) · [Index](docs/README.md) · [Arch](docs/01-ARCHITECT
 
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml)).
 
-- `L2`: `N/A` (in `L1`/`L3`); `L1` >=80% floor & local hooks: `planned`; docs/claims review: `manual`.
+- `L2`: `N/A` (in `L1`/`L3`); `L1`: aggregate LCOV `>=90%` lines/functions (`source-globs` omitted; UI/script entries excluded in `bunfig.toml`, covered by `L3`/`L4`); `docs/claims review`: `manual`.
+- `bun lint` lacks built-in `css/*`, `html/*`, and `performance/noDelete` rules; `security/noSecrets` is enforced by `gitleaks` (G1 + `.githooks/pre-commit`). `bun test` LCOV omits `BRF/BRH` branch records.
+- `Dockerfile` stays pinned to `oven/bun:1.4.4@sha256:...` (`COPY` updated to `bunfig.toml`); bump digest in a separate release/runtime change.
 
 ## Resources & Isolation
 

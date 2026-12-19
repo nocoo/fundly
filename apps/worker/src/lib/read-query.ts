@@ -1,4 +1,5 @@
 import type { Hono } from 'hono';
+
 import type { QueryExec, SqlBinding } from './executor';
 import {
   READ_RESOURCES,

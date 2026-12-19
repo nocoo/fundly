@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { fetchText, HttpError } from '../src/utils/http.ts';
 
 describe('HttpError', () => {

@@ -1,5 +1,6 @@
 import { Database } from 'bun:sqlite';
 import { describe, expect, it } from 'bun:test';
+
 import type { QueryExec } from './executor';
 import { presentField } from './fund-detail';
 import { parseFundListQuery } from './fund-query';
@@ -8,8 +9,8 @@ import {
   getDataStats,
   getFundDetail,
   getFundNav,
-  listFundSiblings,
   listFunds,
+  listFundSiblings,
   listFundTypes,
   returnFromNavPair,
 } from './funds-service';

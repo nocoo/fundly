@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { readStoredJson, writeStoredJson } from './stored-json';
 
 describe('stored-json', () => {

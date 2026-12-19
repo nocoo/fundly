@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'bun:test';
+
 import {
   barCornerRadius,
   chartWrapperStyle,
-  GROWTH_STROKE,
   getChartColor,
   getChartToken,
+  GROWTH_STROKE,
   refStroke,
   seriesFill,
   seriesStroke,

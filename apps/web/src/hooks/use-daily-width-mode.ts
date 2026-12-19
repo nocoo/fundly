@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from 'react';
+
 import {
   DAILY_WIDTH_MODE_EVENT,
   type DailyWidthMode,

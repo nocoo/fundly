@@ -3,6 +3,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import { initSchema } from '../../../src/db/repo.ts';
 import {
   initSelectionSchema,
@@ -58,21 +59,18 @@ function fixture() {
     history,
     reports,
   ] of stocks) {
-    db.query(`INSERT INTO selection_stock_catalog
+    db.query(
+      `INSERT INTO selection_stock_catalog
       (symbol,ticker,name,exchange,industry_name,is_financial,created_at,updated_at)
-      VALUES (?,?,?,?,?,?,1,1)`).run(
-      symbol,
-      symbol.slice(0, 6),
-      name,
-      symbol.slice(7),
-      industry,
-      financial,
-    );
-    db.query(`INSERT INTO selection_stock_materialized
+      VALUES (?,?,?,?,?,?,1,1)`,
+    ).run(symbol, symbol.slice(0, 6), name, symbol.slice(7), industry, financial);
+    db.query(
+      `INSERT INTO selection_stock_materialized
       (symbol,ticker,name,exchange,industry_name,is_financial,price,trade_date,turnover,
        pe_ttm,roe_weighted,revenue_yoy,max_drawdown_1y,max_drawdown_3y,fiscal_year,
        has_price_history,has_financials,updated_at)
-      VALUES (?,?,?,?,?,?,10,'2026-09-04',100000000,?,?,?,?,40,?,?,?,1)`).run(
+      VALUES (?,?,?,?,?,?,10,'2026-09-04',100000000,?,?,?,?,40,?,?,?,1)`,
+    ).run(
       symbol,
       symbol.slice(0, 6),
       name,
@@ -93,18 +91,16 @@ function fixture() {
     ['513001.SH', '测试海外', '境外权益', 0.8, 3, 20, 10000000, '2026-09-04', 1],
     ['159001.SZ', '测试待核验', '待核验', null, null, null, null, null, 0],
   ] as const) {
-    db.query(`INSERT INTO selection_etf_catalog
-      (symbol,ticker,name,exchange,asset_class,created_at,updated_at) VALUES (?,?,?,?,?,1,1)`).run(
-      symbol,
-      symbol.slice(0, 6),
-      name,
-      symbol.slice(7),
-      category,
-    );
-    db.query(`INSERT INTO selection_etf_materialized
+    db.query(
+      `INSERT INTO selection_etf_catalog
+      (symbol,ticker,name,exchange,asset_class,created_at,updated_at) VALUES (?,?,?,?,?,1,1)`,
+    ).run(symbol, symbol.slice(0, 6), name, symbol.slice(7), category);
+    db.query(
+      `INSERT INTO selection_etf_materialized
       (symbol,ticker,name,exchange,asset_class,direction_tag,total_expense_pct,scale_yi,
        max_drawdown_1y,max_drawdown_3y,avg_turnover_20d,nav_date,has_nav_history,has_market_bars,updated_at)
-      VALUES (?,?,?,?,?,'宽基',?,?,?,30,?,?,?,?,1)`).run(
+      VALUES (?,?,?,?,?,'宽基',?,?,?,30,?,?,?,?,1)`,
+    ).run(
       symbol,
       symbol.slice(0, 6),
       name,

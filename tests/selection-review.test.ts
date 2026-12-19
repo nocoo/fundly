@@ -1,5 +1,6 @@
 import { Database } from 'bun:sqlite';
 import { afterEach, describe, expect, test } from 'bun:test';
+
 import { initMarketSchema } from '../src/db/market-repo.ts';
 import { initSchema } from '../src/db/repo.ts';
 import { materializeAllEtfs, materializeAllStocks } from '../src/db/selection-materialize.ts';

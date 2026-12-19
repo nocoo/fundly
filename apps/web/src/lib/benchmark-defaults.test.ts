@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { DEFAULT_BENCHMARKS, mergeBenchmarks, resolveBenchmark } from './benchmark-defaults';
 
 describe('resolveBenchmark', () => {

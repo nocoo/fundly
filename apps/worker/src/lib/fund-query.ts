@@ -725,13 +725,13 @@ export function fundListSql(
       !opts.selectCols?.has('recovery_status_1y')) ||
     Boolean(
       sampleCol?.startsWith('r.') &&
-        opts.riskCols &&
-        !opts.riskCols.has(sampleCol.replace(/^r\./, '')),
+      opts.riskCols &&
+      !opts.riskCols.has(sampleCol.replace(/^r\./, '')),
     ) ||
     Boolean(
       query.feePeer != null &&
-        opts.selectCols &&
-        (!opts.selectCols.has('all_in_fee_pct') || !opts.selectCols.has('sales_fee_known')),
+      opts.selectCols &&
+      (!opts.selectCols.has('all_in_fee_pct') || !opts.selectCols.has('sales_fee_known')),
     ) ||
     Boolean(query.ddPeer != null && opts.riskCols && !opts.riskCols.has('max_drawdown_1y')) ||
     Boolean(query.scalePeer != null && opts.selectCols && !opts.selectCols.has('scale_yi')) ||

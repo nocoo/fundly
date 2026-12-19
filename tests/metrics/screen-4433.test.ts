@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { emptyRankPercents, pass4433 } from '../../src/metrics/index.ts';
 
 const pass = {

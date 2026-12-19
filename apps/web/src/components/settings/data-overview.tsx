@@ -1,5 +1,6 @@
 import { Button, LayerCard } from '@nocoo/basalt';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 import { DataInfo } from '@/components/charts/market-chart-controls';
 import { SeriesChart } from '@/components/charts/series-chart';

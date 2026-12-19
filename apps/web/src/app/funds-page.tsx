@@ -12,6 +12,7 @@ import { ArrowDown, ArrowUp, Search } from '@nocoo/basalt/icons';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 import { DataInfo } from '@/components/charts/market-chart-controls';
 import { FilterCheck } from '@/components/filters/filter-check';

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 
 export const API_TOKEN_SCOPES = [

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { isEmailAllowed, loadAuthConfig, parseAllowedEmails } from './auth-config';
 
 describe('parseAllowedEmails', () => {

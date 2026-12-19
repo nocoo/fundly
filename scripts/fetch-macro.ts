@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+
 import { publishMarketCollection } from '../src/db/market-publish.ts';
 import { initMarketSchema, updateMarketSourceStatus } from '../src/db/market-repo.ts';
 import { openDb } from '../src/db/repo.ts';

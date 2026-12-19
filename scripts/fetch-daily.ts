@@ -20,6 +20,7 @@
 
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+
 import {
   countNavPoints,
   DEFAULT_DB_PATH,

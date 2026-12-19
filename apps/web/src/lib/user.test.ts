@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { getDisplayName, isLocalDevHost, mustSignIn, sidebarUserState } from './user';
 
 describe('getDisplayName', () => {

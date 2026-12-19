@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { DAILY_STAT_INFO, dailyStatInfo } from './daily-stat-info';
 
 describe('dailyStatInfo', () => {

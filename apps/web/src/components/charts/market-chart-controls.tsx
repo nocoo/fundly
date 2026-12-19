@@ -8,6 +8,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@nocoo/basalt/components/toggle-group';
 import { Info } from '@nocoo/basalt/icons';
 import type { ReactNode } from 'react';
+
 import type { CandlestickBar } from './candlestick-chart';
 
 export type ChartYears = 1 | 3 | 5;

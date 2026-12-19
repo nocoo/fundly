@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+
 import { Hono } from 'hono';
+
 import type { AuthConfig } from './auth-config';
 import { mePayload, registerAuthRoutes, requireSession } from './auth-routes';
 import { OAUTH_COOKIE, SESSION_COOKIE, signOAuthState, signSession } from './session';

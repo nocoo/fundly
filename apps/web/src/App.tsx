@@ -1,7 +1,8 @@
 import { LinkProvider, ThemeProvider, TooltipProvider } from '@nocoo/basalt';
 import { AccentProvider } from '@nocoo/basalt/providers/accent';
 import { lazy, Suspense } from 'react';
-import { Route, Link as RouterLink, Routes } from 'react-router';
+import { Link as RouterLink, Route, Routes } from 'react-router';
+
 import { AppLayout } from '@/components/layout';
 import LoadingScreen from '@/components/loading-screen';
 import { RequireAuth } from '@/components/require-auth';

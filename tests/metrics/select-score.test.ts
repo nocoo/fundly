@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { computeSelectScore } from '../../src/metrics/select-score.ts';
 
 describe('computeSelectScore', () => {

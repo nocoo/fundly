@@ -1,4 +1,5 @@
 import type { Database } from 'bun:sqlite';
+
 import type { MarketCollection } from '../db/market-publish.ts';
 import type {
   AssetClass,
@@ -7,7 +8,7 @@ import type {
 } from '../utils/market-types.ts';
 import { chinaMarketDate, marketNumber, shiftMarketDate } from '../utils/market-validation.ts';
 import { FRED_SERIES } from '../utils/market-watchlist.ts';
-import { MarketReadError, type MarketReader } from './market-reader.ts';
+import { type MarketReader, MarketReadError } from './market-reader.ts';
 import {
   parseCboeVixCsv,
   parseChinaMoneyLpr,

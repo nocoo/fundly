@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { extractReportDate, parseJjccResponse } from '../src/fetchers/portfolio.ts';
 
 describe('extractReportDate', () => {

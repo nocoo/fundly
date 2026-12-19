@@ -1,8 +1,10 @@
 import { Database } from 'bun:sqlite';
 import { existsSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+
 import { Hono } from 'hono';
 import { serveStatic } from 'hono/bun';
+
 import { headWebhook, listBackups } from '../../../src/backup/backy.ts';
 import { isBackupRunning, resolveBackupJob, writeBackupJob } from '../../../src/backup/job.ts';
 import { resolveEnvironment, runRestore } from '../../../src/backup/run.ts';
@@ -22,8 +24,8 @@ import {
   getDataStats,
   getFundDetail,
   getFundNav,
-  listFundSiblings,
   listFunds,
+  listFundSiblings,
   listFundTypes,
 } from '../src/lib/funds-service.ts';
 import {
@@ -109,7 +111,7 @@ export function createApi(
   app.use('/api/*', apiCors(originPolicy));
 
   app.get('/api/live', async (c) => {
-    let connected = false;
+    let connected: boolean;
     try {
       await sqlite.first('SELECT fund_code FROM fund_basic_info LIMIT 1');
       connected = true;
@@ -315,9 +317,7 @@ export function createApi(
       return c.json({ error: 'interval requires years and must be day, week or month' }, 400);
     const years = Number(rawYears) as 1 | 3 | 5;
     const interval = (rawInterval ?? (years === 1 ? 'day' : years === 3 ? 'week' : 'month')) as
-      | 'day'
-      | 'week'
-      | 'month';
+      'day' | 'week' | 'month';
     const data = await withMarketSnapshot(sqlitePath, (exec) =>
       getMarketBars(exec, c.req.param('id'), rawYears ? { years, interval } : limit),
     );

@@ -1,4 +1,5 @@
 import { Database } from 'bun:sqlite';
+
 import type { BackyCredentials } from './backy.ts';
 
 export const BACKY_WEBHOOK_KEY = 'backy_webhook_url';
@@ -75,7 +76,7 @@ export function saveBackyConfig(
     }
   } catch (error) {
     if (error instanceof Error && error.message.includes('webhook url')) throw error;
-    throw new Error('webhook url is invalid');
+    throw new Error('webhook url is invalid', { cause: error });
   }
   const db = openSettingsDb(sqlitePath);
   try {

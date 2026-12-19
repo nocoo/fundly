@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+
 import { initSchema, openDb } from '../../../src/db/repo.ts';
 import { createApi } from '../../worker/scripts/app.ts';
 import { loadAuthConfig } from '../../worker/src/lib/auth-config.ts';
@@ -37,7 +38,7 @@ const server = Bun.serve({
   fetch: app.fetch,
 });
 
-let exitCode = 1;
+let exitCode: number;
 try {
   const proc = Bun.spawn([resolve(webDir, 'node_modules/.bin/playwright'), 'test'], {
     cwd: webDir,

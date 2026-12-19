@@ -1,4 +1,5 @@
 import type { Database } from 'bun:sqlite';
+
 import { logger } from '../utils/logger.ts';
 import type {
   MarketBreadth,
@@ -100,7 +101,8 @@ export function upsertMarketSymbolAlias(
   notes?: string | null,
 ): void {
   const now = Date.now();
-  db.prepare(`
+  db.prepare(
+    `
     INSERT INTO market_symbol_alias (instrument_id, source, source_symbol, linked_fund_code, notes, updated_at)
     VALUES (?, ?, ?, ?, ?, ?)
     ON CONFLICT(source, source_symbol) DO UPDATE SET
@@ -108,11 +110,13 @@ export function upsertMarketSymbolAlias(
       linked_fund_code = excluded.linked_fund_code,
       notes = excluded.notes,
       updated_at = excluded.updated_at
-  `).run(instrumentId, source, sourceSymbol, linkedFundCode ?? null, notes ?? null, now);
+  `,
+  ).run(instrumentId, source, sourceSymbol, linkedFundCode ?? null, notes ?? null, now);
 }
 
 export function upsertMarketQuote(db: Database, quote: MarketQuote): void {
-  db.prepare(`
+  db.prepare(
+    `
     INSERT INTO market_quote_latest (
       instrument_id, source, trade_date, quote_at, is_inferred_date, price, open, high, low, close,
       prev_close, change_pct, volume, turnover, settlement_price, prev_settlement, source_timestamp, collected_at, batch_id, raw_json, open_interest
@@ -138,7 +142,8 @@ export function upsertMarketQuote(db: Database, quote: MarketQuote): void {
       batch_id = excluded.batch_id,
       raw_json = excluded.raw_json,
       open_interest = excluded.open_interest
-  `).run(
+  `,
+  ).run(
     quote.instrumentId,
     quote.source,
     quote.tradeDate,
@@ -278,7 +283,8 @@ export function replaceMarketIndexMembers(
 
 export function upsertMarketInstrumentRelation(db: Database, rel: MarketInstrumentRelation): void {
   const now = Date.now();
-  db.prepare(`
+  db.prepare(
+    `
     INSERT INTO market_instrument_relation (
       source_id, target_id, relation_type, confidence, description, verified_at
     ) VALUES (?, ?, ?, ?, ?, ?)
@@ -286,18 +292,13 @@ export function upsertMarketInstrumentRelation(db: Database, rel: MarketInstrume
       confidence = excluded.confidence,
       description = excluded.description,
       verified_at = excluded.verified_at
-  `).run(
-    rel.sourceId,
-    rel.targetId,
-    rel.relationType,
-    rel.confidence,
-    rel.description ?? null,
-    now,
-  );
+  `,
+  ).run(rel.sourceId, rel.targetId, rel.relationType, rel.confidence, rel.description ?? null, now);
 }
 
 export function upsertMarketBreadth(db: Database, breadth: MarketBreadth): void {
-  db.prepare(`
+  db.prepare(
+    `
     INSERT INTO market_breadth (
       trade_date, scope, up_count, down_count, flat_count, total_valid_count, total_catalog_count,
       median_change_pct, valid_turnover_sum, limit_up_count, limit_down_count, limit_break_count, collected_at, batch_id
@@ -316,7 +317,8 @@ export function upsertMarketBreadth(db: Database, breadth: MarketBreadth): void 
       limit_break_count = excluded.limit_break_count,
       collected_at = excluded.collected_at,
       batch_id = excluded.batch_id
-  `).run(
+  `,
+  ).run(
     breadth.tradeDate,
     breadth.scope,
     breadth.upCount,
@@ -336,7 +338,8 @@ export function upsertMarketBreadth(db: Database, breadth: MarketBreadth): void 
 
 export function updateMarketSourceStatus(db: Database, status: MarketSourceStatus): void {
   const now = Date.now();
-  db.prepare(`
+  db.prepare(
+    `
     INSERT INTO market_source_status (
       source_key, last_success_at, last_trade_date, last_status_code, last_error_message, expected_items, actual_items, updated_at, batch_id, collection_mode, started_at
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -351,7 +354,8 @@ export function updateMarketSourceStatus(db: Database, status: MarketSourceStatu
       batch_id = COALESCE(excluded.batch_id, market_source_status.batch_id),
       collection_mode = excluded.collection_mode,
       started_at = excluded.started_at
-  `).run(
+  `,
+  ).run(
     status.sourceKey,
     status.lastSuccessAt ?? null,
     status.lastTradeDate ?? null,

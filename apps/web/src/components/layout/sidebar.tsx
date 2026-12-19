@@ -3,7 +3,6 @@ import {
   AvatarFallback,
   AvatarImage,
   Sidebar as BasaltSidebar,
-  SidebarUser as BasaltSidebarUser,
   SidebarBrand,
   SidebarFooter,
   SidebarGroup,
@@ -12,6 +11,7 @@ import {
   SidebarItem,
   SidebarNav,
   SidebarToggle,
+  SidebarUser as BasaltSidebarUser,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -39,6 +39,7 @@ import {
   Wallet,
 } from '@nocoo/basalt/icons';
 import { Link, useLocation } from 'react-router';
+
 import { useMe } from '@/hooks/use-me';
 import { resolveNavigationOrigin } from '@/lib/list-origin';
 import {

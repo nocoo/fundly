@@ -1,4 +1,5 @@
 import type { Database } from 'bun:sqlite';
+
 import type { MarketCollection } from '../db/market-publish.ts';
 import { computeMarketBreadth } from '../metrics/market-calc.ts';
 import type { MarketQuote } from '../utils/market-types.ts';
@@ -9,8 +10,8 @@ import {
   shiftMarketDate,
 } from '../utils/market-validation.ts';
 import {
-  CN_WATCHLIST,
   chinaInstrument,
+  CN_WATCHLIST,
   ETF_WATCHLIST,
   INDUSTRY_WATCHLIST,
   MAJOR_INDICES,
@@ -101,9 +102,8 @@ export function recentHistoryStart(
 export function fuyaoHistoryWindows(from: string, to: string, isEtf: boolean) {
   const windows: Array<{ from: string; to: string }> = [];
   const end = shiftMarketDate(to, 1);
-  for (let start = from; start < end; ) {
+  for (let start = from; start < end;) {
     const next = shiftMarketDate(start, isEtf ? 1460 : 3650);
-    // biome-ignore lint/complexity/useMathMinMax: market dates are YYYY-MM-DD strings, not numbers
     const stop = next < end ? next : end;
     windows.push({ from: start, to: stop });
     start = stop;

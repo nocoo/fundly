@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { isMvpFundType, MVP_FUND_TYPES } from '../src/utils/types.ts';
 
 describe('isMvpFundType', () => {

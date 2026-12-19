@@ -2,13 +2,15 @@ import { ContentIsland, SidebarDrawer, SidebarProvider, ThemeToggle } from '@noc
 import { AppHeader, AppHeaderMenuButton, ProjectLinks } from '@nocoo/basalt/components/app-header';
 import {
   AppMain,
-  AppSkipLink,
   AppShell as BasaltAppShell,
+  AppSkipLink,
 } from '@nocoo/basalt/components/app-shell';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
+
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
+
 import { Sidebar } from './sidebar';
 
 interface AppShellProps {
@@ -26,7 +28,6 @@ function AppShellInner({ children, breadcrumbs = [], wallMode = false }: AppShel
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname triggers close on route change
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);

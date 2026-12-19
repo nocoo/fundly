@@ -13,6 +13,7 @@ import { ArrowLeft, ArrowUpRight } from '@nocoo/basalt/icons';
 import { useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import useSWR from 'swr';
+
 import { ApiError, fetchAPI } from '@/api';
 import { CandlestickChart } from '@/components/charts/candlestick-chart';
 import {

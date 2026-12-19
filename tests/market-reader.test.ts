@@ -3,6 +3,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import {
   initMarketSchema,
   upsertMarketDailyBars,
@@ -150,7 +151,7 @@ describe('market source provenance and completeness', () => {
       });
       const reader = new MarketReader({ mode: 'evidence' });
       reader.fuyao = async (path, params = {}): Promise<FuyaoData> => {
-        let item: Array<Record<string, unknown>> = [];
+        let item: Array<Record<string, unknown>>;
         let total: number | undefined;
         if (path.includes('/calendar/')) item = [{ date: '20260904' }];
         else if (path === '/api/meta/tickers/list')

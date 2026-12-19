@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+bun fmt --staged --no-script
+bun lint --staged --no-script --max-warnings=0
+
+snap="$(mktemp -d "${TMPDIR:-/tmp}/fundly-precommit.XXXXXX")"
+trap 'rm -rf "$snap"' EXIT
+git checkout-index --all --force --prefix="$snap/"
+
+for dir in . apps/web apps/worker; do
+  if [ -d "$repo_root/$dir/node_modules" ]; then
+    ln -s "$repo_root/$dir/node_modules" "$snap/$dir/node_modules"
+  fi
+done
+
+bun check --no-script --cwd "$snap"
+bun check --no-script --cwd "$snap" -p tsconfig.scripts.json
+bun check --no-script --cwd "$snap/apps/web"
+bun check --no-script --cwd "$snap/apps/worker"
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "error: gitleaks is required for pre-commit secret scanning" >&2
+  exit 1
+fi
+gitleaks git --staged --no-banner --redact

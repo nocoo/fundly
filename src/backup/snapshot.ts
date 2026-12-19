@@ -18,6 +18,7 @@ import {
 import { dirname } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip, createGzip } from 'node:zlib';
+
 import { SCHEMA_VERSION, V2_REQUIRED_COLUMNS, V3_SELECT_COLUMNS } from '../db/schema.ts';
 
 export function snapPath(sqlite: string): string {
@@ -244,7 +245,7 @@ export function exclusiveRename(from: string, to: string): void {
     linkSync(from, to);
   } catch (error) {
     const code = (error as { code?: string }).code;
-    if (code === 'EEXIST') throw new Error(`refusing to overwrite ${to}`);
+    if (code === 'EEXIST') throw new Error(`refusing to overwrite ${to}`, { cause: error });
     throw error;
   }
   unlinkSync(from);

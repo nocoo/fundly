@@ -14,7 +14,9 @@ export function acquireMarketLock(sqlitePath: string): () => void {
     lock.close();
     const code = (error as { code?: string }).code;
     if (code === 'SQLITE_BUSY' || code === 'SQLITE_LOCKED') {
-      throw new Error('Another macro collector is already running for this SQLite database');
+      throw new Error('Another macro collector is already running for this SQLite database', {
+        cause: error,
+      });
     }
     throw error;
   }

@@ -1,4 +1,5 @@
 import { TagBadge } from '@nocoo/basalt/components/tag-badge';
+
 import { splitFundType } from '@/lib/fund-type';
 import { typeBadgeColor } from '@/lib/type-badge';
 import { cn } from '@/lib/utils';

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { isItemActive, NAV_GROUPS, shouldGroupBeOpenOnMount } from './navigation';
 
 describe('isItemActive', () => {

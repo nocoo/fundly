@@ -1,9 +1,10 @@
 import { Database } from 'bun:sqlite';
 import { expect, test } from 'bun:test';
+
 import { publishMarketCollection } from '../src/db/market-publish.ts';
 import { initMarketSchema } from '../src/db/market-repo.ts';
 import { collectShfe, isPublishedShfeReport } from '../src/fetchers/market-public-collection.ts';
-import { MarketReadError, MarketReader } from '../src/fetchers/market-reader.ts';
+import { MarketReader, MarketReadError } from '../src/fetchers/market-reader.ts';
 import { chinaMarketDate, shiftMarketDate } from '../src/utils/market-validation.ts';
 
 function report(date: string, patch: Record<string, unknown> = {}) {

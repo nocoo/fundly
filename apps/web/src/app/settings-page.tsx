@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@nocoo/basalt/componen
 import { ToggleGroup, ToggleGroupItem } from '@nocoo/basalt/components/toggle-group';
 import { Settings2 } from '@nocoo/basalt/icons';
 import { useState } from 'react';
+
 import { usePageChrome } from '@/components/layout';
 import { PanelHeading } from '@/components/layout/research-layout';
 import { Metric } from '@/components/market/metric';

@@ -1,4 +1,5 @@
 import { Navigate, useLocation } from 'react-router';
+
 import LoadingScreen from '@/components/loading-screen';
 import { useMe } from '@/hooks/use-me';
 import { mustSignIn } from '@/lib/user';

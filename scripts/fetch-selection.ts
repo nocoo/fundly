@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { existsSync } from 'node:fs';
+
 import { openDb } from '../src/db/repo.ts';
 import { initSelectionSchema } from '../src/db/selection-repo.ts';
 import { MarketReader } from '../src/fetchers/market-reader.ts';

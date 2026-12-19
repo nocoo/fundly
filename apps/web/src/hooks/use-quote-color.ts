@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from 'react';
+
 import {
   DEFAULT_QUOTE_COLOR,
   QUOTE_COLOR_EVENT,

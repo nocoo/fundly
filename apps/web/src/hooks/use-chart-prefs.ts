@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from 'react';
+
 import {
   CHART_PREFS_EVENT,
   type ChartPrefs,

@@ -4,14 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check --no-script",
     "test": "bun test src"
   },
   "dependencies": {
     "hono": "4.13.16",
     "jose": "6.2.12"
-  },
-  "devDependencies": {
-    "typescript": "7.0.2"
   }
 }

@@ -1,4 +1,5 @@
 import type { Database } from 'bun:sqlite';
+
 import type {
   MarketBreadth,
   MarketDailyBar,
@@ -102,10 +103,12 @@ export function publishMarketCollection(db: Database, batch: MarketCollection): 
       replaceMarketIndexMembers(db, member.indexId, member.items);
     if (batch.breadth) upsertMarketBreadth(db, { ...batch.breadth, batchId: batch.batchId });
     for (const p of batch.profiles ?? []) {
-      db.query(`INSERT INTO market_etf_profile VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      db.query(
+        `INSERT INTO market_etf_profile VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(instrument_id) DO UPDATE SET established_date=excluded.established_date, fund_scale=excluded.fund_scale,
         fund_manager=excluded.fund_manager, management_company=excluded.management_company, source=excluded.source,
-        collected_at=excluded.collected_at, raw_json=excluded.raw_json`).run(
+        collected_at=excluded.collected_at, raw_json=excluded.raw_json`,
+      ).run(
         p.instrumentId,
         p.establishedDate,
         p.fundScale,

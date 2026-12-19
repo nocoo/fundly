@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { MarketReader } from '../src/fetchers/market-reader.ts';
 import {
   fetchEtfFinancials,

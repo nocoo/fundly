@@ -1,4 +1,5 @@
 import type { Database } from 'bun:sqlite';
+
 import { buildTotalReturn, trWindowReturn } from '../analytics/total-return.ts';
 import { windowStartDate } from '../metrics/dates.ts';
 import {
@@ -7,8 +8,8 @@ import {
   pass4433,
   planReturnLookups,
   RANK_RETURN_FIELDS,
-  type RankReturnField,
   rankPeerGroups,
+  type RankReturnField,
   resolveFundReturns,
 } from '../metrics/index.ts';
 import { ensurePerformanceRankStatsColumn, readDividends, readNav } from './repo.ts';

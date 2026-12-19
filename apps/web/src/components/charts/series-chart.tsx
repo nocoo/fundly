@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+
 import {
   ANIMATION_PROPS,
   AXIS_CONFIG,
@@ -21,8 +22,8 @@ import {
   CHART_TOOLTIP_CURSOR_BAR,
   CHART_TOOLTIP_PROPS,
   CHART_TYPE,
-  GRID_PROPS,
   getChartColor,
+  GRID_PROPS,
   RESPONSIVE_CONTAINER_PROPS,
   seriesFill,
   seriesStroke,
@@ -30,6 +31,7 @@ import {
 } from '@/lib/chart-config';
 import type { ChartPoint, ChartSeries } from '@/lib/chart-data';
 import { formatCompact } from '@/lib/chart-data';
+
 import { SeriesTooltip } from './chart-tooltip';
 
 export type SeriesChartType = 'line' | 'area' | 'bar';

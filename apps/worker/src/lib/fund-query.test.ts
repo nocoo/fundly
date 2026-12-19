@@ -1,5 +1,6 @@
 import { Database } from 'bun:sqlite';
 import { describe, expect, it } from 'bun:test';
+
 import { parseShareClass } from '../../../../src/analytics/share-class';
 import {
   DEFAULT_PAGE_SIZE,

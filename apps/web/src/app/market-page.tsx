@@ -33,6 +33,7 @@ import {
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 import { CandlestickChart } from '@/components/charts/candlestick-chart';
 import {

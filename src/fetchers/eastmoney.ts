@@ -166,7 +166,7 @@ export function parseNavPoints(
 ): NavPoint[] {
   if (!netWorthRaw) return [];
 
-  let netWorth: Array<{ x: number; y: number; equityReturn?: number }> = [];
+  let netWorth: Array<{ x: number; y: number; equityReturn?: number }>;
   try {
     netWorth = JSON.parse(jsToJson(netWorthRaw));
   } catch {

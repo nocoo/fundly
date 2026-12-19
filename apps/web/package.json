@@ -7,7 +7,7 @@
     "dev": "vite --port 7044",
     "build": "vite build",
     "preview": "vite preview --port 7044",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check --no-script",
     "test": "bun test src",
     "test:e2e": "bun run scripts/run-e2e.ts",
     "test:navigation": "bun test ./scripts/navigation.browser.ts"
@@ -32,7 +32,6 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "6.1.1",
     "tailwindcss": "4.3.3",
-    "typescript": "7.0.2",
     "vite": "8.3.7"
   }
 }

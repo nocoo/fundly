@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { computeExcessHs300, computeTop10Weight } from '../../src/analytics/structure-metrics.ts';
 
 describe('computeTop10Weight', () => {

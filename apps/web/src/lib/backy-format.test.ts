@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { envBadgeClass, formatFileSize, formatTimeAgo } from './backy-format';
 
 describe('formatFileSize', () => {

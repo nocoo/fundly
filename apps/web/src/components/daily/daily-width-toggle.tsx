@@ -1,4 +1,5 @@
 import { ToggleGroup, ToggleGroupItem } from '@nocoo/basalt/components/toggle-group';
+
 import { useDailyWidthMode } from '@/hooks/use-daily-width-mode';
 import { DAILY_WIDTH_MODE_OPTIONS, type DailyWidthMode } from '@/lib/daily-width-mode';
 

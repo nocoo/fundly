@@ -169,8 +169,7 @@ export function mapEtfRowToDto(r: Record<string, unknown>): EtfRowDto {
     scaleYi: parseFiniteNumber(r.scaleYi ?? r.scale_yi) ?? null,
     scalePeriod: (r.scalePeriod ?? r.scale_period ?? null) as string | null,
     scaleDisclosureDate: (r.scaleDisclosureDate ?? r.scale_disclosure_date ?? null) as
-      | string
-      | null,
+      string | null,
     scaleSource: (r.scaleSource ?? r.scale_source ?? null) as string | null,
     historyAsof: (r.historyAsof ?? r.history_asof ?? null) as string | null,
     navRiskBasis: (r.navRiskBasis ?? r.nav_risk_basis ?? null) as string | null,
@@ -1093,7 +1092,7 @@ export async function listSelectionStocks(
   }
 
   // PE / PB / PS / PCF 升序排时：正数最便宜排最前，负数次之，null 排在最后
-  let orderSql = '';
+  let orderSql: string;
   if (['pe_ttm', 'pb_mrq', 'ps_ttm', 'pcf_ttm'].includes(sortKey) && order === 'ASC') {
     orderSql = `CASE WHEN ${sortKey} IS NULL THEN 2 WHEN ${sortKey} <= 0 THEN 1 ELSE 0 END, ${sortKey} ASC, symbol ASC`;
   } else if (sortKey === 'ticker' || sortKey === 'symbol') {

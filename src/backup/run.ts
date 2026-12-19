@@ -1,5 +1,6 @@
 import { Database } from 'bun:sqlite';
 import { dirname } from 'node:path';
+
 import { DEFAULT_DB_PATH, initSchema } from '../db/repo.ts';
 import {
   abortDirectUpload,

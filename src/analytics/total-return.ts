@@ -43,11 +43,9 @@ export function buildTotalReturn(
     if (!cur) continue;
     const daily = cur.dailyReturn;
     let ret: number | null = null;
-    let usedUnitRatio = false;
     if (daily != null && Number.isFinite(daily)) {
       ret = daily / 100;
     } else if (prev.unitNav > 0 && Number.isFinite(cur.unitNav)) {
-      usedUnitRatio = true;
       let add = 0;
       let split = 1;
       for (const event of byDate.get(cur.navDate) ?? []) {
@@ -73,10 +71,8 @@ export function buildTotalReturn(
       prev = cur;
       continue;
     }
-    if (!usedUnitRatio) {
-      tr *= 1 + ret;
-      out.push({ navDate: cur.navDate, trNav: tr });
-    }
+    tr *= 1 + ret;
+    out.push({ navDate: cur.navDate, trNav: tr });
     prev = cur;
   }
   return out.length > 0 ? out : null;

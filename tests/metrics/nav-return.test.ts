@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { navReturn } from '../../src/metrics/index.ts';
 
 describe('navReturn', () => {

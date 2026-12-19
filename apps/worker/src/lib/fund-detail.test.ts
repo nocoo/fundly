@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { mapFundDetail } from './fund-detail';
 
 describe('mapFundDetail', () => {

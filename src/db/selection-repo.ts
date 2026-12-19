@@ -3,6 +3,7 @@
  */
 
 import type { Database } from 'bun:sqlite';
+
 import type {
   SelectionCollectionStatus,
   SelectionDailyBar,
@@ -176,7 +177,8 @@ export function replaceSelectionEtfNav(
  * 写入 ETF Profile
  */
 export function upsertSelectionEtfProfile(db: Database, profile: SelectionEtfProfile): void {
-  db.query(`
+  db.query(
+    `
     INSERT INTO selection_etf_profile (
       symbol, estab_date, mgmt_name, manager_name, fund_scale, mgmt_fee_pct, custody_fee_pct, collected_at, raw_json
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -189,7 +191,8 @@ export function upsertSelectionEtfProfile(db: Database, profile: SelectionEtfPro
       custody_fee_pct = excluded.custody_fee_pct,
       collected_at = excluded.collected_at,
       raw_json = excluded.raw_json
-  `).run(
+  `,
+  ).run(
     profile.symbol,
     profile.estabDate ?? null,
     profile.mgmtName ?? null,
@@ -409,13 +412,15 @@ export function upsertSelectionStockIndicators(
   db: Database,
   indicators: SelectionStockFinancialIndicators,
 ): void {
-  db.query(`
+  db.query(
+    `
     INSERT INTO selection_stock_financial_indicators (symbol, report, abilities_json, collected_at)
     VALUES (?, ?, ?, ?)
     ON CONFLICT(symbol, report) DO UPDATE SET
       abilities_json = excluded.abilities_json,
       collected_at = excluded.collected_at
-  `).run(
+  `,
+  ).run(
     indicators.symbol,
     indicators.report,
     JSON.stringify(indicators.abilities),
@@ -430,7 +435,8 @@ export function updateSelectionCollectionStatus(
   db: Database,
   status: SelectionCollectionStatus,
 ): void {
-  db.query(`
+  db.query(
+    `
     INSERT INTO selection_collection_status (
       scope, last_success_at, last_attempt_at, success, catalog_count, valid_count, error_message, details_json, updated_at
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -443,7 +449,8 @@ export function updateSelectionCollectionStatus(
       error_message = excluded.error_message,
       details_json = excluded.details_json,
       updated_at = excluded.updated_at
-  `).run(
+  `,
+  ).run(
     status.scope,
     status.lastSuccessAt ?? null,
     status.lastAttemptAt,

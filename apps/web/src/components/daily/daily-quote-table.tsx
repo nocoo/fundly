@@ -6,6 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from '@nocoo/basalt/components/table';
+
 import { useQuoteColor } from '@/hooks/use-quote-color';
 import { changeTone, type GfmTable, parseChangeCell } from '@/lib/daily-md';
 import { quoteToneClass } from '@/lib/quote-color';

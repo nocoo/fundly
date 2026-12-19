@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+
 import { logger } from '../src/utils/logger.ts';
 
 const originalLog = console.log;

@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { extractMinSubscribeAmount, extractPct, parseJjflHtml } from '../src/fetchers/fees.ts';
 
 describe('extractPct', () => {

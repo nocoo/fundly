@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { aggregateMarketBars, type HistoryBar, yearsBefore } from '../src/metrics/market-bars.ts';
 
 const bar = (

@@ -1,4 +1,5 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
+
 import {
   ANIMATION_PROPS,
   CHART_HEIGHTS,
@@ -7,6 +8,7 @@ import {
   RESPONSIVE_CONTAINER_PROPS,
 } from '@/lib/chart-config';
 import { formatMetric } from '@/lib/format-number';
+
 import { SeriesTooltip } from './chart-tooltip';
 
 export function SharePie({

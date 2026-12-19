@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { emptyDashboard, formatCount } from './dashboard-vm';
 
 describe('emptyDashboard', () => {

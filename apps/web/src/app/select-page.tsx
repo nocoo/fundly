@@ -12,6 +12,7 @@ import { ChevronDown, Search, SlidersHorizontal } from '@nocoo/basalt/icons';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 import { DataInfo } from '@/components/charts/market-chart-controls';
 import { FilterCheck } from '@/components/filters/filter-check';
@@ -36,11 +37,11 @@ import {
   rankingRedirectPath,
   readStoredSelect,
   SELECT_PAGE_SIZE,
-  type SelectLens,
-  type SelectState,
   selectApiPath,
+  type SelectLens,
   selectSearchDirty,
   selectSearchEmpty,
+  type SelectState,
   selectUrlState,
   writeStoredSelect,
 } from '@/lib/select-vm';

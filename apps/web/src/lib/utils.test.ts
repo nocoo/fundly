@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import { cn, getAvatarColor, hashString } from './utils';
 
 describe('utils', () => {

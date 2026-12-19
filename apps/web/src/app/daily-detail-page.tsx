@@ -3,6 +3,7 @@ import { PageHeader } from '@nocoo/basalt/components/page-header';
 import { ArrowLeft } from '@nocoo/basalt/icons';
 import { Link, useParams } from 'react-router';
 import useSWR from 'swr';
+
 import { ApiError, fetchAPI } from '@/api';
 import { DataInfo } from '@/components/charts/market-chart-controls';
 import { DailyReportView } from '@/components/daily/daily-report-view';

@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { macroExitCode } from '../scripts/fetch-macro.ts';
 import { parseWatchlistSnapshot } from '../src/fetchers/market-fuyao-collection.ts';
 import { isPublishedShfeReport } from '../src/fetchers/market-public-collection.ts';

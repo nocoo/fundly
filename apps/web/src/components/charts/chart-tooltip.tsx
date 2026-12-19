@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+
 import { chartTextStyle, getChartColor, TOOLTIP_STYLES } from '@/lib/chart-config';
 import { formatCompact, type TooltipRow, tooltipRowsFromPayload } from '@/lib/chart-data';
 import { cn } from '@/lib/utils';

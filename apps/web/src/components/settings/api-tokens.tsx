@@ -17,6 +17,7 @@ import {
   TableRow,
 } from '@nocoo/basalt/components/table';
 import { useState } from 'react';
+
 import {
   API_TOKEN_SCOPES,
   type ApiTokenItem,

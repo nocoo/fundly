@@ -2,6 +2,7 @@ import { Button, Input } from '@nocoo/basalt';
 import { ChevronRight } from '@nocoo/basalt/icons';
 import { type ReactNode, useId, useMemo, useState } from 'react';
 import useSWR from 'swr';
+
 import { fetchAPI } from '@/api';
 import { SeriesChart } from '@/components/charts/series-chart';
 import { TypeBadge } from '@/components/funds/type-badge';

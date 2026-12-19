@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
+
 import { getChartColor } from '@/lib/chart-config';
 import { formatMetric } from '@/lib/format-number';
 import { type AnnualStatement, annualTrendPoints } from '@/lib/stock-financial-chart';
+
 import { SeriesChart } from './series-chart';
 
 const series = [

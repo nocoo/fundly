@@ -10,6 +10,7 @@
  */
 
 import type { Database } from 'bun:sqlite';
+
 import { buildTotalReturn } from '../analytics/total-return.ts';
 import { computeEtfPremiumDiscount, computeRollingReturn } from '../metrics/market-calc.ts';
 import {

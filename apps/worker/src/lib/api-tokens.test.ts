@@ -2,7 +2,9 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import { Hono } from 'hono';
+
 import { hashToken, TokenStore } from './api-tokens';
 import type { AuthConfig } from './auth-config';
 import { READ_RESOURCES } from './read-resources';

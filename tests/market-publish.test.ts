@@ -1,5 +1,6 @@
 import { Database } from 'bun:sqlite';
 import { afterEach, describe, expect, test } from 'bun:test';
+
 import { type MarketCollection, publishMarketCollection } from '../src/db/market-publish.ts';
 import { initMarketSchema, updateMarketSourceStatus } from '../src/db/market-repo.ts';
 import { initSchema } from '../src/db/repo.ts';

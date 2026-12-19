@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { assignShareGroups, parseShareClass } from '../../src/analytics/share-class.ts';
 
 describe('parseShareClass', () => {

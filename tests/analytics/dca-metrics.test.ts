@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { computeDcaMetrics } from '../../src/analytics/dca-metrics.ts';
 
 describe('computeDcaMetrics', () => {

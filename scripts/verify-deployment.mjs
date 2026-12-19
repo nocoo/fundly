@@ -1,77 +1,89 @@
-import { readFileSync } from "node:fs";
-import { setTimeout as delay } from "node:timers/promises";
+import { readFileSync } from 'node:fs';
+import { setTimeout as delay } from 'node:timers/promises';
 
 function packageVersion() {
   try {
-    return JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+    return JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
   } catch {
-    throw new Error("cannot read expected package version");
+    throw new Error('cannot read expected package version');
   }
 }
 
 function validateRelease(sourceSha, imageManifest) {
-  if (!/^[a-f0-9]{40}$/.test(sourceSha)) throw new Error("SOURCE_SHA must be a full commit SHA");
+  if (!/^[a-f0-9]{40}$/.test(sourceSha)) throw new Error('SOURCE_SHA must be a full commit SHA');
   let releases;
   try {
     releases = JSON.parse(imageManifest);
   } catch {
-    throw new Error("RELEASE_IMAGES must be valid JSON");
+    throw new Error('RELEASE_IMAGES must be valid JSON');
   }
-  if (!Array.isArray(releases) || releases.length !== 1) throw new Error("expected exactly one deployed image");
+  if (!Array.isArray(releases) || releases.length !== 1)
+    throw new Error('expected exactly one deployed image');
   const [release] = releases;
   if (
-    release?.service !== "web"
-    || release.image !== "ghcr.io/nocoo/fundly"
-    || release.sourceSha !== sourceSha
-    || !/^sha256:[a-f0-9]{64}$/.test(release.digest ?? "")
+    release?.service !== 'web' ||
+    release.image !== 'ghcr.io/nocoo/fundly' ||
+    release.sourceSha !== sourceSha ||
+    !/^sha256:[a-f0-9]{64}$/.test(release.digest ?? '')
   ) {
-    throw new Error("release manifest does not prove the Fundly image digest and source revision");
+    throw new Error('release manifest does not prove the Fundly image digest and source revision');
   }
   return release;
 }
 
 function validateTarget(target) {
-  if (!target) throw new Error("DEPLOY_URL is required");
+  if (!target) throw new Error('DEPLOY_URL is required');
   let url;
   try {
     url = new URL(target);
   } catch {
-    throw new Error("DEPLOY_URL must be an absolute URL");
+    throw new Error('DEPLOY_URL must be an absolute URL');
   }
-  if (url.protocol !== "https:" || url.hostname !== "fundly.hexly.ai" || url.pathname !== "/" || url.search || url.hash) {
-    throw new Error("DEPLOY_URL must be the canonical https://fundly.hexly.ai origin without a path");
+  if (
+    url.protocol !== 'https:' ||
+    url.hostname !== 'fundly.hexly.ai' ||
+    url.pathname !== '/' ||
+    url.search ||
+    url.hash
+  ) {
+    throw new Error(
+      'DEPLOY_URL must be the canonical https://fundly.hexly.ai origin without a path',
+    );
   }
   return url;
 }
 
 async function fetchResponse(fetchImpl, url) {
   try {
-    return await fetchImpl(url, { signal: AbortSignal.timeout(15_000), redirect: "error" });
+    return await fetchImpl(url, { signal: AbortSignal.timeout(15_000), redirect: 'error' });
   } catch {
     throw new Error(`request to ${url.pathname} failed`);
   }
 }
 
 async function verifyProduction({ target, originMarker, expectedVersion, fetchImpl, sleep }) {
-  if (originMarker !== "jp4") throw new Error("production verification requires DEPLOY_ORIGIN_MARKER=jp4");
+  if (originMarker !== 'jp4')
+    throw new Error('production verification requires DEPLOY_ORIGIN_MARKER=jp4');
   const origin = validateTarget(target);
   for (let attempt = 0; attempt < 5; attempt += 1) {
-    const liveResponse = await fetchResponse(fetchImpl, new URL("/api/live", origin));
+    const liveResponse = await fetchResponse(fetchImpl, new URL('/api/live', origin));
     const live = await liveResponse.json().catch(() => null);
-    const originHeader = liveResponse.headers.get("x-fundly-origin");
+    const originHeader = liveResponse.headers.get('x-fundly-origin');
     if (
-      liveResponse.status === 200
-      && live?.status === "ok"
-      && live.version === expectedVersion
-      && live.database?.connected === true
-      && liveResponse.headers.get("cache-control") === "no-store"
-      && (originHeader === "jp4" || live.component === "jp4")
+      liveResponse.status === 200 &&
+      live?.status === 'ok' &&
+      live.version === expectedVersion &&
+      live.database?.connected === true &&
+      liveResponse.headers.get('cache-control') === 'no-store' &&
+      (originHeader === 'jp4' || live.component === 'jp4')
     ) {
       return `Production origin verified: jp4, Fundly ${expectedVersion}, database connected`;
     }
     if (attempt < 4) await sleep(5_000);
   }
-  throw new Error("production /api/live did not prove jp4 origin, expected version, and database health");
+  throw new Error(
+    'production /api/live did not prove jp4 origin, expected version, and database health',
+  );
 }
 
 export async function verifyDeployment({
@@ -85,13 +97,13 @@ export async function verifyDeployment({
 }) {
   const release = validateRelease(sourceSha, imageManifest);
   const expectedVersion = packageVersion();
-  if (phase === "precutover") {
+  if (phase === 'precutover') {
     return `Private acceptance only: ${release.image}@${release.digest} from ${sourceSha}; public origin was not contacted`;
   }
-  if (phase === "production") {
+  if (phase === 'production') {
     return verifyProduction({ target, originMarker, expectedVersion, fetchImpl, sleep });
   }
-  throw new Error("DEPLOY_PHASE must be explicitly set to precutover or production");
+  throw new Error('DEPLOY_PHASE must be explicitly set to precutover or production');
 }
 
 async function main() {
@@ -100,8 +112,8 @@ async function main() {
     phase,
     target,
     originMarker,
-    sourceSha: process.env.SOURCE_SHA ?? "",
-    imageManifest: process.env.RELEASE_IMAGES ?? "",
+    sourceSha: process.env.SOURCE_SHA ?? '',
+    imageManifest: process.env.RELEASE_IMAGES ?? '',
   });
   console.log(message);
 }

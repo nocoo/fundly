@@ -1,4 +1,5 @@
 import type { TagColor } from '@nocoo/basalt/components/tag-badge';
+
 import { hashString } from './utils';
 
 const TAG_COLOR_POOL = [

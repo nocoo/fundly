@@ -1,5 +1,6 @@
 import type { Context, Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
+
 import type { AuthConfig } from './auth-config';
 import { isEmailAllowed } from './auth-config';
 import { buildAuthorizeUrl, exchangeCode, randomToken, requestOrigin } from './google-oauth';
@@ -7,9 +8,9 @@ import {
   cookieSecure,
   OAUTH_COOKIE,
   OAUTH_TTL_SEC,
+  safeRedirectPath,
   SESSION_COOKIE,
   SESSION_TTL_SEC,
-  safeRedirectPath,
   signOAuthState,
   signSession,
   verifyOAuthState,

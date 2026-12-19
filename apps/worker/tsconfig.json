@@ -15,10 +15,6 @@
     "noFallthroughCasesInSwitch": true,
     "verbatimModuleSyntax": true
   },
-  "include": [
-    "src/**/*.ts",
-    "../../src/metrics/**/*.ts",
-    "../../src/analytics/share-class.ts"
-  ],
+  "include": ["src/**/*.ts", "../../src/metrics/**/*.ts", "../../src/analytics/share-class.ts"],
   "exclude": ["node_modules", "src/**/*.test.ts", "../../src/metrics/selection-calc.ts"]
 }

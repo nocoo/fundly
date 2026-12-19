@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
+
 import { fetchDividends } from '../src/fetchers/dividend.ts';
 import { fetchFundList, fetchPingzhongData } from '../src/fetchers/eastmoney.ts';
 import { fetchFees } from '../src/fetchers/fees.ts';
 import { fetchManagers } from '../src/fetchers/manager.ts';
 import { fetchPortfolio } from '../src/fetchers/portfolio.ts';
 
-// biome-ignore lint/suspicious/noExplicitAny: Bun.serve return type is generic; local test scope
-let server: any;
+let server: ReturnType<typeof Bun.serve>;
 
 beforeEach(() => {
   server = Bun.serve({

@@ -10,8 +10,8 @@ import {
   fundListSql,
   isRiskSortKey,
   isSelectSortKey,
-  type RiskDimCaps,
   resolveFundListQuery,
+  type RiskDimCaps,
   SELECT_SORT_KEYS,
   type SelectDimCaps,
 } from './fund-query';
@@ -23,8 +23,8 @@ import {
   navReturn,
   parseRankStats,
   planReturnLookups,
-  type ReturnField,
   resolveFundReturns,
+  type ReturnField,
 } from './period-returns';
 
 export async function listFundSiblings(exec: QueryExec, code: string) {

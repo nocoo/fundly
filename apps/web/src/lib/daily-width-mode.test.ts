@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+
 import {
-  DEFAULT_DAILY_WIDTH_MODE,
   dailyPageWidthClass,
+  DEFAULT_DAILY_WIDTH_MODE,
   parseDailyWidthMode,
   readStoredDailyWidthMode,
   writeStoredDailyWidthMode,
