@@ -1,3 +1,8 @@
+## 0.6.18 — 2026-12-19
+
+- chore(docker): bump bun image to 1.5.0
+- chore: migrate to bun 1.5 and base-ci v2026.28
+
 ## 0.6.17 — 2026-12-19
 
 - ci: bump base-ci to v2026.27 and Node.js to 26.15.1 (CVE-2026-143945)
