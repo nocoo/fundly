@@ -28,7 +28,6 @@ Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.y
 
 - `L2`: `N/A` (in `L1`/`L3`); `L1`: aggregate LCOV `>=90%` lines/functions (`source-globs` omitted; UI/script entries excluded in `bunfig.toml`, covered by `L3`/`L4`); `docs/claims review`: `manual`.
 - `bun lint` lacks built-in `css/*`, `html/*`, and `performance/noDelete` rules; `security/noSecrets` is enforced by `gitleaks` (G1 + `.githooks/pre-commit`). `bun test` LCOV omits `BRF/BRH` branch records.
-- `Dockerfile` stays pinned to `oven/bun:1.4.4@sha256:...` (`COPY` updated to `bunfig.toml`); bump digest in a separate release/runtime change.
 
 ## Resources & Isolation
 
