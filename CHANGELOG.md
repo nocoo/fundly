@@ -1,3 +1,8 @@
+## 0.6.19 — 2026-12-20
+
+- chore(deps): upgrade basalt to 3.7.0 and adopt structured SidebarItem
+- fix(docker): allow bunfig.toml in build context
+
 ## 0.6.18 — 2026-12-19
 
 - chore(docker): bump bun image to 1.5.0
