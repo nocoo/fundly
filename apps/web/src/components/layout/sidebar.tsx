@@ -7,16 +7,11 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarHeader,
-  SidebarIconItem,
   SidebarItem,
   SidebarNav,
   SidebarToggle,
   SidebarUser as BasaltSidebarUser,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
 } from '@nocoo/basalt';
-import { useSidebar } from '@nocoo/basalt/components/sidebar';
 import {
   Award,
   BarChart3,
@@ -122,7 +117,6 @@ interface SidebarProps {
 export function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
   const { pathname, state } = useLocation();
   const listOrigin = resolveNavigationOrigin(pathname, state);
-  const { collapsed } = useSidebar();
   const { data: user, error: userError, isLoading: userLoading } = useMe();
   const host = typeof window === 'undefined' ? '' : window.location.host;
   const {
@@ -132,7 +126,6 @@ export function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
     avatar: userAvatar,
   } = sidebarUserState(userLoading, userError, user, host);
   const canSignOut = Boolean(user?.authenticated);
-  const isCollapsed = mobile ? false : collapsed;
 
   const face = (
     <Avatar className="shrink-0">
@@ -167,56 +160,29 @@ export function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
           }
         />
       </SidebarHeader>
-      {isCollapsed ? (
-        <SidebarNav aria-label="主导航">
-          {ALL_NAV_ITEMS.map((item) => {
-            const isActive = isItemActive(item.href, pathname, listOrigin);
-            return (
-              <Tooltip key={item.href} delayDuration={0}>
-                <TooltipTrigger asChild>
-                  <SidebarIconItem
-                    href={item.href}
-                    active={isActive}
-                    aria-label={item.label}
-                    onClick={onNavigate}
-                  >
-                    <item.icon className="h-4 w-4" strokeWidth={1.5} />
-                    <span className="sr-only">{item.label}</span>
-                  </SidebarIconItem>
-                </TooltipTrigger>
-                <TooltipContent side="right" sideOffset={8}>
-                  {item.label}
-                </TooltipContent>
-              </Tooltip>
-            );
-          })}
-        </SidebarNav>
-      ) : (
-        <SidebarNav aria-label="主导航">
-          {NAV_GROUPS.map((group) => (
-            <SidebarGroup
-              key={group.label}
-              label={group.label}
-              defaultOpen={shouldGroupBeOpenOnMount(group, pathname, listOrigin)}
-            >
-              {group.items.map((item) => {
-                const isActive = isItemActive(item.href, pathname, listOrigin);
-                return (
-                  <SidebarItem
-                    key={item.href}
-                    href={item.href}
-                    active={isActive}
-                    onClick={onNavigate}
-                  >
-                    <item.icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                    <span className="flex-1 truncate text-left">{item.label}</span>
-                  </SidebarItem>
-                );
-              })}
-            </SidebarGroup>
-          ))}
-        </SidebarNav>
-      )}
+      <SidebarNav aria-label="主导航">
+        {NAV_GROUPS.map((group) => (
+          <SidebarGroup
+            key={group.label}
+            label={group.label}
+            defaultOpen={shouldGroupBeOpenOnMount(group, pathname, listOrigin)}
+          >
+            {group.items.map((item) => {
+              const isActive = isItemActive(item.href, pathname, listOrigin);
+              return (
+                <SidebarItem
+                  key={item.href}
+                  href={item.href}
+                  active={isActive}
+                  icon={<item.icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
+                  label={item.label}
+                  onClick={onNavigate}
+                />
+              );
+            })}
+          </SidebarGroup>
+        ))}
+      </SidebarNav>
       <SidebarFooter>
         <BasaltSidebarUser
           name={userName}
