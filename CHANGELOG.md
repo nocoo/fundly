@@ -1,3 +1,15 @@
+## 0.6.20 — 2026-12-26
+
+- build(docker): use bun aot and distroless runtime
+- refactor(ui): migrate bare HTML controls and sortable table headers to Basalt primitives
+- style(ui): normalize basalt spacing, padding, radii, ink, and surfaces
+- style(ui): revert basalt anti-clipping hacks and strip CSS overrides
+- chore(deps): bump @nocoo/basalt to ^3.10.0
+- chore(deps): bump @nocoo/basalt to ^3.8.0
+- Merge pull request #117 from nocoo/chore/base-ci-v2026-29
+- fix(deps): bump vulnerable hono/es-toolkit for G2 OSV check
+- chore(ci): bump base-ci to v2026.29
+
 ## 0.6.19 — 2026-12-20
 
 - chore(deps): upgrade basalt to 3.7.0 and adopt structured SidebarItem
