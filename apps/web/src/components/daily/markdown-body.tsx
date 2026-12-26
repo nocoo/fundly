@@ -1,3 +1,11 @@
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@nocoo/basalt/components/table';
 import type { Components } from 'react-markdown';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -10,11 +18,16 @@ const components: Components = {
       {children}
     </a>
   ),
-  table: ({ children, ...props }) => (
+  table: ({ children, node: _node, ...props }) => (
     <div className="daily-md-table-wrap">
-      <table {...props}>{children}</table>
+      <Table {...props}>{children}</Table>
     </div>
   ),
+  thead: ({ children, node: _node, ...props }) => <TableHeader {...props}>{children}</TableHeader>,
+  tbody: ({ children, node: _node, ...props }) => <TableBody {...props}>{children}</TableBody>,
+  tr: ({ children, node: _node, ...props }) => <TableRow {...props}>{children}</TableRow>,
+  th: ({ children, node: _node, ...props }) => <TableHead {...props}>{children}</TableHead>,
+  td: ({ children, node: _node, ...props }) => <TableCell {...props}>{children}</TableCell>,
 };
 
 export function MarkdownBody({ markdown, className }: { markdown: string; className?: string }) {

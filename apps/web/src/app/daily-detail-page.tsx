@@ -120,13 +120,9 @@ export default function DailyDetailPage() {
           title="无法加载日报"
           description={error instanceof Error ? error.message : '请稍后重试。'}
           action={
-            <button
-              type="button"
-              className="text-xs text-basalt-primary underline-offset-2 hover:underline"
-              onClick={() => void mutate()}
-            >
+            <Button variant="outline" size="sm" onClick={() => void mutate()}>
               重试
-            </button>
+            </Button>
           }
         />
       ) : isLoading || !data ? (

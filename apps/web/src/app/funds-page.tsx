@@ -7,8 +7,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableSortableHeader,
 } from '@nocoo/basalt/components/table';
-import { ArrowDown, ArrowUp, Search } from '@nocoo/basalt/icons';
+import { ArrowUp, Search } from '@nocoo/basalt/icons';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import useSWR from 'swr';
@@ -303,20 +304,14 @@ export default function FundsPage() {
                             : undefined
                       }
                     >
-                      <Button
-                        variant="ghost"
-                        className="research-sort"
+                      <TableSortableHeader
+                        textAlign={RETURN_KEYS.has(key) ? 'end' : 'start'}
+                        sorted={sort === key ? dir : undefined}
                         onClick={() => toggleSort(key)}
+                        className={sort === key ? 'text-basalt-primary' : undefined}
                       >
                         {label}
-                        {sort === key ? (
-                          dir === 'asc' ? (
-                            <ArrowUp className="size-3 text-basalt-primary" />
-                          ) : (
-                            <ArrowDown className="size-3 text-basalt-primary" />
-                          )
-                        ) : null}
-                      </Button>
+                      </TableSortableHeader>
                     </TableHead>
                   ))}
                 </TableRow>

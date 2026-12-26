@@ -7,8 +7,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableSortableHeader,
 } from '@nocoo/basalt/components/table';
-import { ArrowDown, ArrowUp, ArrowUpDown, RefreshCw, Search } from '@nocoo/basalt/icons';
+import { RefreshCw, Search } from '@nocoo/basalt/icons';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import useSWR from 'swr';
@@ -245,25 +246,15 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
   ) => {
     const isActive = state.sort === sortField;
     return (
-      <button
-        type="button"
-        className={`inline-flex items-center gap-1 font-semibold hover:text-basalt-foreground transition-colors cursor-pointer select-none ${
-          align === 'right' ? 'ml-auto' : ''
-        } ${isActive ? 'text-basalt-primary' : 'text-basalt-muted-foreground'}`}
+      <TableSortableHeader
+        textAlign={align === 'right' ? 'end' : 'start'}
+        sorted={isActive ? state.order : undefined}
         onClick={() => handleSort(sortField)}
         aria-label={`按${label}排序`}
+        className={isActive ? 'text-basalt-primary' : undefined}
       >
-        <span>{label}</span>
-        {isActive ? (
-          state.order === 'asc' ? (
-            <ArrowUp className="size-3 text-basalt-primary" />
-          ) : (
-            <ArrowDown className="size-3 text-basalt-primary" />
-          )
-        ) : (
-          <ArrowUpDown className="size-3 opacity-40 hover:opacity-100" />
-        )}
-      </button>
+        {label}
+      </TableSortableHeader>
     );
   };
 

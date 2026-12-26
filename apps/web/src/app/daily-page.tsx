@@ -1,4 +1,4 @@
-import { LayerCard } from '@nocoo/basalt';
+import { Button, LayerCard } from '@nocoo/basalt';
 import { PageHeader } from '@nocoo/basalt/components/page-header';
 import { ChevronRight, Newspaper } from '@nocoo/basalt/icons';
 import { Link } from 'react-router';
@@ -58,13 +58,9 @@ export default function DailyPage() {
           }
           action={
             error ? (
-              <button
-                type="button"
-                className="text-xs text-basalt-primary underline-offset-2 hover:underline"
-                onClick={() => void mutate()}
-              >
+              <Button variant="ghost" size="sm" onClick={() => void mutate()}>
                 重试
-              </button>
+              </Button>
             ) : null
           }
         />
