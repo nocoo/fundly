@@ -17,7 +17,7 @@ import type { AuthConfig } from '../src/lib/auth-config.ts';
 import type { getMarketBars, MarketOverviewData } from '../src/lib/market-service.ts';
 import { SESSION_COOKIE, signSession } from '../src/lib/session.ts';
 import { APP_VERSION } from '../src/lib/version.ts';
-import { createApi, withMarketSnapshot } from './app.ts';
+import { createApi, resolveBackupCommand, withMarketSnapshot } from './app.ts';
 
 const cleanup: Array<() => void> = [];
 afterEach(() => {
@@ -54,6 +54,15 @@ function database(market = true) {
 }
 
 describe('local market API integration', () => {
+  test('resolveBackupCommand dispatches --backup in AOT binaries and bun run otherwise', () => {
+    expect(resolveBackupCommand('/app', true, '/app/fundly')).toEqual(['/app/fundly', '--backup']);
+    expect(resolveBackupCommand('/repo', false, '/usr/local/bin/bun')).toEqual([
+      'bun',
+      'run',
+      '/repo/scripts/backup.ts',
+    ]);
+  });
+
   test('public health checks the real SQLite catalogue and reports read failures', async () => {
     const { path, db } = database(false);
     const app = createApi(path, { authDbPath: ':memory:' });

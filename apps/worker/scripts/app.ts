@@ -1,3 +1,4 @@
+import { feature } from 'bun:bundle';
 import { Database } from 'bun:sqlite';
 import { existsSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -54,6 +55,14 @@ export function defaultSqlitePath(): string {
   return resolve(process.env.FUNDLY_SQLITE ?? `${import.meta.dirname}/../../../data/fundly.db`);
 }
 
+export function resolveBackupCommand(
+  repoRoot: string,
+  isAot: boolean,
+  execPath = process.execPath,
+): string[] {
+  return isAot ? [execPath, '--backup'] : ['bun', 'run', resolve(repoRoot, 'scripts/backup.ts')];
+}
+
 function sqliteExec(db: Database): QueryExec {
   return {
     async all<T>(sql: string, params: SqlBinding[] = []) {
@@ -104,7 +113,10 @@ export function createApi(
 ): Hono {
   const sqlite = openReadonlySqlite(sqlitePath);
   const app = new Hono();
-  const repoRoot = resolve(import.meta.dirname, '../../..');
+  const repoRoot = resolve(
+    process.env.FUNDLY_ROOT_DIR ??
+      (feature('FUNDLY_AOT') ? '/app' : resolve(import.meta.dirname, '../../..')),
+  );
   const auth = opts.auth ?? loadAuthConfig(process.env, true);
 
   const originPolicy = opts.originPolicy ?? defaultOriginPolicy(auth.originOverride);
@@ -214,7 +226,10 @@ export function createApi(
       return c.json({ status: 'running', job: resolveBackupJob(sqlitePath) }, 202);
     }
     const startedAt = new Date().toISOString();
-    const child = Bun.spawn(['bun', 'run', resolve(repoRoot, 'scripts/backup.ts')], {
+    const backupCommand = feature('FUNDLY_AOT')
+      ? resolveBackupCommand(repoRoot, true)
+      : resolveBackupCommand(repoRoot, false);
+    const child = Bun.spawn(backupCommand, {
       cwd: repoRoot,
       env: { ...process.env, FUNDLY_SQLITE: sqlitePath },
       stdin: 'ignore',

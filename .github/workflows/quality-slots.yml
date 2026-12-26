@@ -281,7 +281,7 @@ jobs:
           docker run --rm \
             --volume "${volume}:/data" \
             "fundly-ci:${GITHUB_SHA}" \
-            bun run scripts/init-db.ts /data/fundly.db
+            --init-db /data/fundly.db
           docker run --detach \
             --name "$container" \
             --publish 17040:8080 \
@@ -290,11 +290,14 @@ jobs:
             "fundly-ci:${GITHUB_SHA}"
           for attempt in $(seq 1 30); do
             if live_body=$(curl --fail --silent --show-error http://127.0.0.1:17040/api/live 2>/dev/null) && grep -q '"status":"ok"' <<<"$live_body"; then
+              version_out=$(docker exec "$container" /app/fundly --version)
+              grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' <<<"$version_out"
+              docker exec "$container" /app/fundly --healthcheck
               home_body=$(curl --fail --silent --show-error http://127.0.0.1:17040/)
               grep -q '<div id="root">' <<<"$home_body"
               me_body=$(curl --fail --silent --show-error http://127.0.0.1:17040/api/me)
               grep -q '"authRequired":true' <<<"$me_body"
-              echo "Container /api/live, /, and /api/me smoke checks passed"
+              echo "Container /api/live, /, /api/me, --version, and --healthcheck smoke checks passed"
               exit 0
             fi
             sleep 1

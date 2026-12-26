@@ -26,8 +26,8 @@
 
 ## 仓库内文件
 
-- `deploy/compose.yaml` — 单服务 `web`，`container_name: fundly-app`；`image` 使用 `${IMAGE_SHA:-deploy-required}`（见下节）
-- `Dockerfile` — Bun 生产镜像；`.dockerignore` 排除 `data/` 与 `*.db`
+- `deploy/compose.yaml` — 单服务 `web`，`container_name: fundly-app`；`image` 使用 `${IMAGE_SHA:-deploy-required}`，健康检查使用 `["CMD", "/app/fundly", "--healthcheck"]`（见下节）
+- `Dockerfile` — Bun 1.5 AOT 单二进制 `/app/fundly`（`--aot --trim`）+ `gcr.io/distroless/cc-debian13` 生产镜像，附静态前端 `/app/static` 与 `/app/content/macro-daily`；`.dockerignore` 排除 `data/` 与 `*.db`
 - `scripts/verify-deployment.mjs` — 按 `DEPLOY_PHASE` / `DEPLOY_URL` / `DEPLOY_ORIGIN_MARKER` 做公网或私验
 
 ---
