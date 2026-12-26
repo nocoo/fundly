@@ -1,4 +1,5 @@
 import { Button, LayerCard } from '@nocoo/basalt';
+import { Empty } from '@nocoo/basalt/components/empty';
 import { ArrowLeft, ArrowRight, Inbox } from '@nocoo/basalt/icons';
 import type { ReactNode } from 'react';
 
@@ -25,7 +26,7 @@ export function StatTile({
         {action}
       </div>
       <div className="research-stat-value">{value}</div>
-      {hint ? <div className="text-[11px] text-basalt-muted-foreground">{hint}</div> : null}
+      {hint ? <div className="text-basalt-xs text-basalt-muted-foreground">{hint}</div> : null}
     </LayerCard>
   );
 }
@@ -40,7 +41,7 @@ export function PanelHeading({
   action?: ReactNode;
 }) {
   return (
-    <LayerCard.Header className="research-panel-heading">
+    <LayerCard.Header divided className="shrink-0">
       <div className="min-w-0">
         <h2 className="text-sm font-semibold text-basalt-foreground">{title}</h2>
         {description ? (
@@ -66,7 +67,7 @@ export function ListPagination({
   onPageChange: (page: number) => void;
 }) {
   return (
-    <LayerCard.Footer className="research-pagination">
+    <LayerCard.Footer className="shrink-0 justify-between">
       <span className="text-xs text-basalt-muted-foreground">
         {total > 0
           ? `${formatCount((page - 1) * pageSize + 1)}–${formatCount(Math.min(page * pageSize, total))}`
@@ -74,7 +75,7 @@ export function ListPagination({
         {' / '}
         {formatCount(total)} 只
       </span>
-      <div className="flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-2">
         <Button
           variant="ghost"
           size="sm"
@@ -109,15 +110,12 @@ export function ResearchEmpty({
   action?: ReactNode;
 }) {
   return (
-    <div className="research-empty" role="status">
-      <Inbox className="size-7 text-basalt-muted-foreground" strokeWidth={1.25} />
-      <p className="text-sm font-medium">{title}</p>
-      {description ? (
-        <p className="max-w-sm text-xs leading-relaxed text-basalt-muted-foreground">
-          {description}
-        </p>
-      ) : null}
-      {action}
-    </div>
+    <Empty
+      role="status"
+      icon={<Inbox strokeWidth={1.25} />}
+      title={title}
+      description={description}
+      action={action}
+    />
   );
 }

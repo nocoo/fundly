@@ -125,7 +125,7 @@ export default function Dashboard() {
             description="按产品数量观察全市场结构 · 前 12 个细分类型"
             action={<span className="text-[11px] text-basalt-muted-foreground">单位：只</span>}
           />
-          <LayerCard.Body className="flex-1 overflow-visible">
+          <LayerCard.Body className="flex-1">
             {typesError ? (
               <ResearchEmpty
                 title="类型分布加载失败"

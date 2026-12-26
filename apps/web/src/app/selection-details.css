@@ -7,8 +7,7 @@
 
 .selection-summary .research-stat {
   min-height: 0;
-  padding: 12px 14px;
-  gap: 6px;
+  gap: 8px;
 }
 
 .selection-summary .research-stat-value {
@@ -20,7 +19,6 @@
 .selection-candle-panel {
   display: flex;
   flex-direction: column;
-  padding: 16px;
   height: clamp(540px, 60vh, 720px);
   min-width: 0;
 }
@@ -56,12 +54,7 @@
     gap: 8px;
   }
 
-  .selection-summary .research-stat {
-    padding: 10px 12px;
-  }
-
   .selection-candle-panel {
     height: 520px;
-    padding: 12px;
   }
 }

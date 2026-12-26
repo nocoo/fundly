@@ -179,7 +179,7 @@ export default function FundsPage() {
           </Button>
         }
       />
-      <LayerCard className="research-toolbar overflow-visible" padding="none">
+      <LayerCard className="research-toolbar" padding="sm">
         <div className="research-search">
           <Search strokeWidth={1.5} aria-hidden="true" />
           <Input

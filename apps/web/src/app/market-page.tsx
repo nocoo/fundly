@@ -561,10 +561,9 @@ export default function MarketPage() {
                 <LayerCard
                   key={item.id}
                   padding="none"
-                  className={cn(
-                    'market-index',
-                    item.id === activeTarget?.id && 'ring-1 ring-basalt-primary/70',
-                  )}
+                  outlined={item.id === activeTarget?.id}
+                  className="market-index"
+                  data-active={item.id === activeTarget?.id || undefined}
                   data-market-instrument={item.id}
                 >
                   <div className="absolute right-2 top-2 z-10">
@@ -1056,25 +1055,32 @@ export default function MarketPage() {
                       <section
                         key={group.name}
                         className="market-asset-group"
-                        style={{ flexGrow: Math.ceil(group.cards.length / 2) }}
+                        style={
+                          {
+                            '--market-group-weight': Math.ceil(group.cards.length / 2),
+                          } as React.CSSProperties
+                        }
                         aria-label={group.name}
                       >
-                        <h3 className="mb-2 text-[11px] font-medium text-basalt-muted-foreground">
+                        <h3 className="mb-2 text-basalt-xs font-medium text-basalt-muted-foreground">
                           {group.name}
                         </h3>
                         <div
                           className="market-asset-grid"
-                          style={{
-                            gridTemplateRows: `repeat(${Math.ceil(group.cards.length / 2)}, minmax(0, 1fr))`,
-                          }}
+                          style={
+                            showAllMacro
+                              ? undefined
+                              : {
+                                  gridTemplateRows: `repeat(${Math.ceil(group.cards.length / 2)}, minmax(0, 1fr))`,
+                                }
+                          }
                         >
                           {group.cards.map((card) => (
                             <LayerCard.Well
                               key={card.id}
-                              className={cn(
-                                'market-asset-card',
-                                card.id === activeTarget?.id && 'ring-1 ring-basalt-primary/70',
-                              )}
+                              outlined={card.id === activeTarget?.id}
+                              className="market-asset-card"
+                              data-active={card.id === activeTarget?.id || undefined}
                               data-market-instrument={card.id}
                             >
                               <div className="absolute right-1 top-1 z-10">

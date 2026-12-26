@@ -30,11 +30,11 @@ function SectionNoteAction({ note, label }: { note: string; label: string }) {
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
-          size="icon"
-          className="h-5 w-5 shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
+          size="icon-sm"
+          className="shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
           aria-label={`${label} 说明`}
         >
-          <Info className="h-3 w-3" strokeWidth={1.5} />
+          <Info className="size-3.5" strokeWidth={1.5} />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -65,7 +65,7 @@ function ProseSectionCard({
           note ? <SectionNoteAction note={note} label={rawTitle || fallbackTitle} /> : undefined
         }
       />
-      <LayerCard.Body className="daily-section-body">
+      <LayerCard.Body>
         <MarkdownBody markdown={body} />
       </LayerCard.Body>
     </LayerCard>
@@ -83,7 +83,7 @@ function TableSectionCard({ section }: { section: DailySection }) {
         title={heading}
         action={note ? <SectionNoteAction note={note} label={label} /> : undefined}
       />
-      <LayerCard.Body className="daily-section-body">
+      <LayerCard.Body>
         {parsed.before ? <MarkdownBody markdown={parsed.before} className="mb-3" /> : null}
         {parsed.table ? <DailyQuoteTable table={parsed.table} /> : null}
         {parsed.after ? <MarkdownBody markdown={parsed.after} className="mt-3" /> : null}
@@ -126,11 +126,11 @@ function StatInfoAction({ label }: { label: string }) {
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
-          size="icon"
-          className="h-5 w-5 shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
+          size="icon-sm"
+          className="shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
           aria-label={`${label} 说明`}
         >
-          <Info className="h-3 w-3" strokeWidth={1.5} />
+          <Info className="size-3.5" strokeWidth={1.5} />
         </Button>
       </PopoverTrigger>
       <PopoverContent side="top" className="w-64 text-left text-xs leading-relaxed">

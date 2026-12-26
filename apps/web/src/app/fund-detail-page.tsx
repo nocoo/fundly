@@ -371,9 +371,10 @@ export default function FundDetailPage() {
       <div className="research-detail-grid">
         <LayerCard
           className="research-fund-chart"
+          padding="none"
           data-fund-chart-mode={showMarket ? 'market' : isMoneySeries ? 'money' : 'nav'}
         >
-          <LayerCard.Header className="research-panel-heading flex-wrap gap-3">
+          <LayerCard.Header divided className="shrink-0 flex-wrap gap-3">
             {data.marketInstrument ? (
               <ToggleGroup
                 type="single"
@@ -760,9 +761,9 @@ function TimeCard({
   type?: 'line' | 'bar';
 }) {
   return (
-    <LayerCard className="overflow-visible" padding="none">
+    <LayerCard padding="none">
       <PanelHeading title={title} />
-      <LayerCard.Body className="overflow-visible">
+      <LayerCard.Body>
         {empty ? (
           <ChartEmptyMask label={emptyLabel} />
         ) : (
@@ -829,9 +830,9 @@ function SnapshotBar({
 }) {
   const points = items.map((item) => ({ name: item.name, value: item.value }));
   return (
-    <LayerCard className="overflow-visible" padding="none">
+    <LayerCard padding="none">
       <PanelHeading title={title} />
-      <LayerCard.Body className="overflow-visible">
+      <LayerCard.Body>
         {points.length === 0 ? (
           <ChartEmptyMask label={`暂无${title}`} />
         ) : (

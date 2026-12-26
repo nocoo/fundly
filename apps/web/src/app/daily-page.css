@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 12px 16px;
   border-bottom: 1px solid hsl(var(--basalt-border) / 0.4);
   color: inherit;
   text-decoration: none;
@@ -26,15 +26,15 @@
 .daily-source-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .daily-source-chip {
   display: inline-flex;
   align-items: center;
-  border-radius: 6px;
-  padding: 2px 8px;
-  font-size: 10px;
+  border-radius: var(--basalt-r-sm);
+  padding: 4px 8px;
+  font-size: 11px;
   line-height: 1.4;
   letter-spacing: 0.01em;
   color: hsl(var(--basalt-muted-foreground));
@@ -45,7 +45,7 @@
 .daily-header-desc {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .daily-header-meta {
@@ -84,7 +84,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .daily-stat-strip {
@@ -104,14 +104,14 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .daily-prose-row,
 .daily-news-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -121,12 +121,8 @@
   height: 100%;
 }
 
-.daily-section-body {
-  padding: 14px 16px 18px;
-}
-
 .daily-disclaimer {
-  margin: 4px 2px 8px;
+  margin: 4px 0 8px;
   font-size: 11px;
   line-height: 1.6;
   color: hsl(var(--basalt-muted-foreground));
@@ -245,8 +241,8 @@
 
 .daily-md pre {
   overflow-x: auto;
-  padding: 12px 14px;
-  border-radius: 8px;
+  padding: 12px 16px;
+  border-radius: var(--basalt-r-md);
   background: hsl(var(--basalt-muted) / 0.65);
   border: 1px solid hsl(var(--basalt-border) / 0.45);
 }
@@ -262,7 +258,7 @@
   width: 100%;
   overflow-x: auto;
   margin: 0.85em 0;
-  border-radius: 8px;
+  border-radius: var(--basalt-r-md);
   border: 1px solid hsl(var(--basalt-border) / 0.55);
 }
 
@@ -274,7 +270,7 @@
 
 .daily-md th,
 .daily-md td {
-  padding: 9px 12px;
+  padding: 8px 12px;
   text-align: left;
   border-bottom: 1px solid hsl(var(--basalt-border) / 0.4);
   vertical-align: middle;
@@ -310,7 +306,7 @@
 .daily-quote-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border-radius: 8px;
+  border-radius: var(--basalt-r-md);
   border: 1px solid hsl(var(--basalt-border) / 0.5);
 }
 
@@ -368,7 +364,7 @@
 }
 
 .daily-quote-table tbody td {
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-bottom: 1px solid hsl(var(--basalt-border) / 0.35);
   vertical-align: middle;
   overflow-wrap: anywhere;
@@ -415,10 +411,6 @@
 @media (max-width: 767px) {
   .daily-list-item {
     padding: 12px;
-  }
-
-  .daily-section-body {
-    padding: 12px 12px 16px;
   }
 
   .daily-prose-row,
