@@ -28,8 +28,8 @@ export function writeStoredQuoteColor(color: QuoteColor): void {
 export function quoteToneClass(tone: 'up' | 'down' | 'flat', scheme: QuoteColor): string {
   if (tone === 'flat') return 'text-basalt-muted-foreground';
   const upIsRed = scheme === 'red-up';
-  if (tone === 'up') return upIsRed ? 'text-basalt-destructive' : 'text-basalt-success';
-  return upIsRed ? 'text-basalt-success' : 'text-basalt-destructive';
+  if (tone === 'up') return upIsRed ? 'text-basalt-danger' : 'text-basalt-success';
+  return upIsRed ? 'text-basalt-success' : 'text-basalt-danger';
 }
 
 export function quoteChangeClass(value: number | null | undefined, scheme: QuoteColor): string {

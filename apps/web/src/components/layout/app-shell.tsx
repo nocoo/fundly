@@ -75,6 +75,7 @@ function AppShellInner({ children, breadcrumbs = [], wallMode = false }: AppShel
               }
               breadcrumbs={isMobile ? [] : ancestorCrumbs}
               title={currentTitle}
+              titleAs="span"
               actions={
                 <div className="flex items-center gap-1">
                   <ProjectLinks github="nocoo/fundly" hexly="fundly" name="Fundly" />

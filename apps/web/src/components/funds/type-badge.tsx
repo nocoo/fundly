@@ -20,7 +20,7 @@ export function TypeBadge({
       color={typeBadgeColor(label)}
       size="sm"
       className={cn(
-        'max-w-full text-[11px]',
+        'max-w-full text-basalt-xs',
         truncate ? 'truncate' : 'whitespace-normal break-all',
         className,
       )}

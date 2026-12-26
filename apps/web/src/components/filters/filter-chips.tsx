@@ -1,7 +1,5 @@
 import { Button } from '@nocoo/basalt';
 
-import { cn } from '@/lib/utils';
-
 export type ChipOption = {
   value: string;
   label: string;
@@ -28,7 +26,7 @@ export function FilterChips({
     ? [{ value: allValue, label: allLabel }, ...options]
     : options;
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-1.5" data-filter-chips="">
+    <div className="flex min-w-0 flex-wrap items-center gap-2" data-filter-chips="">
       {label ? (
         <span className="mr-1 text-xs font-medium text-basalt-muted-foreground">{label}</span>
       ) : null}
@@ -36,17 +34,11 @@ export function FilterChips({
         const active = item.value === value;
         return (
           <Button
-            variant="ghost"
+            variant={active ? 'secondary' : 'ghost'}
             size="sm"
             key={item.value}
             aria-pressed={active}
             onClick={() => onChange(item.value)}
-            className={cn(
-              'h-auto rounded-lg px-3 py-1.5 text-xs font-medium',
-              active
-                ? 'bg-basalt-primary/10 text-basalt-primary ring-1 ring-basalt-primary/30 hover:bg-basalt-primary/15 hover:text-basalt-primary'
-                : 'text-basalt-muted-foreground hover:text-basalt-foreground',
-            )}
           >
             {item.label}
           </Button>

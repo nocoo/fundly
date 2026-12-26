@@ -1,5 +1,5 @@
 import './selection-details.css';
-import { Button, LayerCard } from '@nocoo/basalt';
+import { Badge, Button, LayerCard } from '@nocoo/basalt';
 import { PageHeader } from '@nocoo/basalt/components/page-header';
 import {
   Table,
@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from '@nocoo/basalt/components/table';
-import { ArrowLeft, ArrowUpRight } from '@nocoo/basalt/icons';
+import { ArrowLeft, ArrowUpRight, Inbox } from '@nocoo/basalt/icons';
 import { useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import useSWR from 'swr';
@@ -137,15 +137,16 @@ export function EtfDetailPage() {
           variant="ghost"
           size="sm"
           onClick={() => navigate(origin.search ? `${origin.path}${origin.search}` : origin.path)}
-          className="text-xs text-basalt-muted-foreground hover:text-basalt-foreground gap-1"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="size-4" />
           {listBackLabel(origin)}
         </Button>
       </div>
 
       {isDetailLoading ? (
-        <LayerCard.Loading label="正在读取 ETF 档案详情..." className="py-24" />
+        <LayerCard padding="none">
+          <LayerCard.Loading label="正在读取 ETF 档案详情..." />
+        </LayerCard>
       ) : detailError || !detailData?.found || !detail ? (
         <ResearchEmpty
           title={notFound ? '未找到该ETF标的' : notReady ? 'ETF资料尚未就绪' : 'ETF详情加载失败'}
@@ -178,13 +179,12 @@ export function EtfDetailPage() {
                   {detail.metrics.navDate ?? '暂无'}
                 </span>
                 {detail.catalog.linkedFundCode && (
-                  <Link
-                    {...fundDetailLink(detail.catalog.linkedFundCode, origin)}
-                    className="text-xs text-basalt-primary hover:underline flex items-center gap-1 bg-basalt-primary/10 px-2 py-1 rounded"
-                  >
-                    基金档案
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <Button variant="outline" size="sm" asChild>
+                    <Link {...fundDetailLink(detail.catalog.linkedFundCode, origin)}>
+                      基金档案
+                      <ArrowUpRight className="size-3.5" />
+                    </Link>
+                  </Button>
                 )}
                 <DataInfo
                   name="ETF 口径提示"
@@ -243,9 +243,7 @@ export function EtfDetailPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-sm">场内价格走势</span>
-                    <span className="text-xs text-basalt-muted-foreground bg-basalt-muted px-1.5 py-0.5 rounded">
-                      不复权真实成交
-                    </span>
+                    <Badge tone="neutral">不复权真实成交</Badge>
                   </div>
                   <ChartControls
                     years={years}
@@ -286,7 +284,7 @@ export function EtfDetailPage() {
                   )}
                 </div>
                 {barsData?.bars.length ? (
-                  <p className="mt-2 text-[11px] text-basalt-muted-foreground">
+                  <p className="mt-2 text-basalt-xs text-basalt-muted-foreground">
                     {barsData.coverage.startDate} — {barsData.coverage.endDate} ·{' '}
                     {barsData.coverage.totalBars} 根
                     {interval === 'day' ? '日' : interval === 'week' ? '周' : '月'} K
@@ -298,9 +296,9 @@ export function EtfDetailPage() {
 
             {/* 右侧：风险收益与资料摘要 */}
             <div className="flex flex-col gap-3">
-              <LayerCard className="p-4 flex-1">
+              <LayerCard padding="none" className="flex-1">
                 <PanelHeading title="多周期收益与风险" />
-                <div className="space-y-3 mt-3 text-xs">
+                <LayerCard.Body className="space-y-3 text-xs">
                   <div className="flex justify-between py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">近1年收益 / CAGR</span>
                     <span className="font-mono font-medium">
@@ -342,7 +340,7 @@ export function EtfDetailPage() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-basalt-muted-foreground">计算基准依据</span>
-                    <span className="font-mono text-[11px] text-basalt-muted-foreground">
+                    <span className="font-mono text-basalt-xs text-basalt-muted-foreground">
                       {detail.metrics.navRiskBasis === 'adj_nav'
                         ? '扶摇复权净值'
                         : detail.metrics.navRiskBasis === 'local_total_return'
@@ -350,12 +348,12 @@ export function EtfDetailPage() {
                           : '暂无净值序列'}
                     </span>
                   </div>
-                </div>
+                </LayerCard.Body>
               </LayerCard>
 
-              <LayerCard className="p-4">
+              <LayerCard padding="none">
                 <PanelHeading title="产品档案" />
-                <div className="space-y-2 mt-2 text-xs">
+                <LayerCard.Body className="space-y-2 text-xs">
                   <div className="flex justify-between">
                     <span className="text-basalt-muted-foreground">管理人</span>
                     <span>{detail.profile.mgmtName ?? '—'}</span>
@@ -368,7 +366,7 @@ export function EtfDetailPage() {
                     <span className="text-basalt-muted-foreground">成立日期</span>
                     <span className="font-mono">{detail.profile.estabDate ?? '—'}</span>
                   </div>
-                </div>
+                </LayerCard.Body>
               </LayerCard>
             </div>
           </div>
@@ -376,22 +374,30 @@ export function EtfDetailPage() {
           {/* 下方：披露重仓持仓与定期披露规模历史 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* 定期披露持股 */}
-            <LayerCard className="p-4">
-              <div className="flex items-center justify-between mb-2">
-                <PanelHeading title="定期披露持仓" />
-                {detail.holdings.length > 0 && (
-                  <span className="text-xs text-basalt-muted-foreground">
-                    报告期: {detail.holdings[0]?.reportDate}
-                  </span>
-                )}
-              </div>
+            <LayerCard padding="none">
+              <PanelHeading
+                title="定期披露持仓"
+                action={
+                  detail.holdings.length > 0 ? (
+                    <span className="text-xs text-basalt-muted-foreground">
+                      报告期: {detail.holdings[0]?.reportDate}
+                    </span>
+                  ) : undefined
+                }
+              />
               {detail.holdings.length === 0 ? (
-                <ResearchEmpty
+                <LayerCard.Empty
+                  role="status"
+                  icon={<Inbox strokeWidth={1.25} />}
                   title="暂无持仓披露明细"
                   description="当前来源没有可用的持仓明细，不代表该产品没有持仓。"
                 />
               ) : (
-                <div className="overflow-x-auto">
+                <div
+                  className="overflow-x-auto"
+                  data-basalt-table-container=""
+                  data-edge="attached"
+                >
                   <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
                     <TableHeader>
                       <TableRow>
@@ -423,7 +429,7 @@ export function EtfDetailPage() {
                             ) : (
                               <span className="font-medium text-xs block">{h.stockName}</span>
                             )}
-                            <span className="text-[11px] font-mono text-basalt-muted-foreground">
+                            <span className="text-basalt-xs font-mono text-basalt-muted-foreground">
                               {h.stockCode}
                             </span>
                           </TableCell>
@@ -442,15 +448,21 @@ export function EtfDetailPage() {
             </LayerCard>
 
             {/* 定期披露资产规模 */}
-            <LayerCard className="p-4">
+            <LayerCard padding="none">
               <PanelHeading title="资产规模披露历史" />
               {detail.financials.length === 0 ? (
-                <ResearchEmpty
+                <LayerCard.Empty
+                  role="status"
+                  icon={<Inbox strokeWidth={1.25} />}
                   title="暂无规模报告历史"
                   description="尚未采集到定期的资产净值记录。"
                 />
               ) : (
-                <div className="overflow-x-auto mt-2">
+                <div
+                  className="overflow-x-auto"
+                  data-basalt-table-container=""
+                  data-edge="attached"
+                >
                   <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
                     <TableHeader>
                       <TableRow>

@@ -1,4 +1,4 @@
-import { Button, Input, LayerCard } from '@nocoo/basalt';
+import { Badge, Button, Input, LayerCard } from '@nocoo/basalt';
 import { PageHeader } from '@nocoo/basalt/components/page-header';
 import {
   Table,
@@ -300,19 +300,19 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
           <LayerCard className="research-stat">
             <span className="text-xs text-basalt-muted-foreground">全 A 股目录</span>
             <div className="research-stat-value">{formatCount(data.coverage.catalogCount)}</div>
-            <span className="text-[11px] text-basalt-muted-foreground">沪深北全市场标的</span>
+            <span className="text-basalt-xs text-basalt-muted-foreground">沪深北全市场标的</span>
           </LayerCard>
           <LayerCard className="research-stat">
             <span className="text-xs text-basalt-muted-foreground">全市场估值覆盖</span>
             <div className="research-stat-value">
               {formatCount(data.coverage.withValuationCount)}
             </div>
-            <span className="text-[11px] text-basalt-muted-foreground">最新批次估值快照</span>
+            <span className="text-basalt-xs text-basalt-muted-foreground">最新批次估值快照</span>
           </LayerCard>
           <LayerCard className="research-stat">
             <span className="text-xs text-basalt-muted-foreground">深度池价格历史</span>
             <div className="research-stat-value">{formatCount(data.coverage.withHistoryCount)}</div>
-            <span className="text-[11px] text-basalt-muted-foreground">
+            <span className="text-basalt-xs text-basalt-muted-foreground">
               前复权真实 OHLC (有界池)
             </span>
           </LayerCard>
@@ -321,20 +321,20 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
             <div className="research-stat-value">
               {formatCount(data.coverage.withFinancialsCount)}
             </div>
-            <span className="text-[11px] text-basalt-muted-foreground">对齐财务报告数据</span>
+            <span className="text-basalt-xs text-basalt-muted-foreground">对齐财务报告数据</span>
           </LayerCard>
         </div>
       )}
 
       {/* 筛选栏 */}
-      <LayerCard className="p-3 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <LayerCard padding="sm" className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {/* 搜索 */}
           <div className="relative w-48">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-basalt-muted-foreground" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-basalt-muted-foreground" />
             <Input
               placeholder="代码 / 股票简称搜索..."
-              className="pl-8 h-9 text-xs"
+              className="pl-8"
               value={value}
               onChange={onChange}
               onCompositionStart={onCompositionStart}
@@ -445,8 +445,6 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
           />
           <Button
             variant="outline"
-            size="sm"
-            className="h-9 px-2 text-xs"
             onClick={() => updateFilter({ order: state.order === 'asc' ? 'desc' : 'asc', page: 1 })}
           >
             {state.order === 'asc' ? '升序 ↑' : '降序 ↓'}
@@ -463,7 +461,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
               onChange={(checked) => updateFilter({ excludeSt: checked, page: 1 })}
             />
 
-            <div className="flex items-center gap-1.5 bg-basalt-control px-2 py-1 rounded-md border border-basalt-border">
+            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="PE 上限"
                 checked={state.maxPeEnabled}
@@ -478,10 +476,10 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
                 value={state.maxPe}
                 onChange={(val) => updateFilter({ maxPe: val, page: 1 })}
               />
-              <span className="text-basalt-muted-foreground text-[11px]">倍 (正数)</span>
+              <span className="text-basalt-muted-foreground text-basalt-xs">倍 (正数)</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-basalt-control px-2 py-1 rounded-md border border-basalt-border">
+            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="ROE 下限"
                 checked={state.minRoeEnabled}
@@ -495,10 +493,10 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
                 value={state.minRoe}
                 onChange={(val) => updateFilter({ minRoe: val, page: 1 })}
               />
-              <span className="text-basalt-muted-foreground text-[11px]">%</span>
+              <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-basalt-control px-2 py-1 rounded-md border border-basalt-border">
+            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="营收增长"
                 checked={state.minRevenueYoyEnabled}
@@ -512,10 +510,10 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
                 value={state.minRevenueYoy}
                 onChange={(val) => updateFilter({ minRevenueYoy: val, page: 1 })}
               />
-              <span className="text-basalt-muted-foreground text-[11px]">%</span>
+              <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-basalt-control px-2 py-1 rounded-md border border-basalt-border">
+            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="回撤上限"
                 checked={state.maxDrawdownEnabled}
@@ -531,10 +529,10 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
                 value={state.maxDrawdown}
                 onChange={(val) => updateFilter({ maxDrawdown: val, page: 1 })}
               />
-              <span className="text-basalt-muted-foreground text-[11px]">%</span>
+              <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-basalt-control px-2 py-1 rounded-md border border-basalt-border">
+            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="成交额"
                 checked={state.minTurnoverEnabled}
@@ -549,16 +547,16 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
                 value={Math.round(state.minTurnover / 10000)}
                 onChange={(val) => updateFilter({ minTurnover: val * 10000, page: 1 })}
               />
-              <span className="text-basalt-muted-foreground text-[11px]">万元</span>
+              <span className="text-basalt-muted-foreground text-basalt-xs">万元</span>
             </div>
           </div>
         )}
       </LayerCard>
 
       {/* 数据表格区 */}
-      <LayerCard className="p-0 overflow-hidden">
+      <LayerCard padding="none">
         {isLoading ? (
-          <LayerCard.Loading label="正在查询股票列表数据..." className="py-24" />
+          <LayerCard.Loading label="正在查询股票列表数据..." />
         ) : error || !data?.ready ? (
           <ResearchEmpty
             title={data?.ready === false ? '股票研究数据表未就绪' : '数据加载异常'}
@@ -769,7 +767,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
                         >
                           {row.name}
                         </Link>
-                        <span className="text-[11px] font-mono text-basalt-muted-foreground">
+                        <span className="text-basalt-xs font-mono text-basalt-muted-foreground">
                           {row.symbol}
                         </span>
                       </TableCell>
@@ -969,7 +967,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
                         {row.sparkline && row.sparkline.length > 1 ? (
                           <div className="flex flex-col items-center">
                             <MiniTrend values={row.sparkline} />
-                            <span className="text-[10px] text-basalt-muted-foreground font-mono leading-none scale-90">
+                            <span className="text-basalt-xs text-basalt-muted-foreground font-mono leading-none">
                               前复权
                             </span>
                           </div>
@@ -980,15 +978,11 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
 
                       <TableCell className="text-center text-xs">
                         {row.hasDeepResearch ? (
-                          <span className="px-1.5 py-0.5 rounded bg-basalt-primary/10 text-basalt-primary text-[10px]">
-                            深度池
-                          </span>
+                          <Badge tone="info">深度池</Badge>
                         ) : row.hasPriceHistory ? (
-                          <span className="px-1.5 py-0.5 rounded bg-basalt-muted text-basalt-muted-foreground text-[10px]">
-                            行情
-                          </span>
+                          <Badge tone="neutral">行情</Badge>
                         ) : (
-                          <span className="text-basalt-muted-foreground/50 text-[10px]">
+                          <span className="text-basalt-muted-foreground/50 text-basalt-xs">
                             快照估值
                           </span>
                         )}
@@ -1003,15 +997,13 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
 
         {/* 分页与统计底栏 */}
         {data && (
-          <div className="border-t border-basalt-border p-3">
-            <ListPagination
-              page={data.page}
-              pages={Math.max(1, data.totalPages)}
-              total={data.total}
-              pageSize={data.pageSize}
-              onPageChange={(p) => updateFilter({ page: p })}
-            />
-          </div>
+          <ListPagination
+            page={data.page}
+            pages={Math.max(1, data.totalPages)}
+            total={data.total}
+            pageSize={data.pageSize}
+            onPageChange={(p) => updateFilter({ page: p })}
+          />
         )}
       </LayerCard>
     </>

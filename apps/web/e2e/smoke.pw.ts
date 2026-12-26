@@ -16,7 +16,7 @@ test.describe('Fundly standalone UI smoke', () => {
       }
     });
 
-    const pageHeading = page.locator('header[aria-labelledby] h1');
+    const pageHeading = page.locator('header[data-slot="page-header"] h1');
 
     await page.goto('/');
     await expect(page.locator('#main-content')).toBeVisible();

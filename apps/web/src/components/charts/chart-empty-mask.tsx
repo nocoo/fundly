@@ -10,7 +10,7 @@ export function ChartEmptyMask({
 }) {
   return (
     <div
-      className={cn('relative overflow-hidden rounded-widget', className)}
+      className={cn('relative overflow-hidden rounded-basalt-widget', className)}
       style={{ height: CHART_HEIGHTS.compact }}
     >
       <svg
@@ -32,7 +32,7 @@ export function ChartEmptyMask({
           opacity="0.08"
         />
       </svg>
-      <div className="absolute inset-0 flex items-center justify-center bg-basalt-secondary/55 backdrop-blur-md">
+      <div className="absolute inset-0 flex items-center justify-center bg-basalt-card/90">
         <p className="text-sm text-basalt-muted-foreground">{label}</p>
       </div>
     </div>

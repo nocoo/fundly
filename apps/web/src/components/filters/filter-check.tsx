@@ -16,8 +16,8 @@ export function FilterCheck({
   return (
     <div
       className={cn(
-        'flex cursor-pointer items-center gap-2 rounded-lg border border-basalt-border bg-basalt-control px-3 py-1.5 text-sm font-medium transition-colors select-none',
-        'hover:border-basalt-foreground/20 hover:bg-basalt-accent',
+        'flex cursor-pointer items-center gap-2 rounded-basalt-md border border-basalt-input bg-basalt-control px-3 py-1 text-sm font-medium transition-colors select-none',
+        'hover:border-basalt-input-hover hover:bg-basalt-accent',
         checked && 'border-basalt-primary/40 bg-basalt-accent text-basalt-foreground',
       )}
     >

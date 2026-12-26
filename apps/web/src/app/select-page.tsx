@@ -172,7 +172,7 @@ function SelectLensPage({ lens }: { lens: SelectLens }) {
     <div className="research-page research-list-page">
       <PageHeader
         title={
-          <span className="flex min-w-0 items-center gap-2.5">
+          <span className="flex min-w-0 items-center gap-2">
             <SlidersHorizontal className="size-5 shrink-0 text-basalt-primary" strokeWidth={1.5} />
             {`选基 · ${LENS_LABEL[lens]}`}
           </span>
@@ -200,7 +200,7 @@ function SelectLensPage({ lens }: { lens: SelectLens }) {
             title="筛选条件"
             action={
               <div className="flex items-center gap-1">
-                <Button variant="ghost" size="sm" className="text-xs" onClick={resetFilters}>
+                <Button variant="ghost" size="sm" onClick={resetFilters}>
                   重置
                 </Button>
                 <Button
@@ -324,7 +324,7 @@ function SelectLensPage({ lens }: { lens: SelectLens }) {
               </span>
             }
             action={
-              <div className="flex items-center gap-2 text-[11px] text-basalt-muted-foreground">
+              <div className="flex items-center gap-2 text-basalt-xs text-basalt-muted-foreground">
                 <span aria-live="polite">
                   {isValidating
                     ? '更新中…'
@@ -336,7 +336,7 @@ function SelectLensPage({ lens }: { lens: SelectLens }) {
               </div>
             }
           />
-          <LayerCard.Body className="research-table-viewport" aria-busy={isLoading}>
+          <div className="research-table-viewport" aria-busy={isLoading}>
             {error ? (
               <ResearchEmpty
                 title="选基数据加载失败"
@@ -406,7 +406,7 @@ function SelectLensPage({ lens }: { lens: SelectLens }) {
                           >
                             {row.fund_name}
                           </Link>
-                          <span className="mt-1 block font-mono text-[11px] text-basalt-muted-foreground md:hidden">
+                          <span className="mt-1 block font-mono text-basalt-xs text-basalt-muted-foreground md:hidden">
                             {row.fund_code}
                           </span>
                         </TableCell>
@@ -419,7 +419,7 @@ function SelectLensPage({ lens }: { lens: SelectLens }) {
                               未收复
                             </p>
                           ) : (
-                            <div className="flex flex-col items-end gap-0.5">
+                            <div className="flex flex-col items-end gap-1">
                               <Metric
                                 value={
                                   dim.key === 'all_in_fee_pct'
@@ -431,12 +431,12 @@ function SelectLensPage({ lens }: { lens: SelectLens }) {
                                 align="end"
                               />
                               {dim.rankPct ? (
-                                <span className="text-[10px] text-basalt-muted-foreground md:hidden">
+                                <span className="text-basalt-xs text-basalt-muted-foreground md:hidden">
                                   同类 {formatMetric(row[dim.rankPct], 'percent')}
                                 </span>
                               ) : null}
                               {dim.key === 'all_in_fee_pct' && row.sales_fee_known === 0 ? (
-                                <span className="text-[11px] text-basalt-muted-foreground">
+                                <span className="text-basalt-xs text-basalt-muted-foreground">
                                   销服未知
                                 </span>
                               ) : null}
@@ -454,7 +454,7 @@ function SelectLensPage({ lens }: { lens: SelectLens }) {
                 </TableBody>
               </Table>
             ) : null}
-          </LayerCard.Body>
+          </div>
           {data ? (
             <ListPagination
               page={data.page}

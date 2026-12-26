@@ -210,25 +210,21 @@ export default function FundDetailPage() {
     return (
       <div className="space-y-6">
         <div className="mb-4">
-          <BackToList origin={listOrigin} variant="outline" />
+          <BackToList origin={listOrigin} />
         </div>
-        <LayerCard className="py-12 text-center">
-          <LayerCard.Body className="flex flex-col items-center justify-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-basalt-danger/10 text-basalt-danger mb-4">
-              <CircleOff className="h-8 w-8" strokeWidth={1.5} />
-            </div>
-            <h2 className="text-lg font-semibold text-basalt-foreground">
-              {missing ? '未找到基金' : '加载失败'}
-            </h2>
-            {!missing ? (
-              <Button variant="outline" size="sm" onClick={() => void mutate()}>
-                重试
-              </Button>
-            ) : null}
-            {error?.message ? (
-              <p className="mt-1 text-sm text-basalt-muted-foreground mb-4">{error.message}</p>
-            ) : null}
-          </LayerCard.Body>
+        <LayerCard padding="none">
+          <LayerCard.Empty
+            icon={<CircleOff className="text-basalt-danger" strokeWidth={1.5} />}
+            title={missing ? '未找到基金' : '加载失败'}
+            description={error?.message}
+            action={
+              !missing ? (
+                <Button variant="outline" size="sm" onClick={() => void mutate()}>
+                  重试
+                </Button>
+              ) : undefined
+            }
+          />
         </LayerCard>
       </div>
     );
@@ -307,7 +303,7 @@ export default function FundDetailPage() {
           </span>
         }
         description={
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {fundType ? <FundTypeBadges type={fundType} wrap /> : null}
             <span>
               净值截至 <span className="font-mono">{navDate || '—'}</span>
@@ -507,7 +503,7 @@ export default function FundDetailPage() {
                       }
                     />
                   </div>
-                  <div className="mt-auto flex flex-wrap justify-between gap-2 border-t border-basalt-border/55 pt-3 text-[11px] text-basalt-muted-foreground">
+                  <div className="mt-auto flex flex-wrap justify-between gap-2 border-t border-basalt-border/55 pt-3 text-basalt-xs text-basalt-muted-foreground">
                     <span className="font-mono">
                       {String((isMoneySeries ? moneyPoints : growth)[0]?.name)} —{' '}
                       {String((isMoneySeries ? moneyPoints : growth).at(-1)?.name)}
@@ -528,10 +524,12 @@ export default function FundDetailPage() {
             <PanelHeading
               title="基金档案"
               action={
-                <span className="font-mono text-[11px] text-basalt-muted-foreground">{code}</span>
+                <span className="font-mono text-basalt-xs text-basalt-muted-foreground">
+                  {code}
+                </span>
               }
             />
-            <LayerCard.Body className="p-2">
+            <LayerCard.Body>
               <div className="research-fields">
                 {profileFields.map((field) => (
                   <CopyField
@@ -559,7 +557,7 @@ export default function FundDetailPage() {
                 </DataInfo>
               }
             />
-            <LayerCard.Body className="px-4 py-1">
+            <LayerCard.Body>
               {rankingFields
                 .filter((field) =>
                   ['rank_pct_1m', 'rank_pct_1y', 'rank_pct_3y', 'rank_pct_5y'].includes(field.key),
@@ -801,7 +799,7 @@ function SeriesLegend({ series }: { series: ChartSeries[] }) {
         return (
           <li
             key={item.key}
-            className="flex min-w-0 items-center gap-1.5 text-[11px] text-basalt-muted-foreground"
+            className="flex min-w-0 items-center gap-2 text-basalt-xs text-basalt-muted-foreground"
           >
             <span
               className="h-0.5 w-3.5 shrink-0 rounded-full"
@@ -873,7 +871,7 @@ function FieldGroup({
   return (
     <LayerCard padding="none">
       <PanelHeading title={title} />
-      <LayerCard.Body className={cn('grid gap-1 p-2', columns)}>
+      <LayerCard.Body className={cn('grid gap-1', columns)}>
         {fields.map((f) => (
           <CopyField
             key={f.key}

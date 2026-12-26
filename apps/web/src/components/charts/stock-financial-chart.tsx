@@ -24,10 +24,7 @@ export function StockFinancialChart({
     <div className="mb-5" data-annual-financial-trend>
       <div className="flex flex-wrap gap-4 text-xs mb-1">
         {series.map((s, index) => (
-          <span
-            key={s.key}
-            className="inline-flex items-center gap-1.5 text-basalt-muted-foreground"
-          >
+          <span key={s.key} className="inline-flex items-center gap-2 text-basalt-muted-foreground">
             <span
               className="inline-block h-0.5 w-4"
               style={{ backgroundColor: getChartColor(index) }}

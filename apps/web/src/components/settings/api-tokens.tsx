@@ -125,7 +125,7 @@ export function ApiTokens() {
                 />
               </div>
               {vm.actionError && (
-                <p role="alert" className="text-xs text-basalt-destructive">
+                <p role="alert" className="text-xs text-basalt-danger">
                   {vm.actionError}
                 </p>
               )}
@@ -147,7 +147,7 @@ export function ApiTokens() {
         </div>
       )}
       {vm.actionError && !open && (
-        <p role="alert" className="mb-3 text-xs text-basalt-destructive">
+        <p role="alert" className="mb-3 text-xs text-basalt-danger">
           {vm.actionError}
         </p>
       )}
@@ -263,7 +263,7 @@ export function ApiTokens() {
             </DialogDescription>
           </DialogHeader>
           {vm.actionError && (
-            <p role="alert" className="text-xs text-basalt-destructive">
+            <p role="alert" className="text-xs text-basalt-danger">
               {vm.actionError}
             </p>
           )}

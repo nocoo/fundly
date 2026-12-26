@@ -476,7 +476,7 @@ export default function MarketPage() {
       <div className={cn('market-dashboard', isWallMode && 'market-dashboard--wall')}>
         <PageHeader
           title={
-            <span className="flex items-center gap-2.5">
+            <span className="flex items-center gap-2">
               <Globe2 className="h-5 w-5 text-basalt-primary" strokeWidth={1.5} />
               市场全景
             </span>
@@ -500,7 +500,7 @@ export default function MarketPage() {
             </span>
           }
           actions={
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" size="sm" onClick={() => openEtfs()}>
                 ETF 研究
                 <ArrowUpRight className="ml-1 h-3.5 w-3.5" strokeWidth={1.5} />
@@ -534,8 +534,8 @@ export default function MarketPage() {
           }
         />
         {error ? (
-          <LayerCard className="flex shrink-0 items-center justify-between gap-3 p-3">
-            <p role="alert" className="text-xs text-basalt-destructive">
+          <LayerCard padding="sm" className="flex shrink-0 items-center justify-between gap-3">
+            <p role="alert" className="text-xs text-basalt-danger">
               市场数据加载失败{overview?.ready ? '，当前保留上次数据。' : '。'}
             </p>
             <Button variant="outline" size="sm" onClick={() => void mutate()}>
@@ -543,11 +543,11 @@ export default function MarketPage() {
             </Button>
           </LayerCard>
         ) : overviewLoading ? (
-          <LayerCard>
+          <LayerCard padding="none">
             <LayerCard.Loading label="正在加载宏观数据" />
           </LayerCard>
         ) : overview && !overview.ready ? (
-          <LayerCard>
+          <LayerCard padding="none">
             <LayerCard.Empty
               title="暂无市场数据"
               description="完成首次行情采集后，这里将展示宏观概览。"
@@ -566,7 +566,7 @@ export default function MarketPage() {
                   data-active={item.id === activeTarget?.id || undefined}
                   data-market-instrument={item.id}
                 >
-                  <div className="absolute right-2 top-2 z-10">
+                  <div className="absolute right-1 top-1 z-10">
                     <DataInfo
                       name={item.name}
                       source={item.source}
@@ -587,7 +587,7 @@ export default function MarketPage() {
                     aria-pressed={item.id === activeTarget?.id}
                     onClick={() => selectInstrument(item.id)}
                   >
-                    <span className="pr-6 text-xs font-semibold text-basalt-foreground">
+                    <span className="pr-7 text-xs font-semibold text-basalt-foreground">
                       {item.name}
                     </span>
                     <span className="market-index-price font-mono tabular-nums text-basalt-foreground">
@@ -602,7 +602,7 @@ export default function MarketPage() {
                       >
                         {pct(item.changePct)}
                       </span>
-                      <span className="font-mono text-[10px] text-basalt-muted-foreground">
+                      <span className="font-mono text-basalt-xs text-basalt-muted-foreground">
                         {item.symbol}
                       </span>
                     </span>
@@ -631,7 +631,7 @@ export default function MarketPage() {
                     <>
                       <div className="grid grid-cols-3 gap-2">
                         <div>
-                          <p className="text-[11px] text-basalt-muted-foreground">上涨</p>
+                          <p className="text-basalt-xs text-basalt-muted-foreground">上涨</p>
                           <p
                             className={cn(
                               'mt-1 font-mono text-xl font-semibold tabular-nums',
@@ -642,7 +642,7 @@ export default function MarketPage() {
                           </p>
                         </div>
                         <div>
-                          <p className="text-[11px] text-basalt-muted-foreground">下跌</p>
+                          <p className="text-basalt-xs text-basalt-muted-foreground">下跌</p>
                           <p
                             className={cn(
                               'mt-1 font-mono text-xl font-semibold tabular-nums',
@@ -653,7 +653,7 @@ export default function MarketPage() {
                           </p>
                         </div>
                         <div>
-                          <p className="text-[11px] text-basalt-muted-foreground">平盘</p>
+                          <p className="text-basalt-xs text-basalt-muted-foreground">平盘</p>
                           <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-basalt-muted-foreground">
                             {breadth.flatCount}
                           </p>
@@ -669,8 +669,8 @@ export default function MarketPage() {
                             count: breadth.upCount,
                             color:
                               quoteColor === 'red-up'
-                                ? 'hsl(var(--basalt-destructive))'
-                                : 'var(--basalt-success)',
+                                ? 'hsl(var(--basalt-danger))'
+                                : 'hsl(var(--basalt-success))',
                           },
                           {
                             count: breadth.flatCount,
@@ -680,8 +680,8 @@ export default function MarketPage() {
                             count: breadth.downCount,
                             color:
                               quoteColor === 'red-up'
-                                ? 'var(--basalt-success)'
-                                : 'hsl(var(--basalt-destructive))',
+                                ? 'hsl(var(--basalt-success))'
+                                : 'hsl(var(--basalt-danger))',
                           },
                         ].map((part, i) => (
                           <span
@@ -693,7 +693,7 @@ export default function MarketPage() {
                           />
                         ))}
                       </div>
-                      <dl className="grid grid-cols-2 gap-x-3 gap-y-3 text-[11px]">
+                      <dl className="grid grid-cols-2 gap-x-3 gap-y-3 text-basalt-xs">
                         <div>
                           <dt className="text-basalt-muted-foreground">成交额</dt>
                           <dd className="mt-1 font-mono text-sm font-semibold">
@@ -719,7 +719,7 @@ export default function MarketPage() {
                             <span className={quoteToneClass('up', quoteColor)}>
                               {breadth.limitUpCount ?? '—'}
                             </span>
-                            <span className="mx-1.5 text-basalt-muted-foreground">/</span>
+                            <span className="mx-2 text-basalt-muted-foreground">/</span>
                             <span className={quoteToneClass('down', quoteColor)}>
                               {breadth.limitDownCount ?? '—'}
                             </span>
@@ -756,29 +756,25 @@ export default function MarketPage() {
                     {overview.industries.map((item) => (
                       <Button
                         key={item.id}
-                        variant="ghost"
-                        className={cn(
-                          'market-industry-row',
-                          item.id === activeTarget?.id &&
-                            'bg-basalt-accent ring-1 ring-basalt-border',
-                        )}
+                        variant={item.id === activeTarget?.id ? 'secondary' : 'ghost'}
+                        className="market-industry-row"
                         aria-label={`选择${item.name}`}
                         aria-pressed={item.id === activeTarget?.id}
                         data-industry-row={item.id}
                         onClick={() => selectInstrument(item.id)}
                       >
                         <span className="min-w-0">
-                          <span className="block truncate text-[13px] font-semibold text-basalt-foreground">
+                          <span className="block truncate text-basalt-md font-semibold text-basalt-foreground">
                             {item.name}
                           </span>
-                          <span className="mt-1 block font-mono text-[10px] text-basalt-muted-foreground">
+                          <span className="mt-1 block font-mono text-basalt-xs text-basalt-muted-foreground">
                             {item.symbol.split('.')[0]}
                           </span>
                         </span>
                         <MiniTrend values={(item.miniBars ?? []).map((bar) => bar.close)} />
                         <span
                           className={cn(
-                            'text-right font-mono text-[13px] font-semibold tabular-nums',
+                            'text-right font-mono text-basalt-md font-semibold tabular-nums',
                             quoteChangeClass(item.changePct, quoteColor),
                           )}
                         >
@@ -787,7 +783,7 @@ export default function MarketPage() {
                       </Button>
                     ))}
                   </div>
-                  <p className="mt-2 shrink-0 text-[10px] text-basalt-muted-foreground">
+                  <p className="mt-2 shrink-0 text-basalt-xs text-basalt-muted-foreground">
                     近 24 日收盘走势 · 点选查看长期 K 线
                   </p>
                 </LayerCard>
@@ -832,7 +828,7 @@ export default function MarketPage() {
                           ) : null}
                         </DataInfo>
                       </div>
-                      <p className="mt-1 font-mono text-[11px] text-basalt-muted-foreground">
+                      <p className="mt-1 font-mono text-basalt-xs text-basalt-muted-foreground">
                         {activeTarget?.symbol} ·{' '}
                         {activeTarget?.assetClass === 'industry'
                           ? '行业指数'
@@ -845,7 +841,7 @@ export default function MarketPage() {
                                 : '风险指标'}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <ChartControls
                         years={years}
                         interval={interval}
@@ -881,7 +877,7 @@ export default function MarketPage() {
                       >
                         {pct(activeTarget?.changePct)}
                       </span>
-                      <span className="text-[10px] text-basalt-muted-foreground">
+                      <span className="text-basalt-xs text-basalt-muted-foreground">
                         {selectedMacro?.changeBasis === 'previous_settlement' ? '较昨结' : '较前收'}
                       </span>
                     </div>
@@ -912,7 +908,7 @@ export default function MarketPage() {
                     <LayerCard.Loading label="正在加载K线" />
                   ) : mainBarsError ? (
                     <div className="flex h-full flex-col items-center justify-center gap-3">
-                      <p role="alert" className="text-sm text-basalt-destructive">
+                      <p role="alert" className="text-sm text-basalt-danger">
                         K 线数据加载失败
                       </p>
                       <Button variant="outline" size="sm" onClick={() => void mutateMainBars()}>
@@ -938,12 +934,12 @@ export default function MarketPage() {
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold">
                         活跃成分
-                        <span className="ml-2 text-[10px] font-normal text-basalt-muted-foreground">
+                        <span className="ml-2 text-basalt-xs font-normal text-basalt-muted-foreground">
                           成交额前 5
                         </span>
                       </span>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <Button variant="outline" size="sm" className="text-xs" asChild>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Button variant="outline" size="sm" asChild>
                           <Link
                             to={`/select-stock/valuation?exchange=SH%2CSZ&industry=${encodeURIComponent(activeIndustry.name)}`}
                           >
@@ -955,7 +951,6 @@ export default function MarketPage() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="text-xs"
                             onClick={() =>
                               openEtfs(activeIndustry.relatedEtfs.map((item) => item.id))
                             }
@@ -967,7 +962,6 @@ export default function MarketPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="text-xs"
                           onClick={() => setIndustryModalTarget(activeIndustry)}
                         >
                           全部成分
@@ -980,18 +974,18 @@ export default function MarketPage() {
                         <Link
                           key={stock.stockCode}
                           {...stockDetailLink(stock.stockCode, currentListOrigin)}
-                          className="min-w-0 rounded-basalt p-2 transition-colors hover:bg-basalt-accent focus-visible:outline-2 focus-visible:outline-basalt-primary"
+                          className="min-w-0 rounded-basalt-md p-2 transition-colors hover:bg-basalt-accent focus-visible:outline-2 focus-visible:outline-basalt-primary"
                         >
                           <span className="block truncate text-xs font-medium">
                             {stock.stockName}
                           </span>
-                          <span className="mt-1.5 flex flex-wrap items-baseline justify-between gap-1">
+                          <span className="mt-2 flex flex-wrap items-baseline justify-between gap-1">
                             <span className="font-mono text-xs tabular-nums">
                               {price(stock.lastPrice)}
                             </span>
                             <span
                               className={cn(
-                                'font-mono text-[11px] tabular-nums',
+                                'font-mono text-basalt-xs tabular-nums',
                                 quoteChangeClass(stock.changePct, quoteColor),
                               )}
                             >
@@ -1014,7 +1008,6 @@ export default function MarketPage() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-xs"
                       onClick={() => {
                         if (activeTarget?.assetClass === 'etf') {
                           setEtfModalYears(years);
@@ -1035,14 +1028,13 @@ export default function MarketPage() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-6 px-1 text-[11px] text-basalt-muted-foreground"
                     onClick={() => setShowAllMacro((value) => !value)}
                   >
                     {showAllMacro ? '收起' : `全部 ${overview.macroCards.length}`}
                     {showAllMacro ? (
-                      <ChevronUp className="ml-0.5 h-3 w-3" />
+                      <ChevronUp className="ml-1 h-3 w-3" />
                     ) : (
-                      <ChevronDown className="ml-0.5 h-3 w-3" />
+                      <ChevronDown className="ml-1 h-3 w-3" />
                     )}
                   </Button>
                 </div>
@@ -1123,7 +1115,7 @@ export default function MarketPage() {
                                       })
                                 }
                               >
-                                <span className="block w-full truncate pr-4 text-[11px] font-medium text-basalt-foreground">
+                                <span className="block w-full truncate pr-6 text-basalt-xs font-medium text-basalt-foreground">
                                   {card.name}
                                 </span>
                                 <span className="market-asset-value font-mono tabular-nums text-basalt-foreground">
@@ -1135,12 +1127,12 @@ export default function MarketPage() {
                                   )}
                                 </span>
                                 <span className="flex w-full items-center justify-between gap-1">
-                                  <span className="truncate text-[10px] text-basalt-muted-foreground">
+                                  <span className="truncate text-basalt-xs text-basalt-muted-foreground">
                                     {card.assetClass === 'fx' ? '参考汇率' : card.unit || '—'}
                                   </span>
                                   <span
                                     className={cn(
-                                      'whitespace-nowrap font-mono text-[10px] font-semibold tabular-nums',
+                                      'whitespace-nowrap font-mono text-basalt-xs font-semibold tabular-nums',
                                       quoteChangeClass(card.changeBp ?? card.changePct, quoteColor),
                                     )}
                                   >
@@ -1162,7 +1154,7 @@ export default function MarketPage() {
         ) : null}
       </div>
       <Dialog open={showEtfBrowser} onOpenChange={setShowEtfBrowser}>
-        <DialogContent size="xl" className="max-h-[90dvh] overflow-y-auto">
+        <DialogContent size="xl">
           <DialogHeader>
             <DialogTitle>{etfBrowserIds ? '行业关联 ETF' : 'ETF 研究'}</DialogTitle>
             <DialogDescription>选择产品，查看场内 K 线、基金资料与披露持仓。</DialogDescription>
@@ -1184,7 +1176,7 @@ export default function MarketPage() {
                   <TableRow key={item.id} data-etf-product={item.id}>
                     <TableCell>
                       <span className="block text-xs font-medium">{item.name}</span>
-                      <span className="mt-1 block font-mono text-[11px] text-basalt-muted-foreground">
+                      <span className="mt-1 block font-mono text-basalt-xs text-basalt-muted-foreground">
                         {item.symbol}
                       </span>
                     </TableCell>
@@ -1226,7 +1218,7 @@ export default function MarketPage() {
       </Dialog>
       {/* 弹窗 0：数据源采集状态弹窗 */}
       <Dialog open={showStatusModal} onOpenChange={setShowStatusModal}>
-        <DialogContent size="xl" className="max-h-[90dvh] overflow-y-auto">
+        <DialogContent size="xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Activity className="h-4 w-4" strokeWidth={1.5} />
@@ -1237,7 +1229,7 @@ export default function MarketPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="max-h-96 overflow-y-auto mt-2">
+          <div className="max-h-96 overflow-y-auto">
             <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
               <TableHeader>
                 <TableRow>
@@ -1259,13 +1251,9 @@ export default function MarketPage() {
                       </TableCell>
                       <TableCell>
                         {isEvidence ? (
-                          <Badge tone="warning" className="text-[11px] px-1 py-0">
-                            历史证据导入
-                          </Badge>
+                          <Badge tone="warning">历史证据导入</Badge>
                         ) : (
-                          <Badge tone="success" className="text-[11px] px-1 py-0">
-                            联网采集
-                          </Badge>
+                          <Badge tone="success">联网采集</Badge>
                         )}
                       </TableCell>
                       <TableCell className="font-mono text-xs">
@@ -1275,7 +1263,7 @@ export default function MarketPage() {
                               ? 'text-basalt-success'
                               : s.lastStatusCode === 206
                                 ? 'text-basalt-warning'
-                                : 'text-basalt-destructive',
+                                : 'text-basalt-danger',
                           )}
                         >
                           {s.lastStatusCode === 200
@@ -1288,13 +1276,13 @@ export default function MarketPage() {
                         </span>
                       </TableCell>
                       <TableCell className="font-mono text-xs">{s.lastTradeDate || '—'}</TableCell>
-                      <TableCell className="font-mono text-[11px] text-basalt-muted-foreground">
+                      <TableCell className="font-mono text-basalt-xs text-basalt-muted-foreground">
                         {s.lastSuccessAt
                           ? new Date(s.lastSuccessAt).toLocaleString('zh-CN', { hour12: false })
                           : '—'}
                       </TableCell>
                       <TableCell
-                        className="text-xs text-basalt-muted-foreground max-w-[200px] truncate"
+                        className="text-xs text-basalt-muted-foreground max-w-52 truncate"
                         title={s.lastErrorMessage || ''}
                       >
                         {s.lastErrorMessage || '正常'}
@@ -1313,7 +1301,7 @@ export default function MarketPage() {
         open={Boolean(klineModalTarget)}
         onOpenChange={(open) => !open && setKlineModalTarget(null)}
       >
-        <DialogContent size="xl" className="max-h-[92dvh] overflow-y-auto sm:w-[min(90vw,1280px)]">
+        <DialogContent size="xl" className="sm:w-[min(90vw,1280px)]">
           <DialogHeader>
             <DialogTitle className="flex flex-wrap items-center justify-between gap-2 pr-6">
               <span>
@@ -1334,7 +1322,7 @@ export default function MarketPage() {
             </DialogDescription>
           </DialogHeader>
           {activeMacroQuote ? (
-            <LayerCard.Well className="p-2.5 text-xs">
+            <LayerCard.Well className="text-xs">
               <div className="flex flex-wrap gap-x-5 gap-y-2">
                 <span>行情日：{activeMacroQuote.observationDate || '未提供'}</span>
                 {activeMacroQuote.prevSettlement != null ? (
@@ -1367,14 +1355,9 @@ export default function MarketPage() {
                 正在加载日K线数据…
               </p>
             ) : modalBarsError ? (
-              <div className="flex flex-col items-center justify-center py-12 gap-1.5 text-xs text-basalt-danger">
+              <div className="flex flex-col items-center justify-center py-12 gap-2 text-xs text-basalt-danger">
                 <span>K 线数据加载失败</span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-6 text-xs"
-                  onClick={() => void mutateModalBars()}
-                >
+                <Button variant="ghost" size="sm" onClick={() => void mutateModalBars()}>
                   <RefreshCw className="h-3 w-3 mr-1" strokeWidth={1.5} /> 重试
                 </Button>
               </div>
@@ -1401,27 +1384,22 @@ export default function MarketPage() {
         open={Boolean(seriesModalTarget)}
         onOpenChange={(open) => !open && setSeriesModalTarget(null)}
       >
-        <DialogContent size="md" className="max-h-[90dvh] overflow-y-auto">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>{seriesModalTarget?.name} · 历史观测数据</DialogTitle>
             <DialogDescription>
               单值观测时间序列历史记录（单位：{seriesModalTarget?.unit || '—'}）
             </DialogDescription>
           </DialogHeader>
-          <div className="max-h-80 overflow-y-auto mt-2">
+          <div className="max-h-80 overflow-y-auto">
             {seriesLoading ? (
               <p className="text-center py-12 text-xs text-basalt-muted-foreground">
                 正在加载历史序列…
               </p>
             ) : seriesError ? (
-              <div className="flex flex-col items-center justify-center py-12 gap-1.5 text-xs text-basalt-danger">
+              <div className="flex flex-col items-center justify-center py-12 gap-2 text-xs text-basalt-danger">
                 <span>历史序列加载失败</span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-6 text-xs"
-                  onClick={() => void mutateSeries()}
-                >
+                <Button variant="ghost" size="sm" onClick={() => void mutateSeries()}>
                   <RefreshCw className="h-3 w-3 mr-1" strokeWidth={1.5} /> 重试
                 </Button>
               </div>
@@ -1441,7 +1419,7 @@ export default function MarketPage() {
                       <TableCell className="text-right font-mono font-semibold tabular-nums text-xs">
                         {obs.value.toLocaleString('zh-CN', { maximumFractionDigits: 4 })} {obs.unit}
                       </TableCell>
-                      <TableCell className="text-right text-[11px] text-basalt-muted-foreground">
+                      <TableCell className="text-right text-basalt-xs text-basalt-muted-foreground">
                         {obs.source || '—'}
                       </TableCell>
                     </TableRow>
@@ -1462,7 +1440,7 @@ export default function MarketPage() {
         open={Boolean(etfModalTarget)}
         onOpenChange={(open) => !open && setEtfModalTarget(null)}
       >
-        <DialogContent size="xl" className="max-h-[90dvh] overflow-y-auto">
+        <DialogContent size="xl">
           <DialogHeader>
             <DialogTitle className="flex flex-wrap items-center justify-between gap-2 pr-6">
               <span>
@@ -1471,13 +1449,12 @@ export default function MarketPage() {
               </span>
               <div className="flex items-center gap-2">
                 {etfDetailData?.instrument?.symbol && (
-                  <Link
-                    {...etfDetailLink(etfDetailData.instrument.symbol, currentListOrigin)}
-                    className="text-xs text-basalt-primary hover:underline font-medium inline-flex items-center bg-basalt-primary/10 px-2 py-0.5 rounded"
-                  >
-                    ETF深度研究详情{' '}
-                    <ArrowLeft className="h-3 w-3 ml-0.5 rotate-180" strokeWidth={1.5} />
-                  </Link>
+                  <Button variant="outline" size="sm" asChild>
+                    <Link {...etfDetailLink(etfDetailData.instrument.symbol, currentListOrigin)}>
+                      ETF深度研究详情
+                      <ArrowLeft className="h-3 w-3 ml-1 rotate-180" strokeWidth={1.5} />
+                    </Link>
+                  </Button>
                 )}
                 {etfDetailData?.instrument?.linkedFundCode ? (
                   <Link
@@ -1485,7 +1462,7 @@ export default function MarketPage() {
                     className="text-xs text-basalt-primary hover:underline font-medium inline-flex items-center"
                   >
                     直达主基金详情{' '}
-                    <ArrowLeft className="h-3 w-3 ml-0.5 rotate-180" strokeWidth={1.5} />
+                    <ArrowLeft className="h-3 w-3 ml-1 rotate-180" strokeWidth={1.5} />
                   </Link>
                 ) : null}
               </div>
@@ -1500,14 +1477,9 @@ export default function MarketPage() {
               正在加载 ETF 详情…
             </p>
           ) : etfDetailError ? (
-            <div className="flex flex-col items-center justify-center py-12 gap-1.5 text-xs text-basalt-danger">
+            <div className="flex flex-col items-center justify-center py-12 gap-2 text-xs text-basalt-danger">
               <span>ETF 详情加载失败</span>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-6 text-xs"
-                onClick={() => void mutateEtfDetail()}
-              >
+              <Button variant="ghost" size="sm" onClick={() => void mutateEtfDetail()}>
                 <RefreshCw className="h-3 w-3 mr-1" strokeWidth={1.5} /> 重试
               </Button>
             </div>
@@ -1515,19 +1487,19 @@ export default function MarketPage() {
             <div className="space-y-4 py-1">
               {/* 核心指标 4 格 */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                <LayerCard.Well className="p-2">
-                  <span className="text-[11px] text-basalt-muted-foreground">
+                <LayerCard.Well>
+                  <span className="text-basalt-xs text-basalt-muted-foreground">
                     最新价 ({etfDetailData?.quote?.tradeDate || '—'})
                   </span>
-                  <p className="font-mono font-bold text-sm text-basalt-foreground mt-0.5">
+                  <p className="font-mono font-bold text-sm text-basalt-foreground mt-1">
                     {etfDetailData?.quote?.price ?? '—'}
                   </p>
                 </LayerCard.Well>
-                <LayerCard.Well className="p-2">
-                  <span className="text-[11px] text-basalt-muted-foreground">涨跌幅</span>
+                <LayerCard.Well>
+                  <span className="text-basalt-xs text-basalt-muted-foreground">涨跌幅</span>
                   <p
                     className={cn(
-                      'font-mono font-bold text-sm mt-0.5',
+                      'font-mono font-bold text-sm mt-1',
                       quoteChangeClass(etfDetailData?.quote?.changePct, quoteColor),
                     )}
                   >
@@ -1537,23 +1509,25 @@ export default function MarketPage() {
                       : '—'}
                   </p>
                 </LayerCard.Well>
-                <LayerCard.Well className="p-2">
-                  <span className="text-[11px] text-basalt-muted-foreground">单位净值 (NAV)</span>
-                  <p className="font-mono font-bold text-sm text-basalt-foreground mt-0.5">
+                <LayerCard.Well>
+                  <span className="text-basalt-xs text-basalt-muted-foreground">
+                    单位净值 (NAV)
+                  </span>
+                  <p className="font-mono font-bold text-sm text-basalt-foreground mt-1">
                     {etfDetailData?.quote?.unitNav !== null &&
                     etfDetailData?.quote?.unitNav !== undefined
                       ? etfDetailData.quote.unitNav.toFixed(4)
                       : '—'}
                     {etfDetailData?.quote?.navDate ? (
-                      <span className="text-[11px] font-normal text-basalt-muted-foreground ml-1 font-mono">
+                      <span className="text-basalt-xs font-normal text-basalt-muted-foreground ml-1 font-mono">
                         ({etfDetailData.quote.navDate})
                       </span>
                     ) : null}
                   </p>
                 </LayerCard.Well>
-                <LayerCard.Well className="p-2">
-                  <span className="text-[11px] text-basalt-muted-foreground">收盘折溢价</span>
-                  <p className="font-mono font-bold text-sm text-basalt-foreground mt-0.5">
+                <LayerCard.Well>
+                  <span className="text-basalt-xs text-basalt-muted-foreground">收盘折溢价</span>
+                  <p className="font-mono font-bold text-sm text-basalt-foreground mt-1">
                     {etfDetailData?.quote?.premiumDiscountPct !== null &&
                     etfDetailData?.quote?.premiumDiscountPct !== undefined ? (
                       <span
@@ -1576,7 +1550,7 @@ export default function MarketPage() {
               </div>
 
               {etfDetailData?.profile ? (
-                <LayerCard.Well className="p-3 text-xs">
+                <LayerCard.Well className="text-xs">
                   <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
                     <div>
                       <dt className="text-basalt-muted-foreground">成立日期</dt>
@@ -1603,7 +1577,7 @@ export default function MarketPage() {
                       </dd>
                     </div>
                   </dl>
-                  <div className="mt-2 flex items-center justify-end gap-1 text-[11px] text-basalt-muted-foreground">
+                  <div className="mt-2 flex items-center justify-end gap-1 text-basalt-xs text-basalt-muted-foreground">
                     资料说明
                     <DataInfo
                       name="ETF 基金资料"
@@ -1618,7 +1592,7 @@ export default function MarketPage() {
               ) : null}
 
               {/* ETF 独立日 K 线走势 */}
-              <div className="rounded-lg border border-basalt-border p-3">
+              <div className="rounded-basalt-md border border-basalt-border p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
                   <span className="font-semibold text-basalt-foreground">
                     场内 {INTERVAL_LABEL[etfModalInterval]}走势
@@ -1640,12 +1614,7 @@ export default function MarketPage() {
                 ) : etfBarsError ? (
                   <div className="flex flex-col items-center justify-center py-8 gap-1 text-xs text-basalt-danger">
                     <span>ETF 日K线加载失败</span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-5 text-xs"
-                      onClick={() => void mutateEtfBars()}
-                    >
+                    <Button variant="ghost" size="sm" onClick={() => void mutateEtfBars()}>
                       重试
                     </Button>
                   </div>
@@ -1671,7 +1640,7 @@ export default function MarketPage() {
                   <span className="font-semibold text-basalt-foreground">
                     披露重仓证券/资产清单
                   </span>
-                  <span className="text-[11px] text-basalt-muted-foreground font-mono">
+                  <span className="text-basalt-xs text-basalt-muted-foreground font-mono">
                     报告期：{etfDetailData?.holdings[0]?.reportDate || '未提供'}
                     {etfDetailData?.holdings[0]?.publishedAt
                       ? ` (公告: ${etfDetailData.holdings[0].publishedAt})`
@@ -1679,7 +1648,7 @@ export default function MarketPage() {
                   </span>
                 </div>
                 {etfDetailData?.holdings && etfDetailData.holdings.length > 0 ? (
-                  <div className="max-h-52 overflow-y-auto rounded border border-basalt-border">
+                  <div className="max-h-52 overflow-y-auto rounded-basalt-md border border-basalt-border">
                     <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
                       <TableHeader>
                         <TableRow>
@@ -1754,7 +1723,7 @@ export default function MarketPage() {
                     </Table>
                   </div>
                 ) : (
-                  <div className="py-6 text-center text-xs text-basalt-muted-foreground border border-dashed border-basalt-border rounded-lg">
+                  <div className="py-6 text-center text-xs text-basalt-muted-foreground border border-dashed border-basalt-border rounded-basalt-md">
                     {etfDetailData?.instrument?.id === 'etf:518880.SH'
                       ? '当前数据源暂未提供该黄金 ETF 的可用持仓披露。'
                       : '暂无当前报告期披露持仓记录。'}
@@ -1771,7 +1740,7 @@ export default function MarketPage() {
         open={Boolean(industryModalTarget)}
         onOpenChange={(open) => !open && setIndustryModalTarget(null)}
       >
-        <DialogContent size="xl" className="max-h-[90dvh] overflow-y-auto">
+        <DialogContent size="xl">
           <DialogHeader>
             <DialogTitle>
               {industryConstituentsData?.industry?.name || industryModalTarget?.name} ·
@@ -1781,20 +1750,15 @@ export default function MarketPage() {
               行业指数成分股截面清单与最新交易快照（来源：同花顺行业目录）
             </DialogDescription>
           </DialogHeader>
-          <div className="max-h-96 overflow-y-auto mt-2 rounded border border-basalt-border">
+          <div className="max-h-96 overflow-y-auto rounded-basalt-md border border-basalt-border">
             {industryConstituentsLoading ? (
               <p className="text-center py-12 text-xs text-basalt-muted-foreground">
                 正在加载成分股清单…
               </p>
             ) : industryConstituentsError ? (
-              <div className="flex flex-col items-center justify-center py-12 gap-1.5 text-xs text-basalt-danger">
+              <div className="flex flex-col items-center justify-center py-12 gap-2 text-xs text-basalt-danger">
                 <span>成分股清单加载失败</span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-6 text-xs"
-                  onClick={() => void mutateIndustryConstituents()}
-                >
+                <Button variant="ghost" size="sm" onClick={() => void mutateIndustryConstituents()}>
                   <RefreshCw className="h-3 w-3 mr-1" strokeWidth={1.5} /> 重试
                 </Button>
               </div>

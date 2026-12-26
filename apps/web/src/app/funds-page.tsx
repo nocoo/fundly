@@ -165,7 +165,7 @@ export default function FundsPage() {
     <div className="research-page research-list-page">
       <PageHeader
         title={
-          <span className="flex min-w-0 items-center gap-2.5">
+          <span className="flex min-w-0 items-center gap-2">
             <Search className="size-5 shrink-0 text-basalt-primary" strokeWidth={1.5} />
             基金浏览
           </span>
@@ -234,7 +234,7 @@ export default function FundsPage() {
           </Button>
         </div>
         {filterActive || search.value ? (
-          <Button variant="ghost" size="sm" className="ml-auto text-xs" onClick={resetFilters}>
+          <Button variant="ghost" size="sm" className="ml-auto" onClick={resetFilters}>
             重置筛选
           </Button>
         ) : null}
@@ -251,7 +251,7 @@ export default function FundsPage() {
             </span>
           }
           action={
-            <div className="flex items-center gap-2 text-[11px] text-basalt-muted-foreground">
+            <div className="flex items-center gap-2 text-basalt-xs text-basalt-muted-foreground">
               <span aria-live="polite">{isValidating ? '更新中…' : '点击基金，查看详情'}</span>
               <DataInfo name="基金列表" date={pageDates.at(-1)} source="东方财富">
                 <p>
@@ -262,113 +262,111 @@ export default function FundsPage() {
             </div>
           }
         />
-        <LayerCard.Body className="flex min-h-0 flex-1 p-0">
-          <div ref={tableViewport} className="research-table-viewport" aria-busy={isLoading}>
-            {error ? (
-              <ResearchEmpty
-                title="基金列表加载失败"
-                description={error.message}
-                action={
-                  <Button variant="outline" size="sm" onClick={() => void mutate()}>
-                    重试
-                  </Button>
-                }
-              />
-            ) : isLoading && !data ? (
-              <LayerCard.Loading label="加载基金列表" />
-            ) : data?.items.length === 0 ? (
-              <ResearchEmpty
-                title="没有符合条件的基金"
-                description="试试更换关键词或放宽筛选条件。"
-                action={
-                  <Button variant="outline" size="sm" onClick={resetFilters}>
-                    重置筛选
-                  </Button>
-                }
-              />
-            ) : data ? (
-              <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
-                <TableHeader>
-                  <TableRow>
-                    {SORTS.map(([key, label]) => (
-                      <TableHead
-                        key={key}
-                        aria-sort={
-                          sort === key ? (dir === 'asc' ? 'ascending' : 'descending') : 'none'
-                        }
-                        className={
-                          RETURN_KEYS.has(key)
-                            ? 'text-right'
-                            : key === 'fund_code' || key === 'fund_type'
-                              ? 'hidden md:table-cell'
-                              : undefined
-                        }
+        <div ref={tableViewport} className="research-table-viewport" aria-busy={isLoading}>
+          {error ? (
+            <ResearchEmpty
+              title="基金列表加载失败"
+              description={error.message}
+              action={
+                <Button variant="outline" size="sm" onClick={() => void mutate()}>
+                  重试
+                </Button>
+              }
+            />
+          ) : isLoading && !data ? (
+            <LayerCard.Loading label="加载基金列表" />
+          ) : data?.items.length === 0 ? (
+            <ResearchEmpty
+              title="没有符合条件的基金"
+              description="试试更换关键词或放宽筛选条件。"
+              action={
+                <Button variant="outline" size="sm" onClick={resetFilters}>
+                  重置筛选
+                </Button>
+              }
+            />
+          ) : data ? (
+            <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
+              <TableHeader>
+                <TableRow>
+                  {SORTS.map(([key, label]) => (
+                    <TableHead
+                      key={key}
+                      aria-sort={
+                        sort === key ? (dir === 'asc' ? 'ascending' : 'descending') : 'none'
+                      }
+                      className={
+                        RETURN_KEYS.has(key)
+                          ? 'text-right'
+                          : key === 'fund_code' || key === 'fund_type'
+                            ? 'hidden md:table-cell'
+                            : undefined
+                      }
+                    >
+                      <Button
+                        variant="ghost"
+                        className="research-sort"
+                        onClick={() => toggleSort(key)}
                       >
-                        <Button
-                          variant="ghost"
-                          className="research-sort"
-                          onClick={() => toggleSort(key)}
+                        {label}
+                        {sort === key ? (
+                          dir === 'asc' ? (
+                            <ArrowUp className="size-3 text-basalt-primary" />
+                          ) : (
+                            <ArrowDown className="size-3 text-basalt-primary" />
+                          )
+                        ) : null}
+                      </Button>
+                    </TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.items.map((row) => {
+                  const loc = fundDetailLink(row.fund_code, listOrigin);
+                  return (
+                    <TableRow
+                      key={row.fund_code}
+                      className="cursor-pointer"
+                      onClick={(event: React.MouseEvent) => {
+                        if ((event.target as HTMLElement).closest('a')) return;
+                        openDetail(row.fund_code);
+                      }}
+                    >
+                      <TableCell className="hidden w-24 font-mono text-xs text-basalt-muted-foreground md:table-cell">
+                        {row.fund_code}
+                      </TableCell>
+                      <TableCell>
+                        <Link
+                          className="research-fund-name block font-medium text-basalt-foreground hover:text-basalt-primary"
+                          title={row.fund_name}
+                          to={loc.to}
+                          state={loc.state}
+                          onClick={() => writeListOrigin(listOrigin)}
                         >
-                          {label}
-                          {sort === key ? (
-                            dir === 'asc' ? (
-                              <ArrowUp className="size-3 text-basalt-primary" />
-                            ) : (
-                              <ArrowDown className="size-3 text-basalt-primary" />
-                            )
-                          ) : null}
-                        </Button>
-                      </TableHead>
-                    ))}
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {data.items.map((row) => {
-                    const loc = fundDetailLink(row.fund_code, listOrigin);
-                    return (
-                      <TableRow
-                        key={row.fund_code}
-                        className="cursor-pointer"
-                        onClick={(event: React.MouseEvent) => {
-                          if ((event.target as HTMLElement).closest('a')) return;
-                          openDetail(row.fund_code);
-                        }}
-                      >
-                        <TableCell className="hidden w-24 font-mono text-xs text-basalt-muted-foreground md:table-cell">
+                          {row.fund_name}
+                        </Link>
+                        <span className="mt-1 block font-mono text-basalt-xs text-basalt-muted-foreground md:hidden">
                           {row.fund_code}
-                        </TableCell>
-                        <TableCell>
-                          <Link
-                            className="research-fund-name block font-medium text-basalt-foreground hover:text-basalt-primary"
-                            title={row.fund_name}
-                            to={loc.to}
-                            state={loc.state}
-                            onClick={() => writeListOrigin(listOrigin)}
-                          >
-                            {row.fund_name}
-                          </Link>
-                          <span className="mt-1 block font-mono text-[11px] text-basalt-muted-foreground md:hidden">
-                            {row.fund_code}
-                          </span>
-                        </TableCell>
-                        <TableCell className="hidden md:table-cell">
-                          <FundTypeBadges type={row.fund_type} />
-                        </TableCell>
-                        {(['return_1y', 'return_1m', 'return_3m', 'return_6m'] as const).map(
-                          (key) => (
-                            <TableCell key={key}>
-                              <Metric value={row[key]} kind="percent" signed align="end" />
-                            </TableCell>
-                          ),
-                        )}
-                      </TableRow>
-                    );
-                  })}
-                </TableBody>
-              </Table>
-            ) : null}
-          </div>
-        </LayerCard.Body>
+                        </span>
+                      </TableCell>
+                      <TableCell className="hidden md:table-cell">
+                        <FundTypeBadges type={row.fund_type} />
+                      </TableCell>
+                      {(['return_1y', 'return_1m', 'return_3m', 'return_6m'] as const).map(
+                        (key) => (
+                          <TableCell key={key}>
+                            <Metric value={row[key]} kind="percent" signed align="end" />
+                          </TableCell>
+                        ),
+                      )}
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          ) : null}
+        </div>
         {data ? (
           <ListPagination
             page={data.page}

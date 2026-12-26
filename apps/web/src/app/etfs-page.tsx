@@ -1,4 +1,4 @@
-import { Button, Input, LayerCard } from '@nocoo/basalt';
+import { Badge, Button, Input, LayerCard } from '@nocoo/basalt';
 import { PageHeader } from '@nocoo/basalt/components/page-header';
 import {
   Table,
@@ -275,37 +275,37 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
           <LayerCard className="research-stat">
             <span className="text-xs text-basalt-muted-foreground">全目录 ETF</span>
             <div className="research-stat-value">{formatCount(data.coverage.catalogCount)}</div>
-            <span className="text-[11px] text-basalt-muted-foreground">场内标的身份</span>
+            <span className="text-basalt-xs text-basalt-muted-foreground">场内标的身份</span>
           </LayerCard>
           <LayerCard className="research-stat">
             <span className="text-xs text-basalt-muted-foreground">有效净值覆盖</span>
             <div className="research-stat-value">{formatCount(data.coverage.withNavCount)}</div>
-            <span className="text-[11px] text-basalt-muted-foreground">
+            <span className="text-basalt-xs text-basalt-muted-foreground">
               占比 {formatPercent((data.coverage.withNavCount / data.coverage.catalogCount) * 100)}
             </span>
           </LayerCard>
           <LayerCard className="research-stat">
             <span className="text-xs text-basalt-muted-foreground">场内日 K 覆盖</span>
             <div className="research-stat-value">{formatCount(data.coverage.withBarsCount)}</div>
-            <span className="text-[11px] text-basalt-muted-foreground">真实不复权历史</span>
+            <span className="text-basalt-xs text-basalt-muted-foreground">真实不复权历史</span>
           </LayerCard>
           <LayerCard className="research-stat">
             <span className="text-xs text-basalt-muted-foreground">披露规模覆盖</span>
             <div className="research-stat-value">{formatCount(data.coverage.withScaleCount)}</div>
-            <span className="text-[11px] text-basalt-muted-foreground">已披露资产净值</span>
+            <span className="text-basalt-xs text-basalt-muted-foreground">已披露资产净值</span>
           </LayerCard>
         </div>
       )}
 
       {/* 筛选栏 */}
-      <LayerCard className="p-3 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <LayerCard padding="sm" className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {/* 搜索 */}
           <div className="relative w-48">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-basalt-muted-foreground" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-basalt-muted-foreground" />
             <Input
               placeholder="代码 / 名称搜索..."
-              className="pl-8 h-9 text-xs"
+              className="pl-8"
               value={value}
               onChange={onChange}
               onCompositionStart={onCompositionStart}
@@ -378,8 +378,6 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
           />
           <Button
             variant="outline"
-            size="sm"
-            className="h-9 px-2 text-xs"
             onClick={() => updateFilter({ order: state.order === 'asc' ? 'desc' : 'asc', page: 1 })}
           >
             {state.order === 'asc' ? '升序 ↑' : '降序 ↓'}
@@ -390,7 +388,7 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
         {lens === 'picks' && (
           <div className="flex flex-wrap items-center gap-3 border-t pt-2 w-full mt-1 border-basalt-border/50 text-xs">
             <span className="text-basalt-muted-foreground font-medium">精选门槛交集：</span>
-            <div className="flex items-center gap-1.5 bg-basalt-control px-2 py-1 rounded-md border border-basalt-border">
+            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="费率上限"
                 checked={state.maxFeeEnabled}
@@ -406,10 +404,10 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
                 value={state.maxFee}
                 onChange={(val) => updateFilter({ maxFee: val, page: 1 })}
               />
-              <span className="text-basalt-muted-foreground text-[11px]">%</span>
+              <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-basalt-control px-2 py-1 rounded-md border border-basalt-border">
+            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="规模下限"
                 checked={state.minScaleEnabled}
@@ -424,10 +422,10 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
                 value={state.minScale}
                 onChange={(val) => updateFilter({ minScale: val, page: 1 })}
               />
-              <span className="text-basalt-muted-foreground text-[11px]">亿元</span>
+              <span className="text-basalt-muted-foreground text-basalt-xs">亿元</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-basalt-control px-2 py-1 rounded-md border border-basalt-border">
+            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="回撤上限"
                 checked={state.maxDrawdownEnabled}
@@ -443,10 +441,10 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
                 value={state.maxDrawdown}
                 onChange={(val) => updateFilter({ maxDrawdown: val, page: 1 })}
               />
-              <span className="text-basalt-muted-foreground text-[11px]">%</span>
+              <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-basalt-control px-2 py-1 rounded-md border border-basalt-border">
+            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="20日均成交"
                 checked={state.minTurnoverEnabled}
@@ -461,16 +459,16 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
                 value={Math.round(state.minTurnover / 10000)}
                 onChange={(val) => updateFilter({ minTurnover: val * 10000, page: 1 })}
               />
-              <span className="text-basalt-muted-foreground text-[11px]">万元</span>
+              <span className="text-basalt-muted-foreground text-basalt-xs">万元</span>
             </div>
           </div>
         )}
       </LayerCard>
 
       {/* 数据表格区 */}
-      <LayerCard className="p-0 overflow-hidden">
+      <LayerCard padding="none">
         {isLoading ? (
-          <LayerCard.Loading label="正在查询 ETF 列表数据..." className="py-24" />
+          <LayerCard.Loading label="正在查询 ETF 列表数据..." />
         ) : error || !data?.ready ? (
           <ResearchEmpty
             title={data?.ready === false ? 'ETF 研究数据表未就绪' : '数据加载异常'}
@@ -605,7 +603,7 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
                         >
                           {row.name}
                         </Link>
-                        <span className="text-[11px] font-mono text-basalt-muted-foreground">
+                        <span className="text-basalt-xs font-mono text-basalt-muted-foreground">
                           {row.symbol}
                         </span>
                       </TableCell>
@@ -714,7 +712,7 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
                         {row.sparkline && row.sparkline.length > 1 ? (
                           <div className="flex flex-col items-center">
                             <MiniTrend values={row.sparkline} />
-                            <span className="text-[10px] text-basalt-muted-foreground font-mono leading-none scale-90">
+                            <span className="text-basalt-xs text-basalt-muted-foreground font-mono leading-none">
                               {row.sparklineType === 'price' ? '价格' : '净值'}
                             </span>
                           </div>
@@ -725,23 +723,19 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
 
                       <TableCell className="text-center text-xs">
                         {row.hasDeepResearch ? (
-                          <span className="px-1.5 py-0.5 rounded bg-basalt-primary/10 text-basalt-primary text-[10px]">
-                            深度覆盖
-                          </span>
+                          <Badge tone="info">深度覆盖</Badge>
                         ) : row.hasMarketBars ? (
-                          <span className="px-1.5 py-0.5 rounded bg-basalt-muted text-basalt-muted-foreground text-[10px]">
-                            行情
-                          </span>
+                          <Badge tone="neutral">行情</Badge>
                         ) : row.hasNavHistory ? (
-                          <span className="px-1.5 py-0.5 rounded bg-basalt-accent text-basalt-foreground text-[10px]">
+                          <Badge tone="neutral" variant="outline">
                             净值
-                          </span>
+                          </Badge>
                         ) : row.scaleYi !== null ||
                           row.mgmtFeePct !== null ||
                           row.custodyFeePct !== null ? (
-                          <span className="text-basalt-muted-foreground text-[10px]">资料</span>
+                          <span className="text-basalt-muted-foreground text-basalt-xs">资料</span>
                         ) : (
-                          <span className="text-basalt-muted-foreground/50 text-[10px]">
+                          <span className="text-basalt-muted-foreground/50 text-basalt-xs">
                             仅目录
                           </span>
                         )}
@@ -756,15 +750,13 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
 
         {/* 分页与统计底栏 */}
         {data && (
-          <div className="border-t border-basalt-border p-3">
-            <ListPagination
-              page={data.page}
-              pages={Math.max(1, data.totalPages)}
-              total={data.total}
-              pageSize={data.pageSize}
-              onPageChange={(p) => updateFilter({ page: p })}
-            />
-          </div>
+          <ListPagination
+            page={data.page}
+            pages={Math.max(1, data.totalPages)}
+            total={data.total}
+            pageSize={data.pageSize}
+            onPageChange={(p) => updateFilter({ page: p })}
+          />
         )}
       </LayerCard>
     </>

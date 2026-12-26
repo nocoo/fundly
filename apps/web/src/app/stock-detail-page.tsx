@@ -1,5 +1,5 @@
 import './selection-details.css';
-import { Button, LayerCard } from '@nocoo/basalt';
+import { Badge, Button, LayerCard } from '@nocoo/basalt';
 import { PageHeader } from '@nocoo/basalt/components/page-header';
 import {
   Table,
@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from '@nocoo/basalt/components/table';
-import { ArrowLeft } from '@nocoo/basalt/icons';
+import { ArrowLeft, Inbox } from '@nocoo/basalt/icons';
 import { useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import useSWR from 'swr';
@@ -140,15 +140,16 @@ export function StockDetailPage() {
               ? navigate(`/etfs/${returnEtf}`, { state: { list: listHref(origin) } })
               : navigate(listHref(origin))
           }
-          className="text-xs text-basalt-muted-foreground hover:text-basalt-foreground gap-1"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="size-4" />
           {returnEtf ? '返回 ETF 详情' : listBackLabel(origin)}
         </Button>
       </div>
 
       {isDetailLoading ? (
-        <LayerCard.Loading label="正在读取股票档案详情..." className="py-24" />
+        <LayerCard padding="none">
+          <LayerCard.Loading label="正在读取股票档案详情..." />
+        </LayerCard>
       ) : detailError || !detailData?.found || !detail ? (
         <ResearchEmpty
           title={notFound ? '未找到该股票标的' : notReady ? '股票资料尚未就绪' : '股票详情加载失败'}
@@ -247,9 +248,7 @@ export function StockDetailPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-sm">前复权价格走势</span>
-                    <span className="text-xs text-basalt-muted-foreground bg-basalt-muted px-1.5 py-0.5 rounded">
-                      前复权 (真实 OHLC)
-                    </span>
+                    <Badge tone="neutral">前复权 (真实 OHLC)</Badge>
                   </div>
                   <ChartControls
                     years={years}
@@ -290,7 +289,7 @@ export function StockDetailPage() {
                   )}
                 </div>
                 {barsData?.bars.length ? (
-                  <p className="mt-2 text-[11px] text-basalt-muted-foreground">
+                  <p className="mt-2 text-basalt-xs text-basalt-muted-foreground">
                     {barsData.coverage.startDate} — {barsData.coverage.endDate} ·{' '}
                     {barsData.coverage.totalBars} 根
                     {interval === 'day' ? '日' : interval === 'week' ? '周' : '月'} K
@@ -302,9 +301,9 @@ export function StockDetailPage() {
 
             {/* 右侧：估值与趋势指标摘要 */}
             <div className="flex flex-col gap-3">
-              <LayerCard className="p-4 flex-1">
+              <LayerCard padding="none" className="flex-1">
                 <PanelHeading title="估值与趋势指标" />
-                <div className="space-y-3 mt-3 text-xs">
+                <LayerCard.Body className="space-y-3 text-xs">
                   <div className="flex justify-between py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">市盈率 PE (TTM / MRQ)</span>
                     <span className="font-mono font-medium">
@@ -347,18 +346,18 @@ export function StockDetailPage() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-basalt-muted-foreground">估值源更新日期</span>
-                    <span className="font-mono text-[11px] text-basalt-muted-foreground">
+                    <span className="font-mono text-basalt-xs text-basalt-muted-foreground">
                       {detail.metrics.valuationTimestamp
                         ? new Date(detail.metrics.valuationTimestamp).toLocaleDateString('zh-CN')
                         : '—'}
                     </span>
                   </div>
-                </div>
+                </LayerCard.Body>
               </LayerCard>
 
-              <LayerCard className="p-4">
+              <LayerCard padding="none">
                 <PanelHeading title="经营质量概览" />
-                <div className="space-y-2 mt-2 text-xs">
+                <LayerCard.Body className="space-y-2 text-xs">
                   <div className="flex justify-between">
                     <span className="text-basalt-muted-foreground">销售毛利率</span>
                     <span className="font-mono">{formatPercent(detail.metrics.grossMargin)}</span>
@@ -375,30 +374,32 @@ export function StockDetailPage() {
                     <span className="text-basalt-muted-foreground">净利 3年CAGR</span>
                     <span className="font-mono">{formatPercent(detail.metrics.profitCagr3y)}</span>
                   </div>
-                </div>
+                </LayerCard.Body>
               </LayerCard>
             </div>
           </div>
 
           {/* 下方：五年财报数据表 */}
-          <LayerCard className="p-4 mb-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <PanelHeading
-                title="年度经营趋势与财报"
-                description="采用当前披露的年度修订值；缺失金额留空。"
-              />
-              <span className="text-xs text-basalt-muted-foreground whitespace-nowrap">
-                {detail.statements.length} 个会计年度 · 金额以亿计
-              </span>
-            </div>
+          <LayerCard padding="none" className="mb-4">
+            <PanelHeading
+              title="年度经营趋势与财报"
+              description="采用当前披露的年度修订值；缺失金额留空。"
+              action={
+                <span className="text-xs text-basalt-muted-foreground whitespace-nowrap">
+                  {detail.statements.length} 个会计年度 · 金额以亿计
+                </span>
+              }
+            />
 
             {detail.statements.length === 0 ? (
-              <ResearchEmpty
+              <LayerCard.Empty
+                role="status"
+                icon={<Inbox strokeWidth={1.25} />}
                 title="暂无年报披露数据"
                 description="当前资料中尚无该股票的年度报表。"
               />
             ) : (
-              <div>
+              <LayerCard.Body>
                 <StockFinancialChart
                   statements={detail.statements}
                   currency={detail.metrics.currency ?? detail.statements[0]?.currency ?? 'CNY'}
@@ -488,7 +489,7 @@ export function StockDetailPage() {
                     </TableBody>
                   </Table>
                 </div>
-              </div>
+              </LayerCard.Body>
             )}
           </LayerCard>
         </>

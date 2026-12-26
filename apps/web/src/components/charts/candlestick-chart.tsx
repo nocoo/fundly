@@ -77,9 +77,9 @@ export function CandlestickChart({
   }, []);
 
   const upColor =
-    quoteColor === 'red-up' ? 'hsl(var(--basalt-destructive))' : 'var(--basalt-success)';
+    quoteColor === 'red-up' ? 'hsl(var(--basalt-danger))' : 'hsl(var(--basalt-success))';
   const downColor =
-    quoteColor === 'red-up' ? 'var(--basalt-success)' : 'hsl(var(--basalt-destructive))';
+    quoteColor === 'red-up' ? 'hsl(var(--basalt-success))' : 'hsl(var(--basalt-danger))';
 
   const hasVolume = useMemo(() => {
     return bars.some(
@@ -269,7 +269,7 @@ export function CandlestickChart({
       )}
     >
       {activeBar ? (
-        <div className="flex flex-wrap items-center shrink-0 gap-x-3 gap-y-1 px-0.5 pb-3 text-[11px] font-mono tabular-nums leading-none">
+        <div className="flex flex-wrap items-center shrink-0 gap-x-3 gap-y-1 px-1 pb-3 text-basalt-xs font-mono tabular-nums leading-none">
           <span className="text-basalt-foreground font-semibold">
             {activeBar.periodStart && activeBar.periodStart !== activeBar.date
               ? `${activeBar.periodStart} ~ `
@@ -277,19 +277,19 @@ export function CandlestickChart({
             {activeBar.date}
           </span>
           <span>
-            <span className="text-basalt-muted-foreground mr-0.5">开</span>
+            <span className="text-basalt-muted-foreground mr-1">开</span>
             <span className="text-basalt-foreground">{activeBar.open}</span>
           </span>
           <span>
-            <span className="text-basalt-muted-foreground mr-0.5">高</span>
+            <span className="text-basalt-muted-foreground mr-1">高</span>
             <span className="text-basalt-foreground">{activeBar.high}</span>
           </span>
           <span>
-            <span className="text-basalt-muted-foreground mr-0.5">低</span>
+            <span className="text-basalt-muted-foreground mr-1">低</span>
             <span className="text-basalt-foreground">{activeBar.low}</span>
           </span>
           <span>
-            <span className="text-basalt-muted-foreground mr-0.5">收</span>
+            <span className="text-basalt-muted-foreground mr-1">收</span>
             <span
               className={cn(
                 'font-semibold',
@@ -299,12 +299,12 @@ export function CandlestickChart({
               {activeBar.close}
             </span>
             {unit ? (
-              <span className="text-basalt-muted-foreground ml-0.5 font-normal">{unit}</span>
+              <span className="text-basalt-muted-foreground ml-1 font-normal">{unit}</span>
             ) : null}
           </span>
           {activeChangePct !== null ? (
             <span>
-              <span className="text-basalt-muted-foreground mr-0.5">较前收</span>
+              <span className="text-basalt-muted-foreground mr-1">较前收</span>
               <span
                 className={cn(
                   'font-semibold',
@@ -319,7 +319,7 @@ export function CandlestickChart({
             </span>
           ) : null}
           <span>
-            <span className="text-basalt-muted-foreground mr-0.5">量</span>
+            <span className="text-basalt-muted-foreground mr-1">量</span>
             <span className="text-basalt-muted-foreground">
               {(() => {
                 if (activeBar.volume === null || activeBar.volume === undefined) {

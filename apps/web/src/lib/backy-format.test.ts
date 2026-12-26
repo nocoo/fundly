@@ -24,7 +24,7 @@ describe('formatTimeAgo', () => {
 
 describe('envBadgeClass', () => {
   it('marks prod separately from other envs', () => {
-    expect(envBadgeClass('prod')).toContain('emerald');
-    expect(envBadgeClass('test')).toContain('amber');
+    expect(envBadgeClass('prod')).toContain('basalt-success');
+    expect(envBadgeClass('test')).toContain('basalt-warning');
   });
 });

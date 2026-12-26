@@ -19,7 +19,9 @@ async function checkNavigation() {
     assert(element, `missing ${selector}`);
     element?.click();
   };
-  const title = () => document.querySelector('#main-content > header h1')?.textContent;
+  const title = () =>
+    document.querySelector('#main-content > header > div:first-child > div:last-child > span')
+      ?.textContent;
   const group = (label: string) =>
     [...document.querySelectorAll<HTMLButtonElement>('aside button')].find(
       (button) => button.textContent?.trim() === label,
@@ -69,7 +71,9 @@ async function checkNavigation() {
       () =>
         location.pathname === path &&
         title() === expected &&
-        document.querySelector('header[aria-labelledby] h1')?.textContent?.includes(heading),
+        document
+          .querySelector('header[data-slot="page-header"] h1')
+          ?.textContent?.includes(heading),
       `navigation to ${path}`,
     );
     retained();

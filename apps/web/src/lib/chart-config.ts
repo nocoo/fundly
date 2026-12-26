@@ -75,7 +75,7 @@ export const CHART_TOOLTIP_PROPS = {
 export const TOOLTIP_STYLES = {
   container:
     'max-w-xs rounded-basalt-widget border border-basalt-border/60 bg-basalt-popover px-3 py-2 shadow-basalt-card',
-  title: 'mb-1.5 font-semibold leading-none text-basalt-popover-foreground',
+  title: 'mb-2 font-semibold leading-none text-basalt-popover-foreground',
   row: 'flex min-w-0 items-center gap-2 leading-5',
   label: 'min-w-0 flex-1 truncate text-basalt-muted-foreground',
   value: 'shrink-0 font-medium tabular-nums text-basalt-popover-foreground',

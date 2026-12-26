@@ -18,12 +18,12 @@ describe('parseQuoteColor', () => {
 
 describe('quoteToneClass & storage', () => {
   it('uses red-up by default and flips for green-up', () => {
-    expect(quoteToneClass('up', 'red-up')).toContain('destructive');
+    expect(quoteToneClass('up', 'red-up')).toContain('danger');
     expect(quoteToneClass('down', 'red-up')).toContain('success');
     expect(quoteToneClass('up', 'green-up')).toContain('success');
-    expect(quoteToneClass('down', 'green-up')).toContain('destructive');
+    expect(quoteToneClass('down', 'green-up')).toContain('danger');
     expect(quoteToneClass('flat', 'red-up')).toContain('muted');
-    expect(quoteChangeClass(2.5, 'red-up')).toContain('destructive');
+    expect(quoteChangeClass(2.5, 'red-up')).toContain('danger');
   });
 
   it('reads and writes quote color in localStorage', () => {

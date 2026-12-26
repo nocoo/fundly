@@ -110,16 +110,16 @@ export function DataInfo({
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
-          size="icon"
-          className="h-6 w-6 shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
+          size="icon-sm"
+          className="shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
           aria-label={`${name}数据说明`}
         >
-          <Info className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <Info className="size-3.5" strokeWidth={1.5} />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-72" align="end">
         <PopoverTitle>{name}</PopoverTitle>
-        <div className="mt-2 space-y-1.5 text-xs leading-relaxed text-basalt-muted-foreground">
+        <div className="mt-2 space-y-2 text-xs leading-relaxed text-basalt-muted-foreground">
           {source ? <p>来源：{SOURCE_NAMES[source.toLowerCase()] ?? source}</p> : null}
           <p>数据日期：{date || '未提供'}</p>
           {collectedAt ? (
@@ -143,7 +143,7 @@ export function HistoryRange({ data }: { data?: MarketBarsResponse }) {
   if (!range) return null;
   return (
     <div
-      className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-basalt-muted-foreground"
+      className="flex flex-wrap items-center justify-between gap-1 text-basalt-xs text-basalt-muted-foreground"
       data-history-range=""
     >
       <span className="font-mono tabular-nums">

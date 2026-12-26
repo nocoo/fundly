@@ -1,11 +1,12 @@
 import { Button, LayerCard } from '@nocoo/basalt';
+import { Inbox } from '@nocoo/basalt/icons';
 import useSWR from 'swr';
 
 import { fetchAPI } from '@/api';
 import { DataInfo } from '@/components/charts/market-chart-controls';
 import { SeriesChart } from '@/components/charts/series-chart';
 import { SharePie } from '@/components/charts/share-pie';
-import { PanelHeading, ResearchEmpty, StatTile } from '@/components/layout/research-layout';
+import { PanelHeading, StatTile } from '@/components/layout/research-layout';
 import { formatCompact } from '@/lib/chart-data';
 import {
   coverageBars,
@@ -32,8 +33,10 @@ export function DataOverview() {
 
   if (error)
     return (
-      <LayerCard>
-        <ResearchEmpty
+      <LayerCard padding="none">
+        <LayerCard.Empty
+          role="status"
+          icon={<Inbox strokeWidth={1.25} />}
           title="数据状态加载失败"
           description={error.message}
           action={
@@ -46,7 +49,7 @@ export function DataOverview() {
     );
   if (isLoading || !stats)
     return (
-      <LayerCard>
+      <LayerCard padding="none">
         <LayerCard.Loading label="加载数据状态" />
       </LayerCard>
     );
@@ -77,8 +80,8 @@ export function DataOverview() {
       <div className="research-data-grid">
         <LayerCard padding="none">
           <PanelHeading title="基金大类分布" />
-          <LayerCard.Body>
-            {l1.length ? (
+          {l1.length ? (
+            <LayerCard.Body>
               <SeriesChart
                 type="bar"
                 orientation="horizontal"
@@ -89,19 +92,21 @@ export function DataOverview() {
                 valueFormatter={formatCompact}
                 ariaLabel="基金大类分布"
               />
-            ) : (
-              <ResearchEmpty
-                title={typesError ? '类型加载失败' : '暂无类型数据'}
-                action={
-                  typesError ? (
-                    <Button variant="outline" size="sm" onClick={() => void retryTypes()}>
-                      重试
-                    </Button>
-                  ) : null
-                }
-              />
-            )}
-          </LayerCard.Body>
+            </LayerCard.Body>
+          ) : (
+            <LayerCard.Empty
+              role="status"
+              icon={<Inbox strokeWidth={1.25} />}
+              title={typesError ? '类型加载失败' : '暂无类型数据'}
+              action={
+                typesError ? (
+                  <Button variant="outline" size="sm" onClick={() => void retryTypes()}>
+                    重试
+                  </Button>
+                ) : null
+              }
+            />
+          )}
         </LayerCard>
         <LayerCard padding="none">
           <PanelHeading
@@ -114,8 +119,8 @@ export function DataOverview() {
               </DataInfo>
             }
           />
-          <LayerCard.Body>
-            {coverage.length ? (
+          {coverage.length ? (
+            <LayerCard.Body>
               <SeriesChart
                 type="bar"
                 orientation="horizontal"
@@ -128,25 +133,33 @@ export function DataOverview() {
                 valueFormatter={formatCompact}
                 ariaLabel="指标记录覆盖"
               />
-            ) : (
-              <ResearchEmpty title="暂无覆盖数据" />
-            )}
-          </LayerCard.Body>
+            </LayerCard.Body>
+          ) : (
+            <LayerCard.Empty
+              role="status"
+              icon={<Inbox strokeWidth={1.25} />}
+              title="暂无覆盖数据"
+            />
+          )}
         </LayerCard>
         <LayerCard padding="none">
           <PanelHeading title="采集记录状态" />
-          <LayerCard.Body>
-            {fetchSlices.length ? (
+          {fetchSlices.length ? (
+            <LayerCard.Body>
               <SharePie items={fetchSlices} height={260} />
-            ) : (
-              <ResearchEmpty title="暂无采集日志" />
-            )}
-          </LayerCard.Body>
+            </LayerCard.Body>
+          ) : (
+            <LayerCard.Empty
+              role="status"
+              icon={<Inbox strokeWidth={1.25} />}
+              title="暂无采集日志"
+            />
+          )}
         </LayerCard>
         <LayerCard padding="none">
           <PanelHeading title="扩展资料记录" />
-          <LayerCard.Body>
-            {satellites.length ? (
+          {satellites.length ? (
+            <LayerCard.Body>
               <SeriesChart
                 type="bar"
                 orientation="horizontal"
@@ -157,15 +170,19 @@ export function DataOverview() {
                 valueFormatter={formatCompact}
                 ariaLabel="扩展资料记录"
               />
-            ) : (
-              <ResearchEmpty title="暂无扩展数据" />
-            )}
-          </LayerCard.Body>
+            </LayerCard.Body>
+          ) : (
+            <LayerCard.Empty
+              role="status"
+              icon={<Inbox strokeWidth={1.25} />}
+              title="暂无扩展数据"
+            />
+          )}
         </LayerCard>
       </div>
       <LayerCard padding="none">
         <PanelHeading title="资料明细" description="各类数据的记录行数" />
-        <LayerCard.Body className="grid gap-x-8 gap-y-0 py-2 sm:grid-cols-2 xl:grid-cols-3">
+        <LayerCard.Body className="grid gap-x-8 gap-y-0 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((row) => (
             <div key={row.key} className="research-fact-row">
               <span>{row.label}</span>

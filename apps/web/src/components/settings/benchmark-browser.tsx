@@ -11,7 +11,6 @@ import { DEFAULT_BENCHMARKS } from '@/lib/benchmark-defaults';
 import { formatMetric } from '@/lib/format-number';
 import { buildTypeTree } from '@/lib/fund-type';
 import { rangeBounds, utcTs } from '@/lib/time-window';
-import { cn } from '@/lib/utils';
 
 function Column({ children }: { children: ReactNode }) {
   return <div className="research-benchmark-column">{children}</div>;
@@ -30,20 +29,16 @@ function Row({
 }) {
   return (
     <Button
-      variant="ghost"
+      variant={selected ? 'secondary' : 'ghost'}
+      size="sm"
       aria-pressed={selected}
       onClick={onSelect}
-      className={cn(
-        'flex h-auto w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm',
-        selected
-          ? 'bg-basalt-primary/10 text-basalt-primary hover:bg-basalt-primary/15 hover:text-basalt-primary font-medium'
-          : 'text-basalt-foreground hover:bg-basalt-muted/70',
-      )}
+      className="w-full justify-between text-left"
     >
       <span className="min-w-0 truncate">{children}</span>
       {hasChild ? (
         <ChevronRight
-          className="h-3.5 w-3.5 shrink-0 text-basalt-muted-foreground"
+          className="size-3.5 shrink-0 text-basalt-muted-foreground"
           strokeWidth={1.5}
         />
       ) : null}
@@ -109,11 +104,11 @@ export function BenchmarkBrowser({
             <div>
               <p className="text-xs text-basalt-muted-foreground">当前基准</p>
               <p className="mt-1 font-mono text-sm tabular-nums text-basalt-foreground">{code}</p>
-              <p className="mt-0.5 text-sm text-basalt-foreground">
+              <p className="mt-1 text-sm text-basalt-foreground">
                 {custom ? '自定义基准' : (fallback?.name ?? '—')}
               </p>
               {custom ? (
-                <p className="mt-1 text-[11px] text-basalt-muted-foreground">已覆盖默认</p>
+                <p className="mt-1 text-basalt-xs text-basalt-muted-foreground">已覆盖默认</p>
               ) : null}
             </div>
             <label
@@ -126,7 +121,7 @@ export function BenchmarkBrowser({
                 key={`${type}-${code}`}
                 defaultValue={code}
                 spellCheck={false}
-                className="h-9 font-mono text-sm"
+                className="font-mono"
                 onBlur={(e) => {
                   const next = e.target.value.trim();
                   onChange(type, next || fallback?.code || code);
@@ -137,7 +132,7 @@ export function BenchmarkBrowser({
               <Button
                 variant="ghost"
                 size="sm"
-                className="self-start text-xs text-basalt-muted-foreground hover:text-basalt-foreground"
+                className="self-start"
                 onClick={() => onChange(type, fallback?.code || code)}
               >
                 恢复默认
@@ -168,7 +163,7 @@ function BenchmarkPreview({ code }: { code: string }) {
   });
   return (
     <div className="mt-2 border-t border-basalt-border/55 pt-3" data-benchmark-preview={code}>
-      <p className="mb-3 text-[11px] text-basalt-muted-foreground">
+      <p className="mb-3 text-basalt-xs text-basalt-muted-foreground">
         {money ? '万份收益' : '基准净值'} · 近 1 年
       </p>
       {points.length > 1 ? (

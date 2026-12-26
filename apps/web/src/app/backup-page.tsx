@@ -1,4 +1,4 @@
-import { Button, Input, LayerCard } from '@nocoo/basalt';
+import { Badge, Button, Input, LayerCard } from '@nocoo/basalt';
 import { PageHeader } from '@nocoo/basalt/components/page-header';
 import {
   Table,
@@ -13,7 +13,7 @@ import { Cloud, CloudUpload, Loader2, RefreshCw } from '@nocoo/basalt/icons';
 import { usePageChrome } from '@/components/layout';
 import { PanelHeading, StatTile } from '@/components/layout/research-layout';
 import { useBacky } from '@/hooks/use-backy';
-import { envBadgeClass, formatFileSize, formatTimeAgo } from '@/lib/backy-format';
+import { formatFileSize, formatTimeAgo } from '@/lib/backy-format';
 import { canEditBackyForm, canMutateBackups } from '@/lib/backy-vm';
 import { formatCount } from '@/lib/format-number';
 import { cn } from '@/lib/utils';
@@ -44,7 +44,7 @@ export default function BackupPage() {
     <div className="research-page">
       <PageHeader
         title={
-          <span className="flex min-w-0 items-center gap-2.5">
+          <span className="flex min-w-0 items-center gap-2">
             <Cloud className="size-5 shrink-0 text-basalt-primary" strokeWidth={1.5} />
             备份
           </span>
@@ -84,7 +84,7 @@ export default function BackupPage() {
         <LayerCard padding="none">
           <PanelHeading title="连接设置" description="配置备份服务与访问凭据" />
           <LayerCard.Body className="space-y-4">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label className="text-xs text-basalt-muted-foreground" htmlFor="webhook-url">
                 Webhook URL
               </label>
@@ -94,10 +94,9 @@ export default function BackupPage() {
                 placeholder="https://backy.hexly.ai/api/webhook/…"
                 onChange={(event) => setWebhookUrl(event.target.value)}
                 disabled={!editing}
-                className="h-9 text-xs"
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label className="text-xs text-basalt-muted-foreground" htmlFor="api-key">
                 API Key
               </label>
@@ -109,7 +108,6 @@ export default function BackupPage() {
                 onChange={(event) => setToken(event.target.value)}
                 disabled={!editing}
                 autoComplete="off"
-                className="h-9 text-xs"
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -130,7 +128,7 @@ export default function BackupPage() {
                 {busy === 'test' ? <Loader2 className="size-3.5 animate-spin" /> : null}测试连接
               </Button>
             </div>
-            <p className="text-[11px] leading-relaxed text-basalt-muted-foreground">
+            <p className="text-basalt-xs leading-relaxed text-basalt-muted-foreground">
               凭据保存在本机。已保存的 API Key 不会再次展示。
             </p>
             {message ? (
@@ -181,7 +179,7 @@ export default function BackupPage() {
               </Button>
             }
           />
-          <LayerCard.Body className="research-table-viewport">
+          <div className="research-table-viewport">
             {loading && !status ? (
               <LayerCard.Loading label="加载备份状态" />
             ) : (
@@ -217,14 +215,9 @@ export default function BackupPage() {
                           </span>
                         </TableCell>
                         <TableCell>
-                          <span
-                            className={cn(
-                              'inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium',
-                              envBadgeClass(row.environment),
-                            )}
-                          >
+                          <Badge tone={row.environment === 'prod' ? 'success' : 'warning'}>
                             {row.environment}
-                          </span>
+                          </Badge>
                         </TableCell>
                         <TableCell className="text-right font-mono tabular-nums">
                           {formatFileSize(row.file_size)}
@@ -254,8 +247,8 @@ export default function BackupPage() {
                 </TableBody>
               </Table>
             )}
-          </LayerCard.Body>
-          <LayerCard.Footer className="justify-start text-[11px] text-basalt-muted-foreground">
+          </div>
+          <LayerCard.Footer className="justify-start text-basalt-xs text-basalt-muted-foreground">
             每份数据库快照包含基金资料、历史净值与已采集的宏观行情。
           </LayerCard.Footer>
         </LayerCard>

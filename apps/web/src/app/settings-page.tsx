@@ -1,7 +1,7 @@
 import { Input, LayerCard } from '@nocoo/basalt';
 import { PageHeader } from '@nocoo/basalt/components/page-header';
+import { SegmentControl } from '@nocoo/basalt/components/segment-control';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@nocoo/basalt/components/tabs';
-import { ToggleGroup, ToggleGroupItem } from '@nocoo/basalt/components/toggle-group';
 import { Settings2 } from '@nocoo/basalt/icons';
 import { useState } from 'react';
 
@@ -32,7 +32,7 @@ export default function SettingsPage() {
     <div className="research-page">
       <PageHeader
         title={
-          <span className="flex min-w-0 items-center gap-2.5">
+          <span className="flex min-w-0 items-center gap-2">
             <Settings2 className="size-5 shrink-0 text-basalt-primary" strokeWidth={1.5} />
             设置
           </span>
@@ -50,21 +50,20 @@ export default function SettingsPage() {
             <div className="research-settings-stack">
               <LayerCard padding="none">
                 <PanelHeading title="涨跌颜色" description="用于行情、K 线和收益数字" />
-                <LayerCard.Body className="space-y-5">
-                  <ToggleGroup
-                    type="single"
+                <LayerCard.Body className="space-y-4">
+                  <SegmentControl
+                    appearance="surface"
+                    fullWidth
                     value={color}
-                    onValueChange={(value) => value && setColor(value as QuoteColor)}
+                    onValueChange={(value) => setColor(value as QuoteColor)}
                     aria-label="涨跌颜色"
-                  >
-                    {QUOTE_COLOR_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.id} value={option.id} title={option.hint}>
-                        {option.label}
-                      </ToggleGroupItem>
-                    ))}
-                  </ToggleGroup>
-                  <div className="rounded-lg bg-basalt-muted/55 p-3">
-                    <p className="mb-3 text-[11px] text-basalt-muted-foreground">配色预览</p>
+                    options={QUOTE_COLOR_OPTIONS.map((option) => ({
+                      value: option.id,
+                      label: option.label,
+                    }))}
+                  />
+                  <div className="rounded-basalt-md bg-basalt-muted/55 p-3">
+                    <p className="mb-3 text-basalt-xs text-basalt-muted-foreground">配色预览</p>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <span className="text-xs text-basalt-muted-foreground">上涨</span>
@@ -95,7 +94,7 @@ export default function SettingsPage() {
                             id={`rate-draft-${index}`}
                             type="number"
                             step="0.1"
-                            className="h-9 pr-7 font-mono"
+                            className="pr-8 font-mono"
                             value={rateDraft[index] ?? ''}
                             placeholder="留空关闭"
                             onChange={(e) => {
@@ -104,14 +103,14 @@ export default function SettingsPage() {
                               commitRates(next);
                             }}
                           />
-                          <span className="pointer-events-none absolute right-3 top-2.5 text-xs text-basalt-muted-foreground">
+                          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-basalt-muted-foreground">
                             %
                           </span>
                         </div>
                       </div>
                     ))}
                   </div>
-                  <p className="text-[11px] leading-relaxed text-basalt-muted-foreground">
+                  <p className="text-basalt-xs leading-relaxed text-basalt-muted-foreground">
                     最多两条，留空后隐藏。参考线按固定年化计算。
                   </p>
                 </LayerCard.Body>
@@ -128,7 +127,7 @@ export default function SettingsPage() {
                   setPrefs({ ...prefs, benchmarks: { ...prefs.benchmarks, [type]: code } })
                 }
               />
-              <LayerCard.Footer className="justify-start text-[11px] leading-relaxed text-basalt-muted-foreground">
+              <LayerCard.Footer className="justify-start text-basalt-xs leading-relaxed text-basalt-muted-foreground">
                 默认采用各类代表产品。基准收益率从与研究基金共同的起始日计算。
               </LayerCard.Footer>
             </LayerCard>

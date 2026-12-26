@@ -26,11 +26,7 @@ export function FilterDropdown({
   const items = includeAll ? [{ value: 'all', label: allLabel }, ...options] : options;
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger
-        size="sm"
-        aria-label={label}
-        className="h-9 w-auto min-w-32 max-w-full gap-2 text-xs"
-      >
+      <SelectTrigger aria-label={label} className="w-auto min-w-32 max-w-full gap-2">
         <span className="shrink-0 text-basalt-muted-foreground">{label}</span>
         <SelectValue placeholder={allLabel} />
       </SelectTrigger>

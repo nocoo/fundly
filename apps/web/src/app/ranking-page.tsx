@@ -181,7 +181,7 @@ export default function RankingPage() {
         title="基金排名"
         description="按收益率、夏普比率、最大回撤等多维度全市场基金排名与百分位对比。"
         filters={
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             <FilterChips
               label="大类"
               value={normalized.typeL1}
@@ -237,101 +237,99 @@ export default function RankingPage() {
       {isLoading && !data && <p className="text-sm text-basalt-muted-foreground">加载中…</p>}
 
       {data && (
-        <LayerCard>
-          <LayerCard.Header className="flex items-center justify-between text-xs text-basalt-muted-foreground">
+        <LayerCard padding="none">
+          <LayerCard.Header divided className="text-xs text-basalt-muted-foreground">
             <span>
               共 {formatCount(data.total)} 只 · 第 {formatCount(data.page)}/{formatCount(pages)} 页
               · 每页 {formatCount(data.pageSize)}
               {isValidating ? ' · 更新中…' : ''}
             </span>
           </LayerCard.Header>
-          <LayerCard.Body className="p-0">
-            <div className="overflow-x-auto">
-              <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
-                <TableHeader>
+          <div className="overflow-x-auto" data-basalt-table-container="" data-edge="attached">
+            <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-16 text-right">名次</TableHead>
+                  <TableHead>代码</TableHead>
+                  <TableHead>名称</TableHead>
+                  <TableHead>类型</TableHead>
+                  <TableHead className="text-right">{dim.label}</TableHead>
+                  {contextKeys.map((key) => (
+                    <TableHead key={key} className="text-right">
+                      {CONTEXT_LABEL[key]}
+                    </TableHead>
+                  ))}
+                  {rankPctKey ? <TableHead className="text-right">同类%</TableHead> : null}
+                  {showSamples ? <TableHead className="text-right">样本</TableHead> : null}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.items.length === 0 ? (
                   <TableRow>
-                    <TableHead className="w-16 text-right">名次</TableHead>
-                    <TableHead>代码</TableHead>
-                    <TableHead>名称</TableHead>
-                    <TableHead>类型</TableHead>
-                    <TableHead className="text-right">{dim.label}</TableHead>
-                    {contextKeys.map((key) => (
-                      <TableHead key={key} className="text-right">
-                        {CONTEXT_LABEL[key]}
-                      </TableHead>
-                    ))}
-                    {rankPctKey ? <TableHead className="text-right">同类%</TableHead> : null}
-                    {showSamples ? <TableHead className="text-right">样本</TableHead> : null}
+                    <TableCell
+                      colSpan={colSpan}
+                      className="text-center text-basalt-muted-foreground py-8"
+                    >
+                      这一页没有基金。
+                    </TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {data.items.length === 0 ? (
-                    <TableRow>
-                      <TableCell
-                        colSpan={colSpan}
-                        className="text-center text-basalt-muted-foreground py-8"
-                      >
-                        这一页没有基金。
+                ) : (
+                  data.items.map((row, index) => (
+                    <TableRow
+                      key={row.fund_code}
+                      className="cursor-pointer"
+                      onClick={(event: React.MouseEvent) => {
+                        if ((event.target as HTMLElement).closest('a')) return;
+                        openDetail(row.fund_code);
+                      }}
+                    >
+                      <TableCell className="text-right tabular-nums">
+                        {formatCount(listRank(data.page, data.pageSize, index))}
                       </TableCell>
-                    </TableRow>
-                  ) : (
-                    data.items.map((row, index) => (
-                      <TableRow
-                        key={row.fund_code}
-                        className="cursor-pointer"
-                        onClick={(event: React.MouseEvent) => {
-                          if ((event.target as HTMLElement).closest('a')) return;
-                          openDetail(row.fund_code);
-                        }}
-                      >
+                      <TableCell>
+                        <Link
+                          className="font-medium text-basalt-foreground hover:underline"
+                          to={fundDetailLink(row.fund_code, listOrigin).to}
+                          state={fundDetailLink(row.fund_code, listOrigin).state}
+                          onClick={() => writeListOrigin(listOrigin)}
+                        >
+                          {row.fund_code}
+                        </Link>
+                      </TableCell>
+                      <TableCell>{row.fund_name}</TableCell>
+                      <TableCell>
+                        <FundTypeBadges type={row.fund_type} />
+                      </TableCell>
+                      <TableCell>
+                        <Metric
+                          value={row[dim.key]}
+                          kind={dim.kind}
+                          signed={dim.signed}
+                          align="end"
+                        />
+                      </TableCell>
+                      {contextKeys.map((key) => (
+                        <TableCell key={key}>
+                          <Metric value={row[key]} kind="percent" signed align="end" />
+                        </TableCell>
+                      ))}
+                      {rankPctKey ? (
+                        <TableCell>
+                          <Metric value={row[rankPctKey]} kind="percent" align="end" />
+                        </TableCell>
+                      ) : null}
+                      {showSamples ? (
                         <TableCell className="text-right tabular-nums">
-                          {formatCount(listRank(data.page, data.pageSize, index))}
+                          {formatCount(row.nav_samples_1y)}
                         </TableCell>
-                        <TableCell>
-                          <Link
-                            className="font-medium text-basalt-foreground hover:underline"
-                            to={fundDetailLink(row.fund_code, listOrigin).to}
-                            state={fundDetailLink(row.fund_code, listOrigin).state}
-                            onClick={() => writeListOrigin(listOrigin)}
-                          >
-                            {row.fund_code}
-                          </Link>
-                        </TableCell>
-                        <TableCell>{row.fund_name}</TableCell>
-                        <TableCell>
-                          <FundTypeBadges type={row.fund_type} />
-                        </TableCell>
-                        <TableCell>
-                          <Metric
-                            value={row[dim.key]}
-                            kind={dim.kind}
-                            signed={dim.signed}
-                            align="end"
-                          />
-                        </TableCell>
-                        {contextKeys.map((key) => (
-                          <TableCell key={key}>
-                            <Metric value={row[key]} kind="percent" signed align="end" />
-                          </TableCell>
-                        ))}
-                        {rankPctKey ? (
-                          <TableCell>
-                            <Metric value={row[rankPctKey]} kind="percent" align="end" />
-                          </TableCell>
-                        ) : null}
-                        {showSamples ? (
-                          <TableCell className="text-right tabular-nums">
-                            {formatCount(row.nav_samples_1y)}
-                          </TableCell>
-                        ) : null}
-                      </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
-            </div>
-          </LayerCard.Body>
-          <LayerCard.Footer className="flex items-center gap-2 p-3">
+                      ) : null}
+                    </TableRow>
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </div>
+          <LayerCard.Footer className="justify-start gap-2">
             <Button
               variant="outline"
               size="sm"

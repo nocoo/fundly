@@ -130,7 +130,7 @@ export function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
   const face = (
     <Avatar className="shrink-0">
       {userAvatar ? <AvatarImage src={userAvatar} alt={userName} /> : null}
-      <AvatarFallback className={cn('text-xs text-white', getAvatarColor(userName))}>
+      <AvatarFallback className={cn('text-xs', getAvatarColor(userName))}>
         {userInitial}
       </AvatarFallback>
     </Avatar>

@@ -81,7 +81,7 @@ export function DailyQuoteTable({ table }: { table: GfmTable }) {
                 <TableHead
                   key={h}
                   className={cn(
-                    'text-[11px] font-semibold text-basalt-muted-foreground',
+                    'text-basalt-xs font-semibold text-basalt-muted-foreground',
                     colClass(role),
                     numeric ? 'text-right' : 'text-left',
                   )}
@@ -113,7 +113,7 @@ export function DailyQuoteTable({ table }: { table: GfmTable }) {
                       >
                         <span
                           className={cn(
-                            'daily-quote-change font-mono text-[15px] font-semibold tabular-nums',
+                            'daily-quote-change font-mono text-basalt-lg font-semibold tabular-nums',
                             quoteToneClass(tone, quoteColor),
                           )}
                         >
@@ -130,7 +130,7 @@ export function DailyQuoteTable({ table }: { table: GfmTable }) {
                         key={cellKey}
                         className={cn(colClass(role), 'text-right tabular-nums')}
                       >
-                        <span className="daily-quote-last font-mono text-[12px] tabular-nums text-basalt-muted-foreground">
+                        <span className="daily-quote-last font-mono text-basalt-sm tabular-nums text-basalt-muted-foreground">
                           {cell || '—'}
                         </span>
                       </TableCell>

@@ -3,6 +3,7 @@ import { PageHeader } from '@nocoo/basalt/components/page-header';
 import {
   ArrowUpRight,
   Globe2,
+  Inbox,
   LayoutDashboard,
   type LucideIcon,
   Search,
@@ -16,7 +17,7 @@ import { fetchAPI } from '@/api';
 import { DataInfo } from '@/components/charts/market-chart-controls';
 import { SeriesChart } from '@/components/charts/series-chart';
 import { usePageChrome } from '@/components/layout';
-import { PanelHeading, ResearchEmpty, StatTile } from '@/components/layout/research-layout';
+import { PanelHeading, StatTile } from '@/components/layout/research-layout';
 import { cleanNamedPoints, formatCompact } from '@/lib/chart-data';
 import type { DataStats } from '@/lib/data-stats-vm';
 import { formatCount } from '@/lib/format-number';
@@ -51,7 +52,7 @@ export default function Dashboard() {
     <div className="research-page">
       <PageHeader
         title={
-          <span className="flex min-w-0 items-center gap-2.5">
+          <span className="flex min-w-0 items-center gap-2">
             <LayoutDashboard className="size-5 shrink-0 text-basalt-primary" strokeWidth={1.5} />
             仪表盘
           </span>
@@ -75,8 +76,10 @@ export default function Dashboard() {
       />
 
       {error ? (
-        <LayerCard>
-          <ResearchEmpty
+        <LayerCard padding="none">
+          <LayerCard.Empty
+            role="status"
+            icon={<Inbox strokeWidth={1.25} />}
             title="数据概览加载失败"
             description={error.message}
             action={
@@ -123,21 +126,23 @@ export default function Dashboard() {
           <PanelHeading
             title="基金类型分布"
             description="按产品数量观察全市场结构 · 前 12 个细分类型"
-            action={<span className="text-[11px] text-basalt-muted-foreground">单位：只</span>}
+            action={<span className="text-basalt-xs text-basalt-muted-foreground">单位：只</span>}
           />
-          <LayerCard.Body className="flex-1">
-            {typesError ? (
-              <ResearchEmpty
-                title="类型分布加载失败"
-                action={
-                  <Button variant="outline" size="sm" onClick={() => void retryTypes()}>
-                    重试
-                  </Button>
-                }
-              />
-            ) : typesLoading ? (
-              <LayerCard.Loading label="加载类型分布" />
-            ) : chart.length ? (
+          {typesError ? (
+            <LayerCard.Empty
+              role="status"
+              icon={<Inbox strokeWidth={1.25} />}
+              title="类型分布加载失败"
+              action={
+                <Button variant="outline" size="sm" onClick={() => void retryTypes()}>
+                  重试
+                </Button>
+              }
+            />
+          ) : typesLoading ? (
+            <LayerCard.Loading label="加载类型分布" />
+          ) : chart.length ? (
+            <LayerCard.Body className="flex-1">
               <SeriesChart
                 type="bar"
                 orientation="horizontal"
@@ -148,11 +153,15 @@ export default function Dashboard() {
                 valueFormatter={formatCompact}
                 ariaLabel="基金类型分布"
               />
-            ) : (
-              <ResearchEmpty title="暂无类型数据" />
-            )}
-          </LayerCard.Body>
-          <LayerCard.Footer className="justify-between text-[11px] text-basalt-muted-foreground">
+            </LayerCard.Body>
+          ) : (
+            <LayerCard.Empty
+              role="status"
+              icon={<Inbox strokeWidth={1.25} />}
+              title="暂无类型数据"
+            />
+          )}
+          <LayerCard.Footer className="justify-between text-basalt-xs text-basalt-muted-foreground">
             <span>{formatCount(types?.items.length)} 个细分类型</span>
             <Link to="/funds" className="inline-flex items-center gap-1 hover:text-basalt-primary">
               浏览全部基金 <ArrowUpRight className="size-3" />
@@ -161,15 +170,15 @@ export default function Dashboard() {
         </LayerCard>
         <LayerCard padding="none">
           <PanelHeading title="研究入口" description="横看市场，纵看产品" />
-          <LayerCard.Body className="flex flex-1 flex-col gap-1 p-2">
+          <LayerCard.Body className="flex flex-1 flex-col gap-1">
             {ENTRIES.map(({ href, Icon, title, description }) => (
               <Button key={href} variant="ghost" asChild className="research-entry flex-1">
                 <Link to={href}>
                   <span className="flex items-start gap-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-basalt-primary/8 text-basalt-primary">
-                      <Icon className="size-[18px]" strokeWidth={1.5} />
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-basalt-md bg-basalt-primary/8 text-basalt-primary">
+                      <Icon className="size-4" strokeWidth={1.5} />
                     </span>
-                    <span className="flex flex-col gap-1.5">
+                    <span className="flex flex-col gap-2">
                       <span className="text-sm font-semibold text-basalt-foreground">{title}</span>
                       <span className="text-xs font-normal text-basalt-muted-foreground">
                         {description}
@@ -189,7 +198,7 @@ export default function Dashboard() {
 
       <LayerCard padding="none">
         <PanelHeading title="按大类探索" description="选择类别，进入对应基金列表" />
-        <LayerCard.Body className="research-category-grid p-3">
+        <LayerCard.Body className="research-category-grid">
           {categories.map((category) => (
             <Button key={category.value} variant="ghost" asChild className="research-category-link">
               <Link to={`/funds?${new URLSearchParams({ typeL1: category.value })}`}>

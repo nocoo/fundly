@@ -7,7 +7,7 @@ import useSWR from 'swr';
 import { fetchAPI } from '@/api';
 import { DailyWidthToggle } from '@/components/daily/daily-width-toggle';
 import { usePageChrome } from '@/components/layout';
-import { PanelHeading, ResearchEmpty } from '@/components/layout/research-layout';
+import { PanelHeading } from '@/components/layout/research-layout';
 import { useDailyWidthMode } from '@/hooks/use-daily-width-mode';
 import { dailyPageWidthClass } from '@/lib/daily-width-mode';
 import { formatCount } from '@/lib/format-number';
@@ -35,7 +35,7 @@ export default function DailyPage() {
     <div className={cn('research-page', dailyPageWidthClass(widthMode))}>
       <PageHeader
         title={
-          <span className="flex min-w-0 items-center gap-2.5">
+          <span className="flex min-w-0 items-center gap-2">
             <Newspaper className="size-5 shrink-0 text-basalt-primary" strokeWidth={1.5} />
             财经日报
           </span>
@@ -68,68 +68,64 @@ export default function DailyPage() {
             ) : null
           }
         />
-        <LayerCard.Body className="p-0">
-          {error ? (
-            <ResearchEmpty
-              title="无法加载日报列表"
-              description={error instanceof Error ? error.message : '请稍后重试。'}
-            />
-          ) : isLoading ? (
-            <div className="research-empty" aria-busy="true">
-              <p className="text-sm text-basalt-muted-foreground">加载中…</p>
-            </div>
-          ) : items.length === 0 ? (
-            <ResearchEmpty
-              title="暂无财经日报"
-              description="将 Markdown 放到 content/macro-daily/YYYY-MM-DD.md 并部署后，这里会自动出现列表。"
-            />
-          ) : (
-            <ul className="daily-list">
-              {items.map((item) => (
-                <li key={item.date}>
-                  <Link to={`/daily/${item.date}`} className="daily-list-item">
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <time
-                          dateTime={item.date}
-                          className="font-mono text-xs tabular-nums text-basalt-muted-foreground"
-                        >
-                          {item.date}
-                        </time>
-                        {item.weekday ? (
-                          <span className="text-xs text-basalt-muted-foreground">
-                            {item.weekday}
-                          </span>
-                        ) : null}
-                        <span className="text-sm font-medium text-basalt-foreground">
-                          {item.title}
-                        </span>
-                      </div>
-                      {item.summary ? (
-                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-basalt-muted-foreground">
-                          {item.summary}
-                        </p>
+        {error ? (
+          <LayerCard.Empty
+            role="status"
+            title="无法加载日报列表"
+            description={error instanceof Error ? error.message : '请稍后重试。'}
+          />
+        ) : isLoading ? (
+          <LayerCard.Loading label="加载日报列表" />
+        ) : items.length === 0 ? (
+          <LayerCard.Empty
+            role="status"
+            title="暂无财经日报"
+            description="将 Markdown 放到 content/macro-daily/YYYY-MM-DD.md 并部署后，这里会自动出现列表。"
+          />
+        ) : (
+          <ul className="daily-list">
+            {items.map((item) => (
+              <li key={item.date}>
+                <Link to={`/daily/${item.date}`} className="daily-list-item">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <time
+                        dateTime={item.date}
+                        className="font-mono text-xs tabular-nums text-basalt-muted-foreground"
+                      >
+                        {item.date}
+                      </time>
+                      {item.weekday ? (
+                        <span className="text-xs text-basalt-muted-foreground">{item.weekday}</span>
                       ) : null}
-                      {item.sources && item.sources.length > 0 ? (
-                        <div className="daily-source-chips mt-2">
-                          {item.sources.map((src) => (
-                            <span key={src} className="daily-source-chip">
-                              {src}
-                            </span>
-                          ))}
-                        </div>
-                      ) : null}
+                      <span className="text-sm font-medium text-basalt-foreground">
+                        {item.title}
+                      </span>
                     </div>
-                    <ChevronRight
-                      className="size-4 shrink-0 text-basalt-muted-foreground"
-                      strokeWidth={1.5}
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </LayerCard.Body>
+                    {item.summary ? (
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-basalt-muted-foreground">
+                        {item.summary}
+                      </p>
+                    ) : null}
+                    {item.sources && item.sources.length > 0 ? (
+                      <div className="daily-source-chips mt-2">
+                        {item.sources.map((src) => (
+                          <span key={src} className="daily-source-chip">
+                            {src}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                  <ChevronRight
+                    className="size-4 shrink-0 text-basalt-muted-foreground"
+                    strokeWidth={1.5}
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </LayerCard>
     </div>
   );

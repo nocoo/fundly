@@ -11,14 +11,17 @@ export default function NotFoundPage() {
     <div className="research-page">
       <PageHeader
         title={
-          <span className="flex min-w-0 items-center gap-2.5">
+          <span className="flex min-w-0 items-center gap-2">
             <FileQuestion className="size-5 shrink-0 text-basalt-primary" strokeWidth={1.5} />
             页面未找到
           </span>
         }
         description="这个路径没有对应的研究页面。"
       />
-      <LayerCard className="flex min-h-[420px] flex-col items-center justify-center gap-5 p-8 text-center">
+      <LayerCard
+        padding="xl"
+        className="flex min-h-104 flex-col items-center justify-center gap-4 text-center"
+      >
         <span className="font-mono text-6xl font-medium tracking-tight text-basalt-primary/75">
           404
         </span>
