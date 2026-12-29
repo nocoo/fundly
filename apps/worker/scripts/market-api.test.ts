@@ -63,25 +63,52 @@ describe('local market API integration', () => {
     ]);
   });
 
-  test('public health checks the real SQLite catalogue and reports read failures', async () => {
+  test('public health probes SQLite with SELECT 1 and reports read failures', async () => {
     const { path, db } = database(false);
     const app = createApi(path, { authDbPath: ':memory:' });
     const healthy = await app.request('/api/live');
     expect(healthy.status).toBe(200);
+    expect(healthy.headers.get('content-type')).toBe('application/json; charset=utf-8');
     expect(healthy.headers.get('cache-control')).toBe('no-store');
+    expect(healthy.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(healthy.headers.get('x-robots-tag')).toBe('noindex');
     expect(await healthy.json()).toMatchObject({
       status: 'ok',
       version: APP_VERSION,
+      checks: { db: 'ok' },
       database: { connected: true },
     });
 
+    // Dropping a domain table must not break liveness when SQLite itself is readable
     db.exec('DROP TABLE fund_basic_info');
-    const unavailable = await app.request('/api/live');
-    expect(unavailable.status).toBe(503);
-    expect(unavailable.headers.get('cache-control')).toBe('no-store');
-    const body = await unavailable.json();
-    expect(body).toMatchObject({ status: 'error', database: { connected: false } });
-    expect(JSON.stringify(body)).not.toContain('fund_basic_info');
+    const stillHealthy = await app.request('/api/live');
+    expect(stillHealthy.status).toBe(200);
+
+    const origError = console.error;
+    console.error = () => {};
+    try {
+      const brokenApp = createApi(path, {
+        authDbPath: ':memory:',
+        liveProbe: async () => {
+          throw new Error('fund_basic_info read failure');
+        },
+      });
+      const unavailable = await brokenApp.request('/api/live');
+      expect(unavailable.status).toBe(503);
+      expect(unavailable.headers.get('content-type')).toBe('application/json; charset=utf-8');
+      expect(unavailable.headers.get('cache-control')).toBe('no-store');
+      expect(unavailable.headers.get('x-content-type-options')).toBe('nosniff');
+      expect(unavailable.headers.get('x-robots-tag')).toBe('noindex');
+      const body = await unavailable.json();
+      expect(body).toMatchObject({
+        status: 'down',
+        checks: { db: 'error' },
+        database: { connected: false },
+      });
+      expect(JSON.stringify(body)).not.toContain('fund_basic_info');
+    } finally {
+      console.error = origError;
+    }
   });
 
   test('every market route requires a session and a valid session can read the market', async () => {

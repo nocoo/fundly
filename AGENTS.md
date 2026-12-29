@@ -20,7 +20,7 @@ Docs: [README](README.md) · [Index](docs/README.md) · [Arch](docs/01-ARCHITECT
 - **Auth**: Google OAuth/PKCE, fail-closed auth (`ALLOWED_EMAILS` empty allows all Google accounts), separate `AUTH_DB_PATH`.
 - **Collection**: `HITHINK_FINANCE_API_KEY` server-only. Use Eastmoney `pingzhongdata.js` (5 QPS, explicit starts); no fabricated scale claims.
 - **Data**: Upsert mutable tables (`INSERT OR IGNORE` freezes rows); releases never populate prod SQLite; never commit DBs/backups.
-- **Ops & docs**: `pipeline.yml` owns jp4 CD; restart after DB swap & check `/api/live`. Number Chinese docs (UPPER-HYPHEN) in `docs/README.md`.
+- **Ops & docs**: `pipeline.yml` owns jp4 CD; restart after DB swap & check `/api/live` (follows `system1-live`: `SELECT 1 AS ok` with 2,000 ms deadline, `status: "ok"|"down"`, `checks.db`, `application/json; charset=utf-8`, `no-store`, `nosniff`, `noindex`). Number Chinese docs (UPPER-HYPHEN) in `docs/README.md`.
 
 ## Quality Exceptions
 

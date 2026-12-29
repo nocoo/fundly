@@ -159,4 +159,94 @@ describe('createApi routes and helpers', () => {
     expect(res.status).toBe(200);
     expect(await res.text()).toContain('<div id="root"></div>');
   });
+
+  test('serves /api/live with system1-live contract on healthy and unhealthy probes', async () => {
+    const { dbPath, app } = setup();
+    const okRes = await app.request('/api/live');
+    expect(okRes.status).toBe(200);
+    expect(okRes.headers.get('content-type')).toBe('application/json; charset=utf-8');
+    expect(okRes.headers.get('cache-control')).toBe('no-store');
+    expect(okRes.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(okRes.headers.get('x-robots-tag')).toBe('noindex');
+    const okBody = (await okRes.json()) as {
+      status: string;
+      version: string;
+      checks: { db: string };
+      database: { connected: boolean };
+    };
+    expect(okBody.status).toBe('ok');
+    expect(okBody.version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(okBody.checks).toEqual({ db: 'ok' });
+    expect(okBody.database).toEqual({ connected: true });
+
+    const dir = mkdtempSync(join(tmpdir(), 'fundly-live-err-'));
+    cleanup.push(() => rmSync(dir, { recursive: true, force: true }));
+    const store = new TokenStore(join(dir, 'auth.db'));
+    cleanup.push(() => store.close());
+    const auth = {
+      enabled: false,
+      required: false,
+      clientId: '',
+      clientSecret: '',
+      sessionSecret: '',
+      allowedEmails: [],
+    };
+    const origError = console.error;
+    const logged: unknown[][] = [];
+    console.error = (...args: unknown[]) => {
+      logged.push(args);
+    };
+    try {
+      const failApp = createApi(dbPath, {
+        tokenStore: store,
+        auth,
+        liveProbe: async () => {
+          throw new Error('sqlite unavailable');
+        },
+      });
+      const failRes = await failApp.request('/api/live');
+      expect(failRes.status).toBe(503);
+      expect(failRes.headers.get('content-type')).toBe('application/json; charset=utf-8');
+      expect(failRes.headers.get('cache-control')).toBe('no-store');
+      expect(failRes.headers.get('x-content-type-options')).toBe('nosniff');
+      expect(failRes.headers.get('x-robots-tag')).toBe('noindex');
+      const failBody = await failRes.json();
+      expect(failBody).toMatchObject({
+        status: 'down',
+        checks: { db: 'error' },
+        database: { connected: false },
+      });
+      expect(JSON.stringify(failBody)).not.toContain('sqlite unavailable');
+
+      const badRowApp = createApi(dbPath, {
+        tokenStore: store,
+        auth,
+        liveProbe: async () => ({ ok: 0 }),
+      });
+      const badRowRes = await badRowApp.request('/api/live');
+      expect(badRowRes.status).toBe(503);
+      expect(await badRowRes.json()).toMatchObject({
+        status: 'down',
+        checks: { db: 'error' },
+        database: { connected: false },
+      });
+
+      const timeoutApp = createApi(dbPath, {
+        tokenStore: store,
+        auth,
+        liveTimeoutMs: 20,
+        liveProbe: () => new Promise(() => {}),
+      });
+      const timeoutRes = await timeoutApp.request('/api/live');
+      expect(timeoutRes.status).toBe(503);
+      expect(await timeoutRes.json()).toMatchObject({
+        status: 'down',
+        checks: { db: 'error' },
+        database: { connected: false },
+      });
+      expect(logged.length).toBe(3);
+    } finally {
+      console.error = origError;
+    }
+  });
 });

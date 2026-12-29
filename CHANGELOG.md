@@ -1,3 +1,7 @@
+## 0.6.21 — 2026-12-29
+
+- fix(live): align `/api/live` with `system1-live` (`SELECT 1 AS ok` with 2,000 ms deadline, `status: "down"` with `checks: { db }` and `console.error` on failure, `application/json; charset=utf-8`, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `X-Robots-Tag: noindex`)
+
 ## 0.6.20 — 2026-12-26
 
 - build(docker): use bun aot and distroless runtime

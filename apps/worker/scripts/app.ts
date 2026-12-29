@@ -100,6 +100,22 @@ export async function withMarketSnapshot<T>(
   }
 }
 
+export const LIVE_TIMEOUT_MS = 2_000;
+
+async function withDeadline<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('live check timeout')), timeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
 export function createApi(
   sqlitePath: string,
   opts: {
@@ -109,6 +125,8 @@ export function createApi(
     tokenStore?: TokenStore;
     authDbPath?: string;
     originPolicy?: OriginPolicy;
+    liveTimeoutMs?: number;
+    liveProbe?: () => Promise<{ ok?: number } | null>;
   } = {},
 ): Hono {
   const sqlite = openReadonlySqlite(sqlitePath);
@@ -122,25 +140,39 @@ export function createApi(
   const originPolicy = opts.originPolicy ?? defaultOriginPolicy(auth.originOverride);
   app.use('/api/*', apiCors(originPolicy));
 
-  app.get('/api/live', async (c) => {
-    let connected: boolean;
+  const liveTimeoutMs = opts.liveTimeoutMs ?? LIVE_TIMEOUT_MS;
+  const liveProbe = opts.liveProbe ?? (() => sqlite.first<{ ok?: number }>('SELECT 1 AS ok'));
+
+  app.get('/api/live', async () => {
+    let connected = false;
     try {
-      await sqlite.first('SELECT fund_code FROM fund_basic_info LIMIT 1');
+      const row = await withDeadline(liveProbe(), liveTimeoutMs);
+      if (row?.ok !== 1) {
+        throw new Error('unexpected probe row');
+      }
       connected = true;
-    } catch {
-      connected = false;
+    } catch (err) {
+      console.error('live_check_db_failed', err instanceof Error ? err.message : String(err));
     }
-    return c.json(
-      {
-        status: connected ? 'ok' : 'error',
+    return new Response(
+      JSON.stringify({
+        status: connected ? 'ok' : 'down',
         version: APP_VERSION,
         component: opts.component ?? 'local-api',
+        checks: { db: connected ? 'ok' : 'error' },
         timestamp: new Date().toISOString(),
         uptime: Math.round(process.uptime()),
         database: { connected },
+      }),
+      {
+        status: connected ? 200 : 503,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Robots-Tag': 'noindex',
+        },
       },
-      connected ? 200 : 503,
-      { 'Cache-Control': 'no-store' },
     );
   });
 
