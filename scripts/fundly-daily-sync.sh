@@ -22,7 +22,9 @@ SNAP="$REPO/data/fundly.snap.db"
 LIVE_URL="${FUNDLY_LIVE_URL:-https://fundly.hexly.ai/api/live}"
 LIVE_COMPONENT="${FUNDLY_LIVE_COMPONENT:-jp4}"
 # Stale success report threshold for morning-check visibility (hours)
-STALE_HOURS_WARN=${FUNDLY_STALE_HOURS_WARN:-20}
+STALE_HOURS_WARN=${FUNDLY_STALE_HOURS_WARN:-26}
+MAX_ROW_DROP_PCT=${FUNDLY_MAX_ROW_DROP_PCT:-1}
+MIN_LATEST_NAV_FUNDS=${FUNDLY_MIN_LATEST_NAV_FUNDS:-10000}
 RESTART_WAIT=${FUNDLY_RESTART_WAIT:-600}
 SEL_ATTEMPTS=${FUNDLY_SEL_ATTEMPTS:-2}
 SEL_BACKOFF=${FUNDLY_SEL_BACKOFF:-180}
@@ -197,23 +199,24 @@ fetch_selection_retry(){ local i rc=1
 }
 
 finish(){
-  local nav rows mk expect nav_behind=0
+  local nav rows mk expect nav_behind=0 latest_funds=0
   nav=$(q "select max(nav_date) from fund_nav" 2>/dev/null)
   rows=$(q "select count(*) from fund_nav" 2>/dev/null)
+  [ -n "$nav" ] && latest_funds=$(q "select count(*) from fund_nav where nav_date = '$nav'" 2>/dev/null || echo 0)
   mk=$(q "select count(*) from sqlite_master where name like 'market_%' or name like 'selection_%'" 2>/dev/null)
   expect=$(expected_nav)
   [ -n "$nav" ] && [[ "$nav" < "$expect" ]] && nav_behind=1
   local age_field="null"
   [ -n "$PREV_REPORT_AGE_HOURS" ] && age_field="$PREV_REPORT_AGE_HOURS"
-  printf '{"date":"%s","finished":"%s","status":"%s","errors":"%s","elapsed_sec":%s,"weekly":%s,"max_nav_date":"%s","fund_nav_rows":%s,"market_selection_tables":%s,"prod":%s,"steps":[%s],"log":"%s","lock_status":"%s","stale_cleared":%s,"prev_report_age_hours":%s,"expected_nav_date":"%s","nav_behind_expected":%s,"sync":%s,"jp4_host":"%s"}\n' \
-    "$DAY" "$(date '+%F %T %z')" "$STATUS" "${ERR# }" $(( $(date +%s)-START )) $WEEKLY "$nav" "${rows:-0}" "${mk:-0}" "${PROD:-null}" "$(IFS=,; echo "${STEPS[*]-}")" "$LOG" \
+  printf '{"date":"%s","finished":"%s","status":"%s","errors":"%s","elapsed_sec":%s,"weekly":%s,"max_nav_date":"%s","latest_nav_funds":%s,"fund_nav_rows":%s,"market_selection_tables":%s,"prod":%s,"steps":[%s],"log":"%s","lock_status":"%s","stale_cleared":%s,"prev_report_age_hours":%s,"expected_nav_date":"%s","nav_behind_expected":%s,"sync":%s,"jp4_host":"%s"}\n' \
+    "$DAY" "$(date '+%F %T %z')" "$STATUS" "${ERR# }" $(( $(date +%s)-START )) $WEEKLY "$nav" "${latest_funds:-0}" "${rows:-0}" "${mk:-0}" "${PROD:-null}" "$(IFS=,; echo "${STEPS[*]-}")" "$LOG" \
     "$LOCK_STATUS" "$STALE_CLEARED" "$age_field" "$expect" "$nav_behind" "$DO_SYNC" \
     "$JP4_HOST" \
     > "$REPORT.tmp" && mv "$REPORT.tmp" "$REPORT"
   cp "$REPORT" "$LOGDIR/report-$DAY.json"
   release_lock
-  log "done status=$STATUS max_nav=$nav expect=$expect nav_behind=$nav_behind"
-  launchd_note "DONE status=$STATUS max_nav_date=$nav expected=$expect nav_behind=$nav_behind"
+  log "done status=$STATUS max_nav=$nav latest_funds=${latest_funds:-0} expect=$expect nav_behind=$nav_behind"
+  launchd_note "DONE status=$STATUS max_nav_date=$nav latest_funds=${latest_funds:-0} expected=$expect nav_behind=$nav_behind"
   [ "$STATUS" = fail ] && exit 1; exit 0
 }
 
@@ -247,8 +250,15 @@ fi
 # verify local
 step integrity 1 3600 sh -c "[ \"\$(sqlite3 -readonly '$DB' 'PRAGMA quick_check;')\" = ok ]"
 EXPECT=$(expected_nav)
-NAV=$(q "select max(nav_date) from fund_nav"); log "max nav_date=$NAV expect>=$EXPECT"
-[[ "$NAV" < "$EXPECT" ]] && { STATUS=warn; ERR="$ERR nav_stale($NAV<$EXPECT,holiday?)"; }
+NAV=$(q "select max(nav_date) from fund_nav")
+LATEST_NAV_FUNDS=$([ -n "$NAV" ] && q "select count(*) from fund_nav where nav_date = '$NAV'" || echo 0)
+log "max nav_date=$NAV funds=$LATEST_NAV_FUNDS expect>=$EXPECT min_funds=$MIN_LATEST_NAV_FUNDS"
+if [[ "$NAV" < "$EXPECT" ]]; then
+  STATUS=warn; ERR="$ERR nav_stale($NAV<$EXPECT,holiday?)"
+elif [ "${LATEST_NAV_FUNDS:-0}" -lt "$MIN_LATEST_NAV_FUNDS" ]; then
+  log "WARN low latest nav coverage: date=$NAV funds=$LATEST_NAV_FUNDS (<$MIN_LATEST_NAV_FUNDS)"
+  STATUS=warn; ERR="$ERR nav_low_coverage($NAV:$LATEST_NAV_FUNDS<$MIN_LATEST_NAV_FUNDS)"
+fi
 [ $DO_SYNC = 1 ] || finish
 # snapshot + publish to jp4 (fundly.db only; never auth.db)
 if [ $SKIP_UP = 1 ]; then   # reuse fundly.db.new already on jp4 from current local snapshot
@@ -266,7 +276,7 @@ upload(){
   scp_jp4 "$SNAP.gz" "${JP4_USER}@${JP4_HOST}:${JP4_DATA}/fundly.db.new.gz"
 }
 remote_verify(){
-  ssh_jp4 "MD5='$MD5' LROWS='$LROWS' LNAV='$LNAV' JP4_DATA='$JP4_DATA' bash -s" <<'REMOTE'
+  ssh_jp4 "MD5='$MD5' LROWS='$LROWS' LNAV='$LNAV' JP4_DATA='$JP4_DATA' MAX_ROW_DROP_PCT='$MAX_ROW_DROP_PCT' bash -s" <<'REMOTE'
 set -euo pipefail
 cd "$JP4_DATA"
 if [ "$MD5" = reuse ]; then
@@ -278,20 +288,76 @@ else
   rm -f fundly.db.new.gz
 fi
 # jp4 host/container often have no sqlite3 CLI; use python3 or bun:sqlite.
+# Verify integrity, exact snapshot match, and guard against >MAX_ROW_DROP_PCT row drops vs live prod DB.
 set +e
-out=$(python3 -c "import sqlite3,os
-p=os.environ['JP4_DATA']+'/fundly.db.new'
-d=sqlite3.connect('file:'+p+'?mode=ro', uri=True)
-print(d.execute('PRAGMA quick_check').fetchone()[0], d.execute('select count(*) from fund_nav').fetchone()[0], d.execute('select max(nav_date) from fund_nav').fetchone()[0])")
+out=$(python3 - <<'PY'
+import os, sqlite3, sys
+
+data_dir = os.environ['JP4_DATA']
+new_path = os.path.join(data_dir, 'fundly.db.new')
+old_path = os.path.join(data_dir, 'fundly.db')
+max_drop_pct = float(os.environ.get('MAX_ROW_DROP_PCT', '1'))
+tables = ('fund_nav', 'fund_basic_info', 'market_daily_bar')
+
+new_db = sqlite3.connect('file:' + new_path + '?mode=ro', uri=True)
+qc = new_db.execute('PRAGMA quick_check').fetchone()[0]
+new_counts = {t: new_db.execute(f'select count(*) from {t}').fetchone()[0] for t in tables}
+max_nav = new_db.execute('select max(nav_date) from fund_nav').fetchone()[0]
+new_db.close()
+
+if os.path.exists(old_path):
+    old_db = sqlite3.connect('file:' + old_path + '?mode=ro', uri=True)
+    for t in tables:
+        old_c = old_db.execute(f'select count(*) from {t}').fetchone()[0]
+        new_c = new_counts[t]
+        if old_c > 0:
+            drop_pct = (old_c - new_c) * 100.0 / old_c
+            if drop_pct > max_drop_pct:
+                print(
+                    f'ROW_DROP_GUARD {t} old={old_c} new={new_c} drop={drop_pct:.2f}% max={max_drop_pct:.2f}%',
+                    file=sys.stderr,
+                )
+                sys.exit(2)
+    old_db.close()
+
+print(qc, new_counts['fund_nav'], max_nav, new_counts['fund_basic_info'], new_counts['market_daily_bar'])
+PY
+)
 rc=$?
-if [ $rc -ne 0 ]; then
-  out=$(docker exec fundly-app bun -e 'import { Database } from "bun:sqlite"; const d = new Database("/data/fundly.db.new", { readonly: true }); console.log(d.query("PRAGMA quick_check").get().quick_check, d.query("select count(*) as c from fund_nav").get().c, d.query("select max(nav_date) as m from fund_nav").get().m);')
+if [ $rc -ne 0 ] && [ $rc -ne 2 ]; then
+  out=$(docker exec -e MAX_ROW_DROP_PCT="$MAX_ROW_DROP_PCT" fundly-app bun -e '
+import { existsSync } from "node:fs";
+import { Database } from "bun:sqlite";
+const maxDropPct = Number(process.env.MAX_ROW_DROP_PCT ?? "1");
+const tables = ["fund_nav", "fund_basic_info", "market_daily_bar"];
+const newDb = new Database("/data/fundly.db.new", { readonly: true });
+const qc = newDb.query("PRAGMA quick_check").get().quick_check;
+const newCounts = Object.fromEntries(tables.map((t) => [t, newDb.query(`select count(*) as c from ${t}`).get().c]));
+const maxNav = newDb.query("select max(nav_date) as m from fund_nav").get().m;
+newDb.close();
+if (existsSync("/data/fundly.db")) {
+  const oldDb = new Database("/data/fundly.db", { readonly: true });
+  for (const t of tables) {
+    const oldC = oldDb.query(`select count(*) as c from ${t}`).get().c;
+    const newC = newCounts[t];
+    if (oldC > 0) {
+      const dropPct = ((oldC - newC) * 100) / oldC;
+      if (dropPct > maxDropPct) {
+        console.error(`ROW_DROP_GUARD ${t} old=${oldC} new=${newC} drop=${dropPct.toFixed(2)}% max=${maxDropPct.toFixed(2)}%`);
+        process.exit(2);
+      }
+    }
+  }
+  oldDb.close();
+}
+console.log(qc, newCounts.fund_nav, maxNav, newCounts.fund_basic_info, newCounts.market_daily_bar);
+')
   rc=$?
 fi
 set -e
 [ $rc -eq 0 ]
-read -r qc c m <<<"$out"
-echo "CHECK $qc $c $m"
+read -r qc c m b mb <<<"$out"
+echo "CHECK $qc fund_nav=$c max_nav=$m fund_basic_info=$b market_daily_bar=$mb"
 [ "$qc" = ok ] && [ "$c" = "$LROWS" ] && [ "$m" = "$LNAV" ]
 REMOTE
 }
