@@ -231,7 +231,7 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
         title={title}
         description={subtitle}
         actions={
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <DataInfo
               name="口径说明"
               source="fuyao / 本地已核验库"
@@ -292,7 +292,7 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
       <LayerCard padding="sm" className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {/* 搜索 */}
-          <div className="relative w-48">
+          <div className="relative w-full sm:w-48">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-basalt-muted-foreground" />
             <Input
               placeholder="代码 / 名称搜索..."
@@ -379,7 +379,7 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
         {lens === 'picks' && (
           <div className="flex flex-wrap items-center gap-3 border-t pt-2 w-full mt-1 border-basalt-border/50 text-xs">
             <span className="text-basalt-muted-foreground font-medium">精选门槛交集：</span>
-            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
+            <div className="flex max-w-full flex-wrap items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="费率上限"
                 checked={state.maxFeeEnabled}
@@ -398,7 +398,7 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
               <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
+            <div className="flex max-w-full flex-wrap items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="规模下限"
                 checked={state.minScaleEnabled}
@@ -416,7 +416,7 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
               <span className="text-basalt-muted-foreground text-basalt-xs">亿元</span>
             </div>
 
-            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
+            <div className="flex max-w-full flex-wrap items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="回撤上限"
                 checked={state.maxDrawdownEnabled}
@@ -435,7 +435,7 @@ export function EtfsPage({ forcedLens }: { forcedLens?: EtfLens }) {
               <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
+            <div className="flex max-w-full flex-wrap items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="20日均成交"
                 checked={state.minTurnoverEnabled}

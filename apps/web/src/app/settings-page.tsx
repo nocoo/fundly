@@ -64,7 +64,7 @@ export default function SettingsPage() {
                   />
                   <div className="rounded-basalt-md bg-basalt-muted/55 p-3">
                     <p className="mb-3 text-basalt-xs text-basalt-muted-foreground">配色预览</p>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
                       <div>
                         <span className="text-xs text-basalt-muted-foreground">上涨</span>
                         <Metric value={1.28} kind="percent" signed className="mt-1 text-xl" />
@@ -80,7 +80,7 @@ export default function SettingsPage() {
               <LayerCard padding="none">
                 <PanelHeading title="参考增长线" description="在净值图中叠加年化收益参考线" />
                 <LayerCard.Body className="space-y-3">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
                     {[0, 1].map((index) => (
                       <div key={index} className="space-y-2">
                         <label

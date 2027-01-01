@@ -34,6 +34,7 @@
   padding: 12px 16px;
   border-radius: inherit;
   text-align: left;
+  white-space: normal;
 }
 
 .market-index[data-active='true'] .market-index-button,
@@ -92,6 +93,7 @@
   gap: 8px;
   padding: 8px;
   text-align: left;
+  white-space: normal;
 }
 
 .market-industry-row [data-mini-trend] {
@@ -230,6 +232,7 @@
   padding: 12px;
   border-radius: inherit;
   text-align: left;
+  white-space: normal;
 }
 
 .market-asset-value {
@@ -285,7 +288,8 @@
 }
 
 @media (max-width: 1279px) {
-  .market-dashboard {
+  .market-dashboard,
+  .market-dashboard--wall {
     height: auto;
     min-height: 0;
   }
@@ -330,8 +334,12 @@
     gap: 8px;
   }
 
+  .market-index-button {
+    padding: 12px;
+  }
+
   .market-index-price {
-    font-size: 22px;
+    font-size: clamp(18px, 4.8vw, 22px);
   }
 
   .market-workspace {
@@ -351,6 +359,11 @@
   .market-chart-stats {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .market-range-stats {
+    flex-wrap: wrap;
+    gap: 12px 16px;
   }
 
   .market-chart-heading {
@@ -375,7 +388,8 @@
 
   .market-industry-row {
     min-height: 62px;
-    grid-template-columns: minmax(0, 1fr) 100px 72px;
+    grid-template-columns: minmax(0, 1fr) 72px 64px;
+    gap: 8px;
     padding: 12px;
   }
 
@@ -383,11 +397,24 @@
     flex-direction: column;
   }
 
-  .market-asset-grid {
-    grid-auto-rows: 96px;
+  .market-asset-grid,
+  .market-asset-groups--all .market-asset-grid {
+    grid-auto-rows: minmax(88px, auto);
   }
 
   .market-asset-card {
-    min-height: 96px;
+    min-height: 88px;
+  }
+}
+
+@media (max-width: 359px) {
+  .market-indices,
+  .market-constituents,
+  .market-asset-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .market-industry-row {
+    grid-template-columns: minmax(0, 1fr) 56px 58px;
   }
 }

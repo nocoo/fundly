@@ -89,7 +89,7 @@ export function ApiTokens() {
                   onChange={(event) => setName(event.target.value)}
                 />
               </div>
-              <fieldset className="grid grid-cols-2 gap-2">
+              <fieldset className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
                 <legend className="mb-2 text-xs">只读权限</legend>
                 {API_TOKEN_SCOPES.map((scope) => (
                   <label
@@ -154,59 +154,64 @@ export function ApiTokens() {
       {vm.isLoading ? (
         <LayerCard.Loading label="加载 API Tokens" />
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              {['名称 / 前缀', '权限', '创建时间', '最后使用', '过期时间', '状态', '操作'].map(
-                (label) => (
-                  <TableHead key={label}>{label}</TableHead>
-                ),
-              )}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {!vm.items.length && (
+        <div className="overflow-x-auto">
+          <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
+            <TableHeader>
               <TableRow>
-                <TableCell colSpan={7}>暂无 Token</TableCell>
+                {['名称 / 前缀', '权限', '创建时间', '最后使用', '过期时间', '状态', '操作'].map(
+                  (label) => (
+                    <TableHead key={label}>{label}</TableHead>
+                  ),
+                )}
               </TableRow>
-            )}
-            {vm.items.map((item) => (
-              <TableRow key={item.id}>
-                <TableCell>
-                  <div>{item.name}</div>
-                  <code className="text-xs">{item.token_prefix}…</code>
-                </TableCell>
-                <TableCell className="max-w-48 whitespace-normal text-xs">
-                  {item.scopes.join(', ')}
-                </TableCell>
-                <TableCell className="text-xs">{date(item.created_at)}</TableCell>
-                <TableCell className="text-xs">{date(item.last_used_at)}</TableCell>
-                <TableCell className="text-xs">
-                  {item.expires_at === null ? '永不过期' : date(item.expires_at)}
-                </TableCell>
-                <TableCell>
-                  {item.status === 'revoked'
-                    ? '已撤销'
-                    : item.expires_at !== null && item.expires_at <= Date.now()
-                      ? '已过期'
-                      : '有效'}
-                </TableCell>
-                <TableCell>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={vm.busy}
-                    onClick={() =>
-                      setConfirm({ item, action: item.status === 'revoked' ? 'remove' : 'revoke' })
-                    }
-                  >
-                    {item.status === 'revoked' ? '删除' : '撤销'}
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {!vm.items.length && (
+                <TableRow>
+                  <TableCell colSpan={7}>暂无 Token</TableCell>
+                </TableRow>
+              )}
+              {vm.items.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell>
+                    <div>{item.name}</div>
+                    <code className="text-xs">{item.token_prefix}…</code>
+                  </TableCell>
+                  <TableCell className="max-w-48 whitespace-normal text-xs">
+                    {item.scopes.join(', ')}
+                  </TableCell>
+                  <TableCell className="text-xs">{date(item.created_at)}</TableCell>
+                  <TableCell className="text-xs">{date(item.last_used_at)}</TableCell>
+                  <TableCell className="text-xs">
+                    {item.expires_at === null ? '永不过期' : date(item.expires_at)}
+                  </TableCell>
+                  <TableCell>
+                    {item.status === 'revoked'
+                      ? '已撤销'
+                      : item.expires_at !== null && item.expires_at <= Date.now()
+                        ? '已过期'
+                        : '有效'}
+                  </TableCell>
+                  <TableCell>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={vm.busy}
+                      onClick={() =>
+                        setConfirm({
+                          item,
+                          action: item.status === 'revoked' ? 'remove' : 'revoke',
+                        })
+                      }
+                    >
+                      {item.status === 'revoked' ? '删除' : '撤销'}
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
       <Dialog
         open={vm.secret !== null}

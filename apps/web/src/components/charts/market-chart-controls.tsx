@@ -111,7 +111,7 @@ export function DataInfo({
         <Button
           variant="ghost"
           size="icon-sm"
-          className="shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
+          className="text-basalt-muted-foreground hover:text-basalt-foreground"
           aria-label={`${name}数据说明`}
         >
           <Info className="size-3.5" strokeWidth={1.5} />
