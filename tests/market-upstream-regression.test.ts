@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
 import { macroExitCode } from '../scripts/fetch-macro.ts';
-import { parseWatchlistSnapshot } from '../src/fetchers/market-fuyao-collection.ts';
+import {
+  parseWatchlistSnapshot,
+  readOptionalFuyaoHoldings,
+} from '../src/fetchers/market-fuyao-collection.ts';
 import { isPublishedShfeReport } from '../src/fetchers/market-public-collection.ts';
 import { parseSelectionOptions } from '../src/utils/selection-options.ts';
 
@@ -76,5 +79,50 @@ describe('partial macro upstream availability', () => {
     expect(macroExitCode([{ success: true }])).toBe(0);
     expect(macroExitCode([{ success: false }])).toBe(1);
     expect(macroExitCode([])).toBe(1);
+  });
+
+  test('ETF holdings error 3002 is treated as expected unavailable without warning', async () => {
+    const warnings: string[] = [];
+    const noData = await readOptionalFuyaoHoldings(
+      '518880.SH 披露持仓',
+      async () => {
+        throw new Error('Fuyao business error 3002 at /api/fund/portfolio/holdings');
+      },
+      warnings,
+    );
+    expect(noData).toBeNull();
+    expect(warnings).toEqual([]);
+
+    const ok = await readOptionalFuyaoHoldings(
+      '510300.SH 披露持仓',
+      async () => ({ item: [{ thscode: '600519.SH' }], collectedAt: 1 }),
+      warnings,
+    );
+    expect(ok?.item).toHaveLength(1);
+    expect(warnings).toEqual([]);
+  });
+
+  test('ETF holdings non-3002 errors and network failures still record warnings', async () => {
+    const warnings: string[] = [];
+    const bizErr = await readOptionalFuyaoHoldings(
+      '510300.SH 披露持仓',
+      async () => {
+        throw new Error('Fuyao business error 5003 at /api/fund/portfolio/holdings');
+      },
+      warnings,
+    );
+    const netErr = await readOptionalFuyaoHoldings(
+      '510300.SH 披露持仓',
+      async () => {
+        throw new Error('fetch timeout');
+      },
+      warnings,
+    );
+    expect(bizErr).toBeNull();
+    expect(netErr).toBeNull();
+    expect(warnings).toEqual([
+      '510300.SH 披露持仓: Fuyao business error 5003 at /api/fund/portfolio/holdings',
+      '510300.SH 披露持仓: fetch timeout',
+    ]);
   });
 });

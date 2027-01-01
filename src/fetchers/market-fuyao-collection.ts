@@ -111,6 +111,21 @@ export function fuyaoHistoryWindows(from: string, to: string, isEtf: boolean) {
   return windows;
 }
 
+export async function readOptionalFuyaoHoldings(
+  label: string,
+  read: () => Promise<FuyaoData>,
+  warnings: string[],
+): Promise<FuyaoData | null> {
+  try {
+    return await read();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'unavailable';
+    if (/business error 3002\b/.test(message)) return null;
+    warnings.push(`${label}: ${message}`);
+    return null;
+  }
+}
+
 export async function collectFuyao(
   db: Database,
   reader: MarketReader,
@@ -406,12 +421,15 @@ export async function collectFuyao(
       ),
     );
     if (nav) batch.observations.push(...parseFuyaoFundNav(id, nav.item, nav.collectedAt));
-    const holdings = await optional(`${symbol} 披露持仓`, () =>
-      reader.fuyao(
-        '/api/fund/portfolio/holdings',
-        { fund_type: 'exchange', thscode: symbol },
-        `etf_holdings_${code}.json`,
-      ),
+    const holdings = await readOptionalFuyaoHoldings(
+      `${symbol} 披露持仓`,
+      () =>
+        reader.fuyao(
+          '/api/fund/portfolio/holdings',
+          { fund_type: 'exchange', thscode: symbol },
+          `etf_holdings_${code}.json`,
+        ),
+      warnings,
     );
     if (holdings)
       batch.holdings.push(...parseFuyaoFundHoldings(id, holdings.item, holdings.collectedAt));
