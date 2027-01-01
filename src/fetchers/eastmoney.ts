@@ -200,6 +200,8 @@ export function parseNavPoints(
   return points;
 }
 
+const MAX_ABS_SEVEN_DAY_YIELD = 50;
+
 /** Data_millionCopiesIncome / Data_sevenDaysYearIncome = [[timestamp_ms, value], ...] */
 export function parseMoneyYield(
   millionRaw: string | undefined,
@@ -213,10 +215,14 @@ export function parseMoneyYield(
   for (const navDate of dates) {
     const millionIncome = million.get(navDate);
     if (millionIncome == null) continue;
+    const rawSeven = seven.get(navDate);
+    // Drop extreme upstream decimal-shift outliers (e.g. 730003 2013-02-17 = 322.8) instead of guessing scale.
+    const sevenDayYield =
+      rawSeven != null && Math.abs(rawSeven) <= MAX_ABS_SEVEN_DAY_YIELD ? rawSeven : null;
     points.push({
       navDate,
       millionIncome,
-      sevenDayYield: seven.get(navDate) ?? null,
+      sevenDayYield,
     });
   }
   return points;

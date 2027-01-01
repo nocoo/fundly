@@ -186,6 +186,28 @@ describe('parseMoneyYield', () => {
     ]);
     expect(parseMoneyYield(undefined, million)).toEqual([]);
   });
+
+  test('nulls out extreme seven-day yield outliers while retaining million income', () => {
+    // Real Eastmoney outlier: 730003 on 2013-02-17 had seven_day_yield = 322.8 (next day 3.227)
+    const million = JSON.stringify([
+      [1361030400000, 7.8349],
+      [1361116800000, 0.87],
+      [1361203200000, 0.5],
+      [1361289600000, 0.5],
+    ]);
+    const seven = JSON.stringify([
+      [1361030400000, 322.8],
+      [1361116800000, 3.227],
+      [1361203200000, -50.1],
+      [1361289600000, 50],
+    ]);
+    expect(parseMoneyYield(million, seven)).toEqual([
+      { navDate: '2013-02-17', millionIncome: 7.8349, sevenDayYield: null },
+      { navDate: '2013-02-18', millionIncome: 0.87, sevenDayYield: 3.227 },
+      { navDate: '2013-02-19', millionIncome: 0.5, sevenDayYield: null },
+      { navDate: '2013-02-20', millionIncome: 0.5, sevenDayYield: 50 },
+    ]);
+  });
 });
 
 describe('parsePingzhongData', () => {
