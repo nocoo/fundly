@@ -154,7 +154,13 @@ describe('createApi routes and helpers', () => {
     expect((await appMissing.request('/funds')).status).toBe(404);
 
     writeFileSync(join(dir, 'index.html'), '<div id="root"></div>');
+    writeFileSync(join(dir, 'manifest.webmanifest'), '{"display":"standalone"}');
     const { app: appOk } = setup({ staticDir: dir });
+    const manifestRes = await appOk.request('/manifest.webmanifest');
+    expect(manifestRes.status).toBe(200);
+    expect(manifestRes.headers.get('content-type')).toBe(
+      'application/manifest+json; charset=utf-8',
+    );
     const res = await appOk.request('/funds');
     expect(res.status).toBe(200);
     expect(await res.text()).toContain('<div id="root"></div>');

@@ -513,7 +513,13 @@ export function createApi(
 
   if (opts.staticDir) {
     const root = opts.staticDir;
-    app.use('/*', serveStatic({ root }));
+    app.use(
+      '/*',
+      serveStatic({
+        root,
+        mimes: { webmanifest: 'application/manifest+json; charset=utf-8' },
+      }),
+    );
     app.get('*', async () => {
       const index = Bun.file(join(root, 'index.html'));
       if (await index.exists()) {
