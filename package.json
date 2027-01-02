@@ -1,6 +1,6 @@
 {
   "name": "fundly",
-  "version": "0.6.22",
+  "version": "0.6.23",
   "module": "src/index.ts",
   "packageManager": "bun@1.5.0",
   "devDependencies": {

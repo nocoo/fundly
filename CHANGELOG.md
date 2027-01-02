@@ -1,3 +1,8 @@
+## 0.6.23 — 2027-01-02
+
+- feat(pwa): standardize standalone PWA manifest and hexly.ai CDN icons
+- chore(deps): bump @types/bun from 1.4.5 to 1.5.0 (#119)
+
 ## 0.6.22 — 2027-01-02
 
 - chore(web): upgrade @nocoo/basalt to 3.10.5 and harden mobile Safari layout (#118)
