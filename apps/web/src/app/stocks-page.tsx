@@ -264,7 +264,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
         title={title}
         description={subtitle}
         actions={
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <DataInfo name="指标口径说明">
               <p>
                 财务数据默认最新完整年报口径，排他性对齐同币种期末；金融行业排除于通用现金流和负债率筛选；前复权历史价格走势真实替换；负
@@ -321,7 +321,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
       <LayerCard padding="sm" className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {/* 搜索 */}
-          <div className="relative w-48">
+          <div className="relative w-full sm:w-48">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-basalt-muted-foreground" />
             <Input
               placeholder="代码 / 股票简称搜索..."
@@ -452,7 +452,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
               onChange={(checked) => updateFilter({ excludeSt: checked, page: 1 })}
             />
 
-            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
+            <div className="flex max-w-full flex-wrap items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="PE 上限"
                 checked={state.maxPeEnabled}
@@ -470,7 +470,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
               <span className="text-basalt-muted-foreground text-basalt-xs">倍 (正数)</span>
             </div>
 
-            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
+            <div className="flex max-w-full flex-wrap items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="ROE 下限"
                 checked={state.minRoeEnabled}
@@ -487,7 +487,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
               <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
+            <div className="flex max-w-full flex-wrap items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="营收增长"
                 checked={state.minRevenueYoyEnabled}
@@ -504,7 +504,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
               <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
+            <div className="flex max-w-full flex-wrap items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="回撤上限"
                 checked={state.maxDrawdownEnabled}
@@ -523,7 +523,7 @@ export function StocksPage({ forcedLens }: { forcedLens?: StockLens }) {
               <span className="text-basalt-muted-foreground text-basalt-xs">%</span>
             </div>
 
-            <div className="flex items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
+            <div className="flex max-w-full flex-wrap items-center gap-2 bg-basalt-control px-2 py-1 rounded-basalt-md border border-basalt-input">
               <FilterCheck
                 label="成交额"
                 checked={state.minTurnoverEnabled}

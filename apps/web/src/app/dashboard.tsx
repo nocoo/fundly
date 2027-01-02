@@ -172,13 +172,18 @@ export default function Dashboard() {
           <PanelHeading title="研究入口" description="横看市场，纵看产品" />
           <LayerCard.Body className="flex flex-1 flex-col gap-1">
             {ENTRIES.map(({ href, Icon, title, description }) => (
-              <Button key={href} variant="ghost" asChild className="research-entry flex-1">
+              <Button
+                key={href}
+                variant="ghost"
+                asChild
+                className="research-entry flex-1 shrink whitespace-normal"
+              >
                 <Link to={href}>
-                  <span className="flex items-start gap-3">
+                  <span className="flex min-w-0 items-start gap-3">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-basalt-md bg-basalt-primary/8 text-basalt-primary">
                       <Icon className="size-4" strokeWidth={1.5} />
                     </span>
-                    <span className="flex flex-col gap-2">
+                    <span className="flex min-w-0 flex-col gap-2">
                       <span className="text-sm font-semibold text-basalt-foreground">{title}</span>
                       <span className="text-xs font-normal text-basalt-muted-foreground">
                         {description}
@@ -200,7 +205,12 @@ export default function Dashboard() {
         <PanelHeading title="按大类探索" description="选择类别，进入对应基金列表" />
         <LayerCard.Body className="research-category-grid">
           {categories.map((category) => (
-            <Button key={category.value} variant="ghost" asChild className="research-category-link">
+            <Button
+              key={category.value}
+              variant="ghost"
+              asChild
+              className="research-category-link shrink whitespace-normal"
+            >
               <Link to={`/funds?${new URLSearchParams({ typeL1: category.value })}`}>
                 <span className="flex min-w-0 flex-1 flex-col gap-2">
                   <span className="flex justify-between gap-2">

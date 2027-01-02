@@ -299,48 +299,48 @@ export function EtfDetailPage() {
               <LayerCard padding="none" className="flex-1">
                 <PanelHeading title="多周期收益与风险" />
                 <LayerCard.Body className="space-y-3 text-xs">
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">近1年收益 / CAGR</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.return1y)} /{' '}
                       {formatPercent(detail.metrics.cagr1y)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">近1年最大回撤</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.maxDrawdown1y)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">近1年年化波动</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.volatility1y)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">近3年收益 / CAGR</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.return3y)} /{' '}
                       {formatPercent(detail.metrics.cagr3y)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">近3年最大回撤</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.maxDrawdown3y)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">近5年收益 / 回撤</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.return5y)} /{' '}
                       {formatPercent(detail.metrics.maxDrawdown5y)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1">
-                    <span className="text-basalt-muted-foreground">计算基准依据</span>
-                    <span className="font-mono text-basalt-xs text-basalt-muted-foreground">
+                  <div className="flex justify-between gap-2 py-1">
+                    <span className="shrink-0 text-basalt-muted-foreground">计算基准依据</span>
+                    <span className="font-mono text-basalt-xs text-basalt-muted-foreground text-right">
                       {detail.metrics.navRiskBasis === 'adj_nav'
                         ? '扶摇复权净值'
                         : detail.metrics.navRiskBasis === 'local_total_return'
@@ -354,17 +354,17 @@ export function EtfDetailPage() {
               <LayerCard padding="none">
                 <PanelHeading title="产品档案" />
                 <LayerCard.Body className="space-y-2 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-basalt-muted-foreground">管理人</span>
-                    <span>{detail.profile.mgmtName ?? '—'}</span>
+                  <div className="flex justify-between gap-3">
+                    <span className="shrink-0 text-basalt-muted-foreground">管理人</span>
+                    <span className="text-right">{detail.profile.mgmtName ?? '—'}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-basalt-muted-foreground">现任经理</span>
-                    <span>{detail.profile.managerName ?? '—'}</span>
+                  <div className="flex justify-between gap-3">
+                    <span className="shrink-0 text-basalt-muted-foreground">现任经理</span>
+                    <span className="text-right">{detail.profile.managerName ?? '—'}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-basalt-muted-foreground">成立日期</span>
-                    <span className="font-mono">{detail.profile.estabDate ?? '—'}</span>
+                  <div className="flex justify-between gap-3">
+                    <span className="shrink-0 text-basalt-muted-foreground">成立日期</span>
+                    <span className="font-mono text-right">{detail.profile.estabDate ?? '—'}</span>
                   </div>
                 </LayerCard.Body>
               </LayerCard>

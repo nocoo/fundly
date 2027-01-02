@@ -1,4 +1,4 @@
-import { LinkProvider, ThemeProvider, TooltipProvider } from '@nocoo/basalt';
+import { LinkProvider, ThemeProvider, Toaster, TooltipProvider } from '@nocoo/basalt';
 import { AccentProvider } from '@nocoo/basalt/providers/accent';
 import { lazy, Suspense } from 'react';
 import { Link as RouterLink, Route, Routes } from 'react-router';
@@ -35,7 +35,13 @@ function AppLink({
   children,
   ...props
 }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href?: string }) {
-  if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) {
+  if (
+    !href ||
+    href.startsWith('http') ||
+    href.startsWith('//') ||
+    href.startsWith('mailto:') ||
+    href.startsWith('tel:')
+  ) {
     return (
       <a href={href} {...props}>
         {children}
@@ -55,6 +61,7 @@ export function App() {
       <AccentProvider defaultAccent="primary" persist={false} paletteOverrides={FUNDLY_PALETTE}>
         <LinkProvider render={AppLink}>
           <TooltipProvider>
+            <Toaster />
             <Routes>
               <Route
                 path="/login"

@@ -110,7 +110,7 @@ export default function BackupPage() {
                 autoComplete="off"
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
               <Button
                 variant="outline"
                 size="sm"

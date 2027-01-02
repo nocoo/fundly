@@ -46,7 +46,7 @@ export function CopyField({
       aria-label={copied ? `已复制${label}` : `复制${label}`}
       className={cn(
         SHELL,
-        'group relative flex h-auto w-full cursor-pointer flex-col items-start gap-1 whitespace-normal text-left font-normal',
+        'group relative flex h-auto w-full shrink cursor-pointer flex-col items-start gap-1 whitespace-normal text-left font-normal',
         className,
       )}
     >

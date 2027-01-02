@@ -182,7 +182,7 @@ export function DataOverview() {
       </div>
       <LayerCard padding="none">
         <PanelHeading title="资料明细" description="各类数据的记录行数" />
-        <LayerCard.Body className="grid gap-x-8 gap-y-0 sm:grid-cols-2 xl:grid-cols-3">
+        <LayerCard.Body className="grid grid-cols-1 gap-x-8 gap-y-0 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((row) => (
             <div key={row.key} className="research-fact-row">
               <span>{row.label}</span>

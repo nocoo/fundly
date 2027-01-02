@@ -19,7 +19,7 @@
 .selection-candle-panel {
   display: flex;
   flex-direction: column;
-  height: clamp(540px, 60vh, 720px);
+  height: clamp(540px, 60dvh, 720px);
   min-width: 0;
 }
 
@@ -56,5 +56,19 @@
 
   .selection-candle-panel {
     height: 520px;
+  }
+}
+
+@media (max-width: 419px) {
+  .selection-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .selection-summary > :last-child {
+    grid-column: auto;
+  }
+
+  .selection-summary .research-stat-value {
+    white-space: normal;
   }
 }

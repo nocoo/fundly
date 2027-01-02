@@ -473,7 +473,12 @@ export default function MarketPage() {
 
   return (
     <>
-      <div className={cn('market-dashboard', isWallMode && 'market-dashboard--wall')}>
+      <div
+        className={cn(
+          'market-dashboard',
+          isWallMode && 'market-dashboard--wall p-basalt-layout md:p-0',
+        )}
+      >
         <PageHeader
           title={
             <span className="flex items-center gap-2">
@@ -534,7 +539,10 @@ export default function MarketPage() {
           }
         />
         {error ? (
-          <LayerCard padding="sm" className="flex shrink-0 items-center justify-between gap-3">
+          <LayerCard
+            padding="sm"
+            className="flex shrink-0 flex-wrap items-center justify-between gap-3"
+          >
             <p role="alert" className="text-xs text-basalt-danger">
               市场数据加载失败{overview?.ready ? '，当前保留上次数据。' : '。'}
             </p>
@@ -582,7 +590,7 @@ export default function MarketPage() {
                   </div>
                   <Button
                     variant="ghost"
-                    className="market-index-button"
+                    className="market-index-button shrink whitespace-normal"
                     aria-label={`查看${item.name}K线`}
                     aria-pressed={item.id === activeTarget?.id}
                     onClick={() => selectInstrument(item.id)}
@@ -593,7 +601,7 @@ export default function MarketPage() {
                     <span className="market-index-price font-mono tabular-nums text-basalt-foreground">
                       {price(item.price)}
                     </span>
-                    <span className="flex w-full items-center justify-between gap-1">
+                    <span className="flex w-full flex-wrap items-center justify-between gap-1">
                       <span
                         className={cn(
                           'font-mono text-xs font-semibold tabular-nums',
@@ -757,7 +765,7 @@ export default function MarketPage() {
                       <Button
                         key={item.id}
                         variant={item.id === activeTarget?.id ? 'secondary' : 'ghost'}
-                        className="market-industry-row"
+                        className="market-industry-row shrink whitespace-normal"
                         aria-label={`选择${item.name}`}
                         aria-pressed={item.id === activeTarget?.id}
                         data-industry-row={item.id}
@@ -1103,7 +1111,7 @@ export default function MarketPage() {
                               </div>
                               <Button
                                 variant="ghost"
-                                className="market-asset-button"
+                                className="market-asset-button shrink whitespace-normal"
                                 aria-label={`查看${card.name}${card.displayType === 'kline' ? 'K线' : '历史观测'}`}
                                 onClick={() =>
                                   card.displayType === 'kline'
@@ -1126,7 +1134,7 @@ export default function MarketPage() {
                                       : 2,
                                   )}
                                 </span>
-                                <span className="flex w-full items-center justify-between gap-1">
+                                <span className="flex w-full flex-wrap items-center justify-between gap-1">
                                   <span className="truncate text-basalt-xs text-basalt-muted-foreground">
                                     {card.assetClass === 'fx' ? '参考汇率' : card.unit || '—'}
                                   </span>
@@ -1159,61 +1167,63 @@ export default function MarketPage() {
             <DialogTitle>{etfBrowserIds ? '行业关联 ETF' : 'ETF 研究'}</DialogTitle>
             <DialogDescription>选择产品，查看场内 K 线、基金资料与披露持仓。</DialogDescription>
           </DialogHeader>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>产品</TableHead>
-                <TableHead className="text-right">场内价格</TableHead>
-                <TableHead className="text-right">涨跌幅</TableHead>
-                <TableHead className="text-right">成交额</TableHead>
-                <TableHead />
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {overview?.etfs
-                .filter((item) => !etfBrowserIds || etfBrowserIds.includes(item.id))
-                .map((item) => (
-                  <TableRow key={item.id} data-etf-product={item.id}>
-                    <TableCell>
-                      <span className="block text-xs font-medium">{item.name}</span>
-                      <span className="mt-1 block font-mono text-basalt-xs text-basalt-muted-foreground">
-                        {item.symbol}
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-right font-mono text-xs">
-                      {price(item.price, 3)}
-                    </TableCell>
-                    <TableCell
-                      className={cn(
-                        'text-right font-mono text-xs',
-                        quoteChangeClass(item.changePct, quoteColor),
-                      )}
-                    >
-                      {pct(item.changePct)}
-                    </TableCell>
-                    <TableCell className="text-right font-mono text-xs">
-                      {item.turnover == null ? '—' : formatCompact(item.turnover)}
-                    </TableCell>
-                    <TableCell>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label={`研究${item.name}`}
-                        onClick={() => {
-                          setShowEtfBrowser(false);
-                          setEtfModalTarget(item);
-                          setEtfModalYears(years);
-                          setEtfModalInterval(interval);
-                        }}
+          <div className="overflow-x-auto">
+            <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>产品</TableHead>
+                  <TableHead className="text-right">场内价格</TableHead>
+                  <TableHead className="text-right">涨跌幅</TableHead>
+                  <TableHead className="text-right">成交额</TableHead>
+                  <TableHead />
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {overview?.etfs
+                  .filter((item) => !etfBrowserIds || etfBrowserIds.includes(item.id))
+                  .map((item) => (
+                    <TableRow key={item.id} data-etf-product={item.id}>
+                      <TableCell>
+                        <span className="block text-xs font-medium">{item.name}</span>
+                        <span className="mt-1 block font-mono text-basalt-xs text-basalt-muted-foreground">
+                          {item.symbol}
+                        </span>
+                      </TableCell>
+                      <TableCell className="text-right font-mono text-xs">
+                        {price(item.price, 3)}
+                      </TableCell>
+                      <TableCell
+                        className={cn(
+                          'text-right font-mono text-xs',
+                          quoteChangeClass(item.changePct, quoteColor),
+                        )}
                       >
-                        详情
-                        <ArrowUpRight className="ml-1 h-3 w-3" />
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-            </TableBody>
-          </Table>
+                        {pct(item.changePct)}
+                      </TableCell>
+                      <TableCell className="text-right font-mono text-xs">
+                        {item.turnover == null ? '—' : formatCompact(item.turnover)}
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={`研究${item.name}`}
+                          onClick={() => {
+                            setShowEtfBrowser(false);
+                            setEtfModalTarget(item);
+                            setEtfModalYears(years);
+                            setEtfModalInterval(interval);
+                          }}
+                        >
+                          详情
+                          <ArrowUpRight className="ml-1 h-3 w-3" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+              </TableBody>
+            </Table>
+          </div>
         </DialogContent>
       </Dialog>
       {/* 弹窗 0：数据源采集状态弹窗 */}
@@ -1229,7 +1239,7 @@ export default function MarketPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="max-h-96 overflow-y-auto">
+          <div className="max-h-96 overflow-auto">
             <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
               <TableHeader>
                 <TableRow>
@@ -1391,7 +1401,7 @@ export default function MarketPage() {
               单值观测时间序列历史记录（单位：{seriesModalTarget?.unit || '—'}）
             </DialogDescription>
           </DialogHeader>
-          <div className="max-h-80 overflow-y-auto">
+          <div className="max-h-80 overflow-auto">
             {seriesLoading ? (
               <p className="text-center py-12 text-xs text-basalt-muted-foreground">
                 正在加载历史序列…
@@ -1486,7 +1496,7 @@ export default function MarketPage() {
           ) : (
             <div className="space-y-4 py-1">
               {/* 核心指标 4 格 */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 <LayerCard.Well>
                   <span className="text-basalt-xs text-basalt-muted-foreground">
                     最新价 ({etfDetailData?.quote?.tradeDate || '—'})
@@ -1551,7 +1561,7 @@ export default function MarketPage() {
 
               {etfDetailData?.profile ? (
                 <LayerCard.Well className="text-xs">
-                  <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
+                  <dl className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
                     <div>
                       <dt className="text-basalt-muted-foreground">成立日期</dt>
                       <dd className="mt-1 font-mono">
@@ -1648,7 +1658,7 @@ export default function MarketPage() {
                   </span>
                 </div>
                 {etfDetailData?.holdings && etfDetailData.holdings.length > 0 ? (
-                  <div className="max-h-52 overflow-y-auto rounded-basalt-md border border-basalt-border">
+                  <div className="max-h-52 overflow-auto rounded-basalt-md border border-basalt-border">
                     <Table className="[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
                       <TableHeader>
                         <TableRow>
@@ -1750,7 +1760,7 @@ export default function MarketPage() {
               行业指数成分股截面清单与最新交易快照（来源：同花顺行业目录）
             </DialogDescription>
           </DialogHeader>
-          <div className="max-h-96 overflow-y-auto rounded-basalt-md border border-basalt-border">
+          <div className="max-h-96 overflow-auto rounded-basalt-md border border-basalt-border">
             {industryConstituentsLoading ? (
               <p className="text-center py-12 text-xs text-basalt-muted-foreground">
                 正在加载成分股清单…

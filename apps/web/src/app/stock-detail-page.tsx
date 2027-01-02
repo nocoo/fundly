@@ -304,49 +304,49 @@ export function StockDetailPage() {
               <LayerCard padding="none" className="flex-1">
                 <PanelHeading title="估值与趋势指标" />
                 <LayerCard.Body className="space-y-3 text-xs">
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">市盈率 PE (TTM / MRQ)</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {detail.metrics.peTtm?.toFixed(2) ?? '—'} /{' '}
                       {detail.metrics.peMrq?.toFixed(2) ?? '—'}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">市销率 / 市现率</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {detail.metrics.psTtm?.toFixed(2) ?? '—'} /{' '}
                       {detail.metrics.pcfTtm?.toFixed(2) ?? '—'}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">近1年收益 / CAGR</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.return1y)} /{' '}
                       {formatPercent(detail.metrics.cagr1y)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">近1年最大回撤</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.maxDrawdown1y)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">20日 / 60日涨跌</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.return20d)} /{' '}
                       {formatPercent(detail.metrics.return60d)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-basalt-border/50">
+                  <div className="flex justify-between gap-2 py-1 border-b border-basalt-border/50">
                     <span className="text-basalt-muted-foreground">60日均线偏离度</span>
-                    <span className="font-mono font-medium">
+                    <span className="font-mono font-medium text-right">
                       {formatPercent(detail.metrics.ma60Bias)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1">
+                  <div className="flex justify-between gap-2 py-1">
                     <span className="text-basalt-muted-foreground">估值源更新日期</span>
-                    <span className="font-mono text-basalt-xs text-basalt-muted-foreground">
+                    <span className="font-mono text-basalt-xs text-basalt-muted-foreground text-right">
                       {detail.metrics.valuationTimestamp
                         ? new Date(detail.metrics.valuationTimestamp).toLocaleDateString('zh-CN')
                         : '—'}
@@ -358,21 +358,29 @@ export function StockDetailPage() {
               <LayerCard padding="none">
                 <PanelHeading title="经营质量概览" />
                 <LayerCard.Body className="space-y-2 text-xs">
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span className="text-basalt-muted-foreground">销售毛利率</span>
-                    <span className="font-mono">{formatPercent(detail.metrics.grossMargin)}</span>
+                    <span className="font-mono text-right">
+                      {formatPercent(detail.metrics.grossMargin)}
+                    </span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span className="text-basalt-muted-foreground">销售净利率</span>
-                    <span className="font-mono">{formatPercent(detail.metrics.netMargin)}</span>
+                    <span className="font-mono text-right">
+                      {formatPercent(detail.metrics.netMargin)}
+                    </span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span className="text-basalt-muted-foreground">营收 3年CAGR</span>
-                    <span className="font-mono">{formatPercent(detail.metrics.revenueCagr3y)}</span>
+                    <span className="font-mono text-right">
+                      {formatPercent(detail.metrics.revenueCagr3y)}
+                    </span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span className="text-basalt-muted-foreground">净利 3年CAGR</span>
-                    <span className="font-mono">{formatPercent(detail.metrics.profitCagr3y)}</span>
+                    <span className="font-mono text-right">
+                      {formatPercent(detail.metrics.profitCagr3y)}
+                    </span>
                   </div>
                 </LayerCard.Body>
               </LayerCard>
@@ -385,7 +393,7 @@ export function StockDetailPage() {
               title="年度经营趋势与财报"
               description="采用当前披露的年度修订值；缺失金额留空。"
               action={
-                <span className="text-xs text-basalt-muted-foreground whitespace-nowrap">
+                <span className="text-xs text-basalt-muted-foreground">
                   {detail.statements.length} 个会计年度 · 金额以亿计
                 </span>
               }

@@ -8,9 +8,6 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 
-import { useIsMobile } from '@/hooks/use-mobile';
-import { cn } from '@/lib/utils';
-
 import { Sidebar } from './sidebar';
 
 interface AppShellProps {
@@ -22,7 +19,6 @@ interface AppShellProps {
 const MOBILE_NAV_ID = 'fundly-mobile-nav';
 
 function AppShellInner({ children, breadcrumbs = [], wallMode = false }: AppShellProps) {
-  const isMobile = useIsMobile();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -44,9 +40,13 @@ function AppShellInner({ children, breadcrumbs = [], wallMode = false }: AppShel
     <SidebarProvider collapsed={collapsed} onCollapsedChange={setCollapsed}>
       <BasaltAppShell>
         <AppSkipLink>跳至主内容</AppSkipLink>
-        {!isMobile && !wallMode ? <Sidebar /> : null}
+        {!wallMode ? (
+          <div className="hidden md:flex">
+            <Sidebar />
+          </div>
+        ) : null}
 
-        {isMobile && !wallMode ? (
+        {!wallMode ? (
           <SidebarDrawer
             open={mobileOpen}
             onOpenChange={setMobileOpen}
@@ -62,23 +62,30 @@ function AppShellInner({ children, breadcrumbs = [], wallMode = false }: AppShel
           {!wallMode ? (
             <AppHeader
               leading={
-                isMobile ? (
-                  <AppHeaderMenuButton
-                    ref={menuButtonRef}
-                    label="打开导航菜单"
-                    aria-haspopup="dialog"
-                    aria-expanded={mobileOpen}
-                    aria-controls={mobileOpen ? MOBILE_NAV_ID : undefined}
-                    onClick={() => setMobileOpen(true)}
-                  />
-                ) : null
+                <AppHeaderMenuButton
+                  ref={menuButtonRef}
+                  className="md:hidden"
+                  label="打开导航菜单"
+                  aria-haspopup="dialog"
+                  aria-expanded={mobileOpen}
+                  aria-controls={mobileOpen ? MOBILE_NAV_ID : undefined}
+                  onClick={() => setMobileOpen(true)}
+                />
               }
-              breadcrumbs={isMobile ? [] : ancestorCrumbs}
+              breadcrumbs={ancestorCrumbs}
+              breadcrumbsLabel="面包屑导航"
               title={currentTitle}
               titleAs="span"
               actions={
-                <div className="flex items-center gap-1">
-                  <ProjectLinks github="nocoo/fundly" hexly="fundly" name="Fundly" />
+                <>
+                  <ProjectLinks
+                    github="nocoo/fundly"
+                    hexly="fundly"
+                    name="Fundly"
+                    githubLabel="GitHub 仓库"
+                    hexlyLabel="hexly.ai 上的 Fundly"
+                    newTabLabel="(在新标签页打开)"
+                  />
                   <ThemeToggle
                     aria-label="切换主题"
                     labels={{
@@ -87,25 +94,14 @@ function AppShellInner({ children, breadcrumbs = [], wallMode = false }: AppShel
                       system: '跟随系统主题',
                     }}
                   />
-                </div>
+                </>
               }
             />
           ) : null}
 
-          <div
-            className={cn(
-              'flex min-h-0 min-w-0 flex-1 flex-col',
-              !wallMode &&
-                'px-basalt-space-lg pb-basalt-space-lg md:px-basalt-layout-sm md:pb-basalt-layout-sm',
-            )}
-          >
-            <ContentIsland
-              className="overflow-y-auto"
-              mobileSurface={wallMode ? 'edge-to-edge' : 'inset'}
-            >
-              {children}
-            </ContentIsland>
-          </div>
+          <ContentIsland mobileSurface={wallMode ? 'edge-to-edge' : 'inset'}>
+            {children}
+          </ContentIsland>
         </AppMain>
       </BasaltAppShell>
     </SidebarProvider>

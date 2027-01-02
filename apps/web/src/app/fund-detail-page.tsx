@@ -90,7 +90,7 @@ function BackToList({
   variant?: 'ghost' | 'outline';
 }) {
   return (
-    <Button variant={variant} size="icon" className="shrink-0" asChild>
+    <Button variant={variant} size="icon" asChild>
       <Link to={listHref(origin)} aria-label={listBackLabel(origin)}>
         <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
       </Link>
@@ -370,7 +370,7 @@ export default function FundDetailPage() {
           padding="none"
           data-fund-chart-mode={showMarket ? 'market' : isMoneySeries ? 'money' : 'nav'}
         >
-          <LayerCard.Header divided className="shrink-0 flex-wrap gap-3">
+          <LayerCard.Header divided className="shrink-0">
             {data.marketInstrument ? (
               <ToggleGroup
                 type="single"
@@ -538,7 +538,7 @@ export default function FundDetailPage() {
                     text={field.empty ? null : fieldCopyText(field.key, field.value)}
                     className={
                       field.key === 'fund_company' || field.key === 'fund_manager'
-                        ? 'col-span-2'
+                        ? 'min-[420px]:col-span-2'
                         : undefined
                     }
                   >
@@ -710,10 +710,18 @@ export default function FundDetailPage() {
               fields={data.fields.filter(
                 (field) => field.group === '基本信息' && field.key !== 'fund_type',
               )}
-              columns="grid-cols-2"
+              columns="grid-cols-1 sm:grid-cols-2"
             />
-            <FieldGroup title="阶段业绩" fields={performanceFields} columns="grid-cols-2" />
-            <FieldGroup title="完整排名" fields={rankingFields} columns="grid-cols-2" />
+            <FieldGroup
+              title="阶段业绩"
+              fields={performanceFields}
+              columns="grid-cols-1 sm:grid-cols-2"
+            />
+            <FieldGroup
+              title="完整排名"
+              fields={rankingFields}
+              columns="grid-cols-1 sm:grid-cols-2"
+            />
           </div>
         </TabsContent>
       </Tabs>
