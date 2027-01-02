@@ -1,3 +1,10 @@
+## 0.6.22 — 2027-01-02
+
+- chore(web): upgrade @nocoo/basalt to 3.10.5 and harden mobile Safari layout (#118)
+- feat(sync): guard row drops and nav coverage
+- fix(eastmoney): null out extreme money yield
+- fix(macro): ignore fuyao 3002 on etf holdings
+
 ## 0.6.21 — 2026-12-29
 
 - fix(live): align `/api/live` with `system1-live` (`SELECT 1 AS ok` with 2,000 ms deadline, `status: "down"` with `checks: { db }` and `console.error` on failure, `application/json; charset=utf-8`, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `X-Robots-Tag: noindex`)
